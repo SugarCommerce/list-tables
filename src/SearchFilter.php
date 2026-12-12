@@ -16,6 +16,7 @@ use SugarCommerce\Fields\Assets;
 use SugarCommerce\Fields\Rest\SearchController;
 use SugarCommerce\Fields\Support\Presets;
 use SugarCommerce\Fields\Utils\Runtime;
+use SugarCommerce\Support\Arr;
 use SugarCommerce\Tables\Support\Request;
 use SugarCommerce\Tables\Support\ViewState;
 
@@ -306,7 +307,7 @@ final class SearchFilter {
 				'<span class="sugarcommerce-table-chip"><span class="sugarcommerce-table-chip-name">%1$s</span>'
 				. '<a class="sugarcommerce-table-chip-remove" href="%2$s" aria-label="%3$s"><span aria-hidden="true">&times;</span></a></span>',
 				esc_html( $text ),
-				esc_url( Tables::page_url( $config, array_diff_key( $view, array_flip( $off ) ) ) ),
+				esc_url( Tables::page_url( $config, Arr::except( $view, $off ) ) ),
 				/* translators: %s: what a list is narrowed to, such as "Product: Synthwave Stems". */
 				esc_attr( sprintf( __( 'Remove filter: %s', 'sugarcommerce' ), $text ) )
 			);
