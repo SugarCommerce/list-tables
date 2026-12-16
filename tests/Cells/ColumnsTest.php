@@ -312,4 +312,17 @@ final class ColumnsTest extends TestCase {
 		$this->assertStringContainsString( '20%', Columns::auto_format( 'rate', 20, $percent, [ 'type' => 'rate' ] ) );
 		$this->assertStringContainsString( '0.20', Columns::auto_format( 'rate', 20, $flat, [ 'type' => 'rate' ] ) );
 	}
+
+	/**
+	 * A list of names is named by the first that has one.
+	 *
+	 * A record whose name is empty is left out, and the one after it was
+	 * then looked for under the empty one's key.
+	 */
+	public function test_an_items_column_skips_an_empty_name(): void {
+		$html = Columns::auto_format( 'products', [ '', 'Kick', 'Snare' ], (object) [], [ 'type' => 'items' ] );
+
+		$this->assertStringContainsString( '>Kick ', $html );
+		$this->assertStringContainsString( 'and 1 other item', $html );
+	}
 }

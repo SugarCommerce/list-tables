@@ -267,11 +267,11 @@ trait RelationFormatters {
 				esc_html( $count === 1 ? $singular : $plural )
 			);
 		} elseif ( is_array( $value ) ) {
-			$names = array_filter( array_map( function ( $entry ) {
+			$names = array_values( array_filter( array_map( function ( $entry ) {
 				return is_object( $entry ) && isset( $entry->name )
 					? $entry->name
 					: (string) $entry;
-			}, $value ) );
+			}, $value ) ) );
 
 			$count = count( $names );
 
