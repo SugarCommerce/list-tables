@@ -57,6 +57,9 @@ export function createEditor( doc, { settings, post, speak } ) {
 	const spinners = () => all( 'table.widefat .spinner', doc );
 	const failure = () => settings.error || 'The change could not be saved.';
 
+	// The open editors whose save has not been answered yet.
+	const saving = new WeakSet();
+
 	/**
 	 * Say in the editor that the save did not happen.
 	 *
@@ -176,7 +179,8 @@ export function createEditor( doc, { settings, post, speak } ) {
 		 * Post the open quick editor and swap in the row it returns.
 		 *
 		 * @return {Promise<void>|boolean} Settles when it is drawn; false
-		 *                                 with nothing open.
+		 *                                 with nothing open, or with its
+		 *                                 save already on the way.
 		 */
 		save() {
 			const id = editor.what;
@@ -187,13 +191,35 @@ export function createEditor( doc, { settings, post, speak } ) {
 
 			const row = doc.getElementById( 'edit-' + id );
 
+			// Update pressed twice is one save: the second answer would take
+			// out the row the first one drew, with no editor left to put its
+			// own beside.
+			if ( ! row || saving.has( row ) ) {
+				return false;
+			}
+
+			saving.add( row );
+
 			spinners().forEach( ( spinner ) =>
 				spinner.classList.add( 'is-active' )
 			);
 
-			const body = row ? serialize( row ) : '';
+			const body = serialize( row );
+
+			const tell = ( notice ) => {
+				if ( notice ) {
+					showNotice( doc, notice );
+				}
+
+				speak(
+					( notice && notice.message ) ||
+						settings.saved ||
+						'Changes saved.'
+				);
+			};
 
 			const done = ( answer ) => {
+				saving.delete( row );
 				spinners().forEach( ( spinner ) =>
 					spinner.classList.remove( 'is-active' )
 				);
@@ -214,6 +240,23 @@ export function createEditor( doc, { settings, post, speak } ) {
 				// one of them -- so the next Quick Edit opened with empty
 				// fields, on rows that had never been touched.
 				const old = doc.getElementById( 'item-' + id );
+
+				// Cancelled, or another row opened, while the save was on its
+				// way: the row is redrawn where it is, and whatever is open
+				// now keeps its spacer, its id and the focus.
+				if ( ! row.isConnected ) {
+					if ( old ) {
+						old.insertAdjacentHTML( 'beforebegin', answer.row );
+						old.remove();
+					}
+
+					if ( editor.what === id ) {
+						hide( doc.getElementById( 'item-' + id ) );
+					}
+
+					tell( readNotice( answer.notice ) );
+					return;
+				}
 
 				if ( old ) {
 					siblings( old, 'tr.hidden' ).forEach( ( spacer ) =>
@@ -243,17 +286,7 @@ export function createEditor( doc, { settings, post, speak } ) {
 						button.focus();
 					}
 
-					const notice = readNotice( answer.notice );
-
-					if ( notice ) {
-						showNotice( doc, notice );
-					}
-
-					speak(
-						( notice && notice.message ) ||
-							settings.saved ||
-							'Changes saved.'
-					);
+					tell( readNotice( answer.notice ) );
 				} );
 			};
 

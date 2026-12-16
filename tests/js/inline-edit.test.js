@@ -403,6 +403,99 @@ describe( 'saving Quick Edit', () => {
 		expect( document.querySelector( '.spinner.is-active' ) ).toBeNull();
 	} );
 
+	test( 'Update pressed twice is one save, and the row is still there', async () => {
+		setUp( { text: saved( 'complete' ) } );
+
+		open( '12' );
+
+		const first = editor.save();
+		const second = editor.save();
+
+		expect( second ).toBe( false );
+
+		await first;
+		await fade();
+
+		expect( post.calls ).toHaveLength( 1 );
+		expect(
+			document.querySelector( '#item-12 .column-status' ).textContent
+		).toBe( 'complete' );
+	} );
+
+	test( 'that failed can be tried again', async () => {
+		setUp( { ok: false, text: '' } );
+
+		open( '12' );
+		await editor.save();
+		await editor.save();
+
+		expect( post.calls ).toHaveLength( 2 );
+	} );
+
+	test( "cancelled while it is on its way, still draws the server's row", async () => {
+		setUp( { text: saved( 'complete' ) } );
+
+		open( '12' );
+
+		const saving = editor.save();
+
+		quick( '12' ).querySelector( '.cancel' ).click();
+		await saving;
+
+		const row = document.getElementById( 'item-12' );
+
+		expect( row.querySelector( '.column-status' ).textContent ).toBe(
+			'complete'
+		);
+		expect( row.style.display ).toBe( '' );
+		expect( document.querySelectorAll( '[id="item-12"]' ) ).toHaveLength(
+			1
+		);
+		expect( speak ).toHaveBeenCalledWith( 'Changes saved.' );
+	} );
+
+	test( 'leaves an editor opened since alone', async () => {
+		setUp( { text: saved( 'complete' ) } );
+
+		open( '12' );
+
+		const saving = editor.save();
+
+		open( '13' );
+
+		const focused = document.activeElement;
+
+		await saving;
+
+		expect(
+			document.querySelector( '#item-12 .column-status' ).textContent
+		).toBe( 'complete' );
+		expect( editor.what ).toBe( '13' );
+		expect( quick( '13' ).isConnected ).toBe( true );
+		expect(
+			document.querySelectorAll( '#the-list > tr.hidden' )
+		).toHaveLength( 1 );
+		expect( document.activeElement ).toBe( focused );
+	} );
+
+	test( 'keeps the row hidden under an editor opened on it again', async () => {
+		setUp( { text: saved( 'complete' ) } );
+
+		open( '12' );
+
+		const saving = editor.save();
+
+		open( '12' );
+		await saving;
+
+		const row = document.getElementById( 'item-12' );
+
+		expect( row.style.display ).toBe( 'none' );
+
+		quick( '12' ).querySelector( '.cancel' ).click();
+		expect( row.style.display ).toBe( '' );
+	} );
+
 	test( 'Enter saves, except on Cancel', () => {
 		open( '12' );
 

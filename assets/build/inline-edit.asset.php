@@ -4,5 +4,5 @@
 		'wp-api-fetch',
 		'wp-dom-ready'
 	),
-	'version' => 'dd60ce704a1c6b22c6a2'
+	'version' => '3fb5cc9456567ec1c678'
 );
