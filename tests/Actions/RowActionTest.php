@@ -9,6 +9,8 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\Tables\Tests\Actions;
 
+use ReflectionMethod;
+use SugarCommerce\Tables\Table;
 use SugarCommerce\Tables\Tables;
 use PHPUnit\Framework\TestCase;
 
@@ -165,5 +167,48 @@ final class RowActionTest extends TestCase {
 		$this->expectExceptionMessage( 'permission' );
 
 		$this->follow();
+	}
+
+	/**
+	 * A row's links carry the list's search and filters, and nothing else.
+	 *
+	 * Core's add_query_arg() puts a value in as given, so a search for
+	 * "a&confirmed=1" answered the action's own question for it.
+	 */
+	public function test_a_row_link_keeps_the_search_in_the_search(): void {
+		$this->register(
+			[
+				'filters'      => [ 'kind' => [ 'label' => 'Kind', 'options' => [] ] ],
+				'query_args'   => [ 'owner' ],
+				'capabilities' => [ 'delete' => 'manage_options' ],
+				'callbacks'    => [ 'delete' => static fn( int $id ): bool => true ],
+			],
+			[],
+			$ran
+		);
+
+		$_GET = [
+			'page'  => 'demo',
+			's'     => 'Tom & Jerry&confirmed=1',
+			'kind'  => 'a#b',
+			'owner' => '5+5',
+		];
+
+		$table  = new Table( 'demo', (array) Tables::get_table( 'demo' ) );
+		$method = new ReflectionMethod( $table, 'handle_row_actions' );
+		$html   = (string) $method->invoke( $table, (object) [ 'id' => 5 ], 'name', 'name' );
+
+		preg_match_all( '/href="([^"]+)"/', $html, $links );
+		$this->assertCount( 2, $links[1] );
+
+		foreach ( $links[1] as $link ) {
+			parse_str( (string) parse_url( html_entity_decode( $link ), PHP_URL_QUERY ), $query );
+
+			$this->assertSame( 'Tom & Jerry&confirmed=1', $query['s'] ?? null );
+			$this->assertSame( 'a#b', $query['kind'] ?? null );
+			$this->assertSame( '5+5', $query['owner'] ?? null );
+			$this->assertSame( '5', $query['item'] ?? null );
+			$this->assertArrayNotHasKey( 'confirmed', $query );
+		}
 	}
 }

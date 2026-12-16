@@ -213,23 +213,23 @@ trait Filtering {
      *
      */
     private function get_current_url(): string {
-        $url = Tables::page_url( $this->config );
+        $args = [];
 
         // Preserve status
         if ( Request::filled( 'status' ) ) {
-            $url = add_query_arg( 'status', Request::key( 'status' ), $url );
+            $args['status'] = Request::key( 'status' );
         }
 
         // Preserve search
         if ( Request::filled( 's' ) ) {
-            $url = add_query_arg( 's', Request::text( 's' ), $url );
+            $args['s'] = Request::text( 's' );
         }
 
         // Preserve dropdown filters
         if ( ! empty( $this->config['filters'] ) ) {
             foreach ( $this->config['filters'] as $filter_key => $filter ) {
                 if ( Request::filled( $filter_key ) ) {
-                    $url = add_query_arg( $filter_key, Request::text( $filter_key ), $url );
+                    $args[ $filter_key ] = Request::text( $filter_key );
                 }
             }
         }
@@ -239,11 +239,12 @@ trait Filtering {
             $arg_key = is_numeric( $key ) ? $value : $key;
 
             if ( Request::filled( $arg_key ) ) {
-                $url = add_query_arg( $arg_key, Request::text( $arg_key ), $url );
+                $args[ $arg_key ] = Request::text( $arg_key );
             }
         }
 
-        return $url;
+        // page_url() encodes each value, which add_query_arg() does not.
+        return Tables::page_url( $this->config, $args );
     }
 
     /**
