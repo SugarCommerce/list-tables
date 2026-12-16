@@ -45,10 +45,13 @@ export function createOrder( list, { config, apiFetch, speak } ) {
 	};
 
 	// The lowest number on the page, which is where the numbering starts
-	// again after a move: a second page begins at 101, not 1.
+	// again after a move: a second page begins at 101, not 1. Its digits
+	// only, since PHP prints 1001 the site's way: 1,001 or 1.001.
 	const first = rows().reduce( ( lowest, row ) => {
 		const shown = parseInt(
-			row.querySelector( '.sugarcommerce-reorder__number' ).textContent,
+			row
+				.querySelector( '.sugarcommerce-reorder__number' )
+				.textContent.replace( /\D/g, '' ),
 			10
 		);
 

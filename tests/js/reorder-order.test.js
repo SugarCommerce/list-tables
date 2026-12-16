@@ -137,6 +137,34 @@ describe( 'a save', () => {
 		).toEqual( [ '101', '102', '103', '104' ] );
 	} );
 
+	// number_format_i18n() draws a place past 999 the site's way.
+	test.each( [ '1,', '1.', '1\u00a0', '1\u2019' ] )(
+		'reads a place printed with a thousands separator (%s)',
+		( thousand ) => {
+			Array.from( parts.list.children ).forEach( ( row, index ) => {
+				row.querySelector(
+					'.sugarcommerce-reorder__number'
+				).textContent = thousand + '00' + ( index + 1 );
+			} );
+
+			const order = createOrder( parts.list, {
+				config: CONFIG,
+				apiFetch,
+				speak,
+			} );
+
+			order.renumber();
+
+			expect(
+				Array.from( parts.list.children ).map(
+					( row ) =>
+						row.querySelector( '.sugarcommerce-reorder__number' )
+							.textContent
+				)
+			).toEqual( [ '1001', '1002', '1003', '1004' ] );
+		}
+	);
+
 	test( 'says where the row went', () => {
 		key( handle( 0 ), 'ArrowDown' );
 
