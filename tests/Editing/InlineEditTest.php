@@ -530,6 +530,25 @@ final class InlineEditTest extends TestCase {
 	}
 
 	/**
+	 * Or says it wants only the bulk row, and edits a row its own way.
+	 */
+	public function test_a_table_can_have_bulk_edit_alone(): void {
+		$config = $this->config();
+
+		$this->assertTrue( InlineEdit::has_quick_edit( $config ) );
+
+		$config['quick_edit'] = false;
+
+		$this->assertFalse( InlineEdit::has_quick_edit( $config ) );
+		$this->assertTrue( InlineEdit::has_bulk_edit( $config ) );
+		$this->assertSame( [ 'status' ], array_keys( InlineEdit::fields( 'demo', $config, 'bulk_edit' ) ) );
+
+		Tables::register( 'demo', $config + [ 'page_title' => 'Demo' ] );
+
+		$this->assertFalse( Routes::may_quick_edit( 'demo' ), 'Nor by its route.' );
+	}
+
+	/**
 	 * A table declaring only one editor gets the other's fields.
 	 */
 	public function test_one_declaration_serves_both_editors(): void {

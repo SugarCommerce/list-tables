@@ -987,6 +987,11 @@ Tables::register( 'my_products', [
 ] );
 ```
 
+A list whose rows are edited somewhere else -- in a panel, on a screen of
+their own -- can keep Bulk Edit and have no Quick Edit row: give it
+`bulk_edit` and `'quick_edit' => false`. A row action of its own may then be
+called Quick Edit.
+
 Neither editor writes anything. They validate what was submitted -- a select
 only accepts a value it actually offered -- and then fire an action, because
 only you know whether a status change also has to reach somewhere else:

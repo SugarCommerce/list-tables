@@ -99,13 +99,18 @@ final class InlineEdit {
 	/**
 	 * Whether this table can quick edit a row.
 	 *
+	 * Declaring `bulk_edit` alone gives a table both editors, so one that
+	 * wants only the bulk row says `'quick_edit' => false`: its rows have
+	 * no Quick Edit link of the library's, and may have an action of their
+	 * own by that name -- a panel, say.
+	 *
 	 * @param array $config Table configuration.
 	 *
 	 * @return bool
 	 * @since 1.0.0
 	 */
 	public static function has_quick_edit( array $config ): bool {
-		return self::declares( $config );
+		return false !== ( $config['quick_edit'] ?? null ) && self::declares( $config );
 	}
 
 	/**
