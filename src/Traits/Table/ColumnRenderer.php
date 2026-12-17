@@ -252,6 +252,12 @@ trait ColumnRenderer {
         $link    = $config['link'];
         $item_id = $this->get_item_id( $item );
 
+        // A callable answers for this row: an address, one of the two
+        // panels below, or '' for no link.
+        if ( is_callable( $link ) ) {
+            $link = (string) call_user_func( $link, $item );
+        }
+
         // View flyout link
         if ( $link === 'view_flyout' && ! empty( $this->config['flyouts']['view'] ) ) {
             return $this->build_flyout_title_link( $this->config['flyouts']['view'], $item_id, $title );
@@ -260,18 +266,6 @@ trait ColumnRenderer {
         // Edit flyout link
         if ( $link === 'edit_flyout' && ! empty( $this->config['flyouts']['edit'] ) ) {
             return $this->build_flyout_title_link( $this->config['flyouts']['edit'], $item_id, $title );
-        }
-
-        // Callable returns URL
-        if ( is_callable( $link ) ) {
-            $url = call_user_func( $link, $item );
-            if ( $url ) {
-                return sprintf(
-                        '<strong><a class="row-title" href="%s">%s</a></strong>',
-                        esc_url( $url ),
-                        esc_html( $title )
-                );
-            }
         }
 
         // Direct URL string

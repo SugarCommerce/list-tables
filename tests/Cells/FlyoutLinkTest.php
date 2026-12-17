@@ -41,10 +41,11 @@ final class FlyoutLinkTest extends TestCase {
 	 * A table with an edit panel and an Edit row action.
 	 *
 	 * @param array<string, mixed> $action The Edit action.
+	 * @param callable|string      $link   How the name is linked.
 	 *
 	 * @return Table
 	 */
-	private function table( array $action = [ 'label' => 'Edit', 'flyout' => true ] ): Table {
+	private function table( array $action = [ 'label' => 'Edit', 'flyout' => true ], $link = 'edit_flyout' ): Table {
 		Tables::register(
 			'demo',
 			[
@@ -54,7 +55,7 @@ final class FlyoutLinkTest extends TestCase {
 					'name' => [
 						'label' => 'Name',
 						'title' => static fn( object $row ): string => $row->name,
-						'link'  => 'edit_flyout',
+						'link'  => $link,
 					],
 				],
 				'row_actions' => [ 'edit' => $action ],
@@ -123,6 +124,21 @@ final class FlyoutLinkTest extends TestCase {
 			'<strong><a href="#" class="wp-flyout-trigger row-title" data-flyout-manager="shop" data-flyout="edit_item" data-id="7">Kit</a></strong>',
 			$html
 		);
+	}
+
+	/**
+	 * A callable says how each row's title is linked: to an address, to the
+	 * panel where the row has none, or not at all.
+	 */
+	public function test_a_titles_link_is_each_rows_own(): void {
+		$GLOBALS['rt_flyouts'] = [ 'shop_edit_item' => true ];
+
+		$table = $this->table( [ 'label' => 'Edit', 'flyout' => true ], static fn( object $row ): string => $row->link );
+		$drawn = static fn( string $link ): string => $table->column_default( (object) [ 'id' => 7, 'name' => 'Kit', 'link' => $link ], 'name' );
+
+		$this->assertSame( '<strong><a class="row-title" href="https://example.com/kit">Kit</a></strong>', $drawn( 'https://example.com/kit' ) );
+		$this->assertStringContainsString( 'data-flyout="edit_item" data-id="7">Kit</a>', $drawn( 'edit_flyout' ) );
+		$this->assertSame( '<strong>Kit</strong>', $drawn( '' ) );
 	}
 
 	/**

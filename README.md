@@ -241,6 +241,11 @@ link. `flyouts` names the table's panels by their full id; a row action's
 ],
 ```
 
+A title's `link` may also be a callable ( `$row` ): string, which answers for
+each row: an address, `edit_flyout` or `view_flyout`, or an empty string for a
+title with no link. So a list whose records have a screen of their own can link
+to it, and open the panel for the ones that do not.
+
 The link is made by the flyout library's `Registry` class, never its global
 `get_flyout_link()`, so a copy bundled with Strauss reaches its own prefixed
 flyouts and not another plugin's. Without the flyout library (or without
