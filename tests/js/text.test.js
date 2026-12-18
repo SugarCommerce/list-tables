@@ -25,3 +25,12 @@ test( 'nothing to fill, or nothing to fill it with, is not an error', () => {
 	expect( fill( 'Place %1$s' ) ).toBe( 'Place ' );
 	expect( fill( 'Since %s' ) ).toBe( 'Since ' );
 } );
+
+test( 'what goes in is put in as it is', () => {
+	expect( fill( 'Mark “%s” as Featured', 'a$&b$$' ) ).toBe(
+		'Mark “a$&b$$” as Featured'
+	);
+	expect( fill( '%1$s moved to %2$s', 'x %2$s', '3' ) ).toBe(
+		'x %2$s moved to 3'
+	);
+} );

@@ -13,7 +13,22 @@
  * @return {string} The sentence.
  */
 export function fill( text, ...values ) {
-	return String( text || '' )
-		.replace( /%(\d)\$s/g, ( match, n ) => values[ n - 1 ] ?? '' )
-		.replace( '%s', values[ 0 ] ?? '' );
+	let bare = false;
+
+	// One pass, a function for each place: what goes in is put in as it
+	// is -- a "$&" in a name stays one, and a "%2$s" in the first value
+	// is not filled by the second.
+	return String( text || '' ).replace( /%(?:(\d)\$)?s/g, ( match, n ) => {
+		if ( n ) {
+			return String( values[ n - 1 ] ?? '' );
+		}
+
+		if ( bare ) {
+			return match;
+		}
+
+		bare = true;
+
+		return String( values[ 0 ] ?? '' );
+	} );
 }
