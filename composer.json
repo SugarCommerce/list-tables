@@ -1,6 +1,6 @@
 {
   "name": "sugarcommerce/tables",
-  "description": "Admin list tables for a plugin's own data, from a description of the columns: the screen and its menu, search, sorting, paging, status views, filters, bulk and row actions, rows read from BerlinDB, and cells that switch, reorder and light up what is new.",
+  "description": "Admin list tables for a WordPress plugin's own data.",
   "homepage": "https://github.com/SugarCommerce/tables",
   "type": "library",
   "license": "GPL-2.0-or-later",
