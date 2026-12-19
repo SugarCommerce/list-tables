@@ -9,7 +9,7 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\ListTables\Tests\Query;
 
-use SugarCommerce\Data\Component;
+use SugarCommerce\CustomTables\Component;
 use SugarCommerce\ListTables\Sources\BerlinDB;
 use SugarCommerce\Geo\Countries;
 use SugarCommerce\ListTables\Tests\Fixtures\FakeQuery;
@@ -336,7 +336,7 @@ final class BerlinDBSourceTest extends TestCase {
 	}
 
 	/**
-	 * A sugarcommerce/data component stands for its query class, as the
+	 * A sugarcommerce/custom-tables component stands for its query class, as the
 	 * list's own and as what a column points at.
 	 */
 	public function test_a_data_component_names_its_query_class(): void {

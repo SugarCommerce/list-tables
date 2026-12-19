@@ -13,7 +13,7 @@ declare( strict_types=1 );
 namespace SugarCommerce\ListTables\Sources;
 
 use SugarCommerce\ListTables\Months;
-use SugarCommerce\Data\Component;
+use SugarCommerce\CustomTables\Component;
 use SugarCommerce\Geo\Countries;
 use SugarCommerce\ListTables\Support\Row;
 
@@ -35,7 +35,7 @@ use SugarCommerce\ListTables\Support\Row;
  *         'months'   => 'date_created', // optional: `m`, the "All dates" filter
  *     ] ),
  *
- * `query` can also be the table's sugarcommerce/data component --
+ * `query` can also be the table's sugarcommerce/custom-tables component --
  * `$components->get( 'orders' )` -- whose query class is then the one used.
  *
  * That is rows, the count the pager works from, the counts beside the
@@ -71,7 +71,7 @@ final class BerlinDB {
 	 *
 	 * @param array $options {
 	 *     @type string|Component $query  A BerlinDB Query class, or the
-	 *                                    sugarcommerce/data component whose
+	 *                                    sugarcommerce/custom-tables component whose
 	 *                                    query class it is. Supplies every
 	 *                                    callable below that is not given.
 	 *     @type callable $get            ( array $query ): array -- rows, or ids
@@ -479,7 +479,7 @@ final class BerlinDB {
 	/**
 	 * The query class a `query` or a `prime` entry names.
 	 *
-	 * A sugarcommerce/data component knows its own query class -- the one
+	 * A sugarcommerce/custom-tables component knows its own query class -- the one
 	 * its rows are read and cached through -- so a list declared against
 	 * the component and the component's other readers share one object
 	 * cache.

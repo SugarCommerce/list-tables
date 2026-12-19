@@ -12,7 +12,7 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\ListTables\Seen;
 
-use SugarCommerce\Data\Sql;
+use SugarCommerce\CustomTables\Sql;
 
 defined( 'ABSPATH' ) || exit;
 

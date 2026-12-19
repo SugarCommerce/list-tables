@@ -12,7 +12,7 @@
   ],
   "require": {
     "php": ">=8.3",
-    "sugarcommerce/data": "dev-main",
+    "sugarcommerce/custom-tables": "dev-main",
     "sugarcommerce/dates": "dev-main",
     "sugarcommerce/fields": "dev-main",
     "sugarcommerce/geo": "dev-main",
@@ -35,7 +35,7 @@
   "repositories": [
     {
       "type": "path",
-      "url": "../data",
+      "url": "../custom-tables",
       "options": {
         "symlink": false
       }

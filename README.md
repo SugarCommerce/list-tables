@@ -433,7 +433,7 @@ use SugarCommerce\ListTables\Sources\BerlinDB;
   a BerlinDB Query class (its object cache answers the cells afterwards),
   a data component, or a callable given the ids. `also` is handed the
   page's rows.
-* **A [sugarcommerce/data](https://github.com/SugarCommerce/data) component**
+* **A [sugarcommerce/custom-tables](https://github.com/SugarCommerce/custom-tables) component**
   can stand for its query class, in `query` and in `prime`:
   `'query' => $components->get( 'order' )`. The list then reads through the
   same class, and the same object cache, as everything else that asks the
