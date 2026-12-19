@@ -2,18 +2,18 @@
 /**
  * Column footer tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Page;
+namespace SugarCommerce\ListTables\Tests\Page;
 
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\Table;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\Table;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
-use SugarCommerce\Tables\Utils\Runtime;
+use SugarCommerce\ListTables\Utils\Runtime;
 
 /**
  * A column's figure for the whole view, in the bottom navigation.

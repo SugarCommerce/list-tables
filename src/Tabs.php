@@ -2,7 +2,7 @@
 /**
  * Tabs Between Lists
  *
- * @package     SugarCommerce\Tables
+ * @package     SugarCommerce\ListTables
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,7 +10,7 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables;
+namespace SugarCommerce\ListTables;
 
 /**
  * Two or more lists that are one subject, side by side under each one's
@@ -74,7 +74,7 @@ final class Tabs {
 				$here ? ' aria-current="page"' : '',
 				esc_html( (string) ( $item['label'] ?? $table['labels']['title'] ?? '' ) ),
 				$count > 0 ? sprintf(
-					' <span class="sugarcommerce-tables-tabs__count wp-ui-notification"%1$s>%2$s</span>',
+					' <span class="sugarcommerce-list-tables-tabs__count wp-ui-notification"%1$s>%2$s</span>',
 					'' === (string) ( $tabs['title'] ?? '' ) ? '' : ' title="' . esc_attr( (string) $tabs['title'] ) . '"',
 					esc_html( number_format_i18n( $count ) )
 				) : ''
@@ -82,7 +82,7 @@ final class Tabs {
 		}
 
 		return sprintf(
-			'<nav class="nav-tab-wrapper sugarcommerce-tables-tabs" aria-label="%1$s">%2$s</nav>',
+			'<nav class="nav-tab-wrapper sugarcommerce-list-tables-tabs" aria-label="%1$s">%2$s</nav>',
 			esc_attr( (string) ( $tabs['label'] ?? '' ) ),
 			$html
 		);

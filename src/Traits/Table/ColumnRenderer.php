@@ -2,7 +2,7 @@
 /**
  * Column Rendering
  *
- * @package     SugarCommerce\Tables
+ * @package     SugarCommerce\ListTables
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,19 +10,19 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Traits\Table;
+namespace SugarCommerce\ListTables\Traits\Table;
 
-use SugarCommerce\Tables\Support\FlyoutLink;
-use SugarCommerce\Tables\Editing\InlineChecklist;
-use SugarCommerce\Tables\InlineEdit;
+use SugarCommerce\ListTables\Support\FlyoutLink;
+use SugarCommerce\ListTables\Editing\InlineChecklist;
+use SugarCommerce\ListTables\InlineEdit;
 
-use SugarCommerce\Tables\Editing\Reorder;
-use SugarCommerce\Tables\Support\Request;
-use SugarCommerce\Tables\Support\Row;
-use SugarCommerce\Tables\Toggle;
+use SugarCommerce\ListTables\Editing\Reorder;
+use SugarCommerce\ListTables\Support\Request;
+use SugarCommerce\ListTables\Support\Row;
+use SugarCommerce\ListTables\Toggle;
 
-use SugarCommerce\Tables\Support\Columns;
-use SugarCommerce\Tables\Tables;
+use SugarCommerce\ListTables\Support\Columns;
+use SugarCommerce\ListTables\Tables;
 
 /**
  * Turning one value from one row into one cell.

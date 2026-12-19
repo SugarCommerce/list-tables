@@ -2,14 +2,14 @@
 /**
  * Asking before a bulk action.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Actions;
+namespace SugarCommerce\ListTables\Tests\Actions;
 
-use SugarCommerce\Tables\Support\BulkConfirm;
+use SugarCommerce\ListTables\Support\BulkConfirm;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -84,9 +84,9 @@ final class BulkConfirmTest extends TestCase {
 	public function test_the_script_is_loaded_with_them(): void {
 		BulkConfirm::enqueue( self::config() );
 
-		$this->assertContains( 'sugarcommerce-tables-bulk-confirm', $GLOBALS['rt_enqueued_scripts'] ?? [] );
-		$this->assertSame( 2, rt_script_config( 'sugarcommerce-tables-bulk-confirm' )['actions']['merge']['min'] ?? null );
-		$this->assertSame( 'Cancel', rt_script_config( 'sugarcommerce-tables-bulk-confirm' )['words']['cancel'] ?? null );
+		$this->assertContains( 'sugarcommerce-list-tables-bulk-confirm', $GLOBALS['rt_enqueued_scripts'] ?? [] );
+		$this->assertSame( 2, rt_script_config( 'sugarcommerce-list-tables-bulk-confirm' )['actions']['merge']['min'] ?? null );
+		$this->assertSame( 'Cancel', rt_script_config( 'sugarcommerce-list-tables-bulk-confirm' )['words']['cancel'] ?? null );
 	}
 
 	/**
@@ -111,6 +111,6 @@ final class BulkConfirmTest extends TestCase {
 	public function test_a_list_that_asks_nothing_loads_nothing(): void {
 		BulkConfirm::enqueue( [ 'bulk_actions' => [ 'archive' => 'Archive' ] ] );
 
-		$this->assertNotContains( 'sugarcommerce-tables-bulk-confirm', $GLOBALS['rt_enqueued_scripts'] ?? [] );
+		$this->assertNotContains( 'sugarcommerce-list-tables-bulk-confirm', $GLOBALS['rt_enqueued_scripts'] ?? [] );
 	}
 }

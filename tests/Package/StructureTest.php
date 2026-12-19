@@ -2,12 +2,12 @@
 /**
  * How big a source file may grow, and where it lives.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Package;
+namespace SugarCommerce\ListTables\Tests\Package;
 
 use FilesystemIterator;
 use PHPUnit\Framework\TestCase;
@@ -42,7 +42,7 @@ final class StructureTest extends TestCase {
 	 *
 	 * @var string
 	 */
-	private const string ROOT = 'SugarCommerce\\Tables';
+	private const string ROOT = 'SugarCommerce\\ListTables';
 
 	/**
 	 * Every PHP file under src/, with its line count.

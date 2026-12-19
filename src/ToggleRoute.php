@@ -2,7 +2,7 @@
 /**
  * Toggle Route
  *
- * @package     SugarCommerce\Tables
+ * @package     SugarCommerce\ListTables
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,22 +10,22 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables;
+namespace SugarCommerce\ListTables;
 
 use SugarCommerce\Plugin\Assets;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_Error;
-use SugarCommerce\Tables\Utils\Runtime;
-use SugarCommerce\Tables\Support\Request;
-use SugarCommerce\Tables\Support\ScriptConfig;
+use SugarCommerce\ListTables\Utils\Runtime;
+use SugarCommerce\ListTables\Support\Request;
+use SugarCommerce\ListTables\Support\ScriptConfig;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
  * Where a toggle with a `save` callable saves, and the script that saves it.
  *
- * One route per table -- `sugarcommerce-tables/v1/{table}/toggle/{id}` --
+ * One route per table -- `sugarcommerce-list-tables/v1/{table}/toggle/{id}` --
  * rather than one for every table on the site. Each bundled copy of this
  * library knows only its own tables, and two copies answering one shared
  * route would be two handlers for one request, of which only the first is
@@ -55,7 +55,7 @@ final class ToggleRoute {
 	private static bool $booted = false;
 
 	/**
-	 * A table's route, without the id: `sugarcommerce-tables/v1/{table}/toggle`.
+	 * A table's route, without the id: `sugarcommerce-list-tables/v1/{table}/toggle`.
 	 *
 	 * @param string $table Table id.
 	 *

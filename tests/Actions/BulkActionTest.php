@@ -2,14 +2,14 @@
 /**
  * Bulk action tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Actions;
+namespace SugarCommerce\ListTables\Tests\Actions;
 
-use SugarCommerce\Tables\Tables;
+use SugarCommerce\ListTables\Tables;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -470,7 +470,7 @@ final class BulkActionTest extends TestCase {
 			],
 		], $ran );
 
-		$html = ( new \SugarCommerce\Tables\Table( 'demo', Tables::get_table( 'demo' ) ) )->column_cb( (object) [ 'id' => 5 ] );
+		$html = ( new \SugarCommerce\ListTables\Table( 'demo', Tables::get_table( 'demo' ) ) )->column_cb( (object) [ 'id' => 5 ] );
 
 		$this->assertStringContainsString( 'name="blockedemails[]"', $html );
 		$this->assertSame( 'blockedemails', Tables::bulk_key( Tables::get_table( 'demo' ) ) );

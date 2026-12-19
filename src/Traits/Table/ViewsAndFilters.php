@@ -2,7 +2,7 @@
 /**
  * Views And Filters
  *
- * @package     SugarCommerce\Tables
+ * @package     SugarCommerce\ListTables
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,11 +10,11 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Traits\Table;
+namespace SugarCommerce\ListTables\Traits\Table;
 
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\Support\Request;
-use SugarCommerce\Tables\SearchFilter;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\Support\Request;
+use SugarCommerce\ListTables\SearchFilter;
 
 /**
  * The status links above the table and the controls beside them.

@@ -2,16 +2,16 @@
 /**
  * When a table shows its empty state, and when the plain "no items" line.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Page;
+namespace SugarCommerce\ListTables\Tests\Page;
 
 use ReflectionMethod;
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\Table;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\Table;
 use PHPUnit\Framework\TestCase;
 
 final class EmptyStateTest extends TestCase {

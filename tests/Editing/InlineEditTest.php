@@ -2,17 +2,17 @@
 /**
  * Inline edit tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Editing;
+namespace SugarCommerce\ListTables\Tests\Editing;
 
-use SugarCommerce\Tables\InlineEdit;
-use SugarCommerce\Tables\Editing\InlineEditSave;
-use SugarCommerce\Tables\Editing\Routes;
-use SugarCommerce\Tables\Tables;
+use SugarCommerce\ListTables\InlineEdit;
+use SugarCommerce\ListTables\Editing\InlineEditSave;
+use SugarCommerce\ListTables\Editing\Routes;
+use SugarCommerce\ListTables\Tables;
 use PHPUnit\Framework\TestCase;
 use WP_REST_Request;
 use RuntimeException;
@@ -390,13 +390,13 @@ final class InlineEditTest extends TestCase {
 		Tables::register( 'demo', $this->quick_config() );
 		Routes::register_routes();
 
-		$route = $GLOBALS['rt_routes']['sugarcommerce-tables/v1/demo/quick-edit/(?P<id>\d+)'] ?? null;
+		$route = $GLOBALS['rt_routes']['sugarcommerce-list-tables/v1/demo/quick-edit/(?P<id>\d+)'] ?? null;
 
 		$this->assertNotNull( $route );
 		$this->assertSame( 'POST', $route['methods'] );
 		$this->assertSame( 'integer', $route['args']['id']['type'] );
 		$this->assertSame( 1, $route['args']['id']['minimum'] );
-		$this->assertArrayNotHasKey( 'wp_ajax_sugarcommerce_tables_quick_edit', $GLOBALS['rt_actions'] ?? [] );
+		$this->assertArrayNotHasKey( 'wp_ajax_sugarcommerce_list_tables_quick_edit', $GLOBALS['rt_actions'] ?? [] );
 
 		$GLOBALS['rt_caps'] = [ 'read' ];
 		$this->assertFalse( ( $route['permission_callback'] )() );

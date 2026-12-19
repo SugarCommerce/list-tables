@@ -2,18 +2,18 @@
 /**
  * The page globals the scripts set.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Package;
+namespace SugarCommerce\ListTables\Tests\Package;
 
 use FilesystemIterator;
 use PHPUnit\Framework\TestCase;
 use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
-use SugarCommerce\Tables\Support\ScriptConfig;
+use SugarCommerce\ListTables\Support\ScriptConfig;
 
 /**
  * One page global, the registry keyed by handle, and nothing two copies
@@ -129,11 +129,11 @@ final class PageGlobalsTest extends TestCase {
 	 */
 	public function test_the_settings_and_the_screen_name_the_build(): void {
 		$this->assertSame(
-			'window.SugarCommerceTables=window.SugarCommerceTables||{};window.SugarCommerceTables["sugarcommerce-tables-toggle"]={"build":"sugarcommerce-tables","columns":[]};',
-			ScriptConfig::inline( 'sugarcommerce-tables-toggle', [ 'columns' => [] ] )
+			'window.SugarCommerceListTables=window.SugarCommerceListTables||{};window.SugarCommerceListTables["sugarcommerce-list-tables-toggle"]={"build":"sugarcommerce-list-tables","columns":[]};',
+			ScriptConfig::inline( 'sugarcommerce-list-tables-toggle', [ 'columns' => [] ] )
 		);
 
-		$this->assertSame( 'data-sugarcommerce-tables="sugarcommerce-tables"', ScriptConfig::marker() );
+		$this->assertSame( 'data-sugarcommerce-list-tables="sugarcommerce-list-tables"', ScriptConfig::marker() );
 
 		$page = (string) file_get_contents( dirname( __DIR__, 2 ) . '/src/Traits/Tables/PageRenderer.php' );
 

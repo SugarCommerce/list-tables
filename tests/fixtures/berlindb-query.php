@@ -8,12 +8,12 @@
  * `'fields' => 'ids'`. Every query it is asked is logged, so a test can say
  * what reached it.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Fixtures;
+namespace SugarCommerce\ListTables\Tests\Fixtures;
 
 /**
  * The rows, as BerlinDB rows: objects with public columns.

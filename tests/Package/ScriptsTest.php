@@ -2,16 +2,16 @@
 /**
  * Built script tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Package;
+namespace SugarCommerce\ListTables\Tests\Package;
 
 use PHPUnit\Framework\TestCase;
 use SugarCommerce\Plugin\Assets;
-use SugarCommerce\Tables\HiddenColumns;
+use SugarCommerce\ListTables\HiddenColumns;
 
 /**
  * The scripts are built from assets/js into assets/build, and the build is
@@ -82,7 +82,7 @@ final class ScriptsTest extends TestCase {
 			]
 		);
 
-		[ $src, $deps, $ver, $args ] = $GLOBALS['rt_scripts']['sugarcommerce-tables-deferred-columns'] ?? [ '', [], '', [] ];
+		[ $src, $deps, $ver, $args ] = $GLOBALS['rt_scripts']['sugarcommerce-list-tables-deferred-columns'] ?? [ '', [], '', [] ];
 
 		$this->assertStringEndsWith( '/assets/build/deferred-columns.js', (string) $src );
 		$this->assertSame( [ 'wp-api-fetch', 'wp-dom-ready' ], $deps );
@@ -90,11 +90,11 @@ final class ScriptsTest extends TestCase {
 		$this->assertTrue( $args['in_footer'] ?? $args );
 
 		// Its route, in this build's entry of the registry.
-		$config = rt_script_config( 'sugarcommerce-tables-deferred-columns' );
+		$config = rt_script_config( 'sugarcommerce-list-tables-deferred-columns' );
 
 		$this->assertSame( [ 'build', 'path' ], array_keys( (array) $config ) );
-		$this->assertSame( 'sugarcommerce-tables', $config['build'] );
-		$this->assertStringStartsWith( 'sugarcommerce-tables/v1/', $config['path'] );
+		$this->assertSame( 'sugarcommerce-list-tables', $config['build'] );
+		$this->assertStringStartsWith( 'sugarcommerce-list-tables/v1/', $config['path'] );
 		$this->assertStringEndsWith( '/hidden-columns', $config['path'] );
 	}
 

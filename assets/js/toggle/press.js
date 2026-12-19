@@ -53,7 +53,7 @@ export function note( storage, key ) {
  *
  * @param {Document|Element} root             The build's screen, or a whole document.
  * @param {Object}           options          Options.
- * @param {Object}           options.settings This build's entry of window.SugarCommerceTables.
+ * @param {Object}           options.settings This build's entry of window.SugarCommerceListTables.
  * @param {Function}         options.storage  Returns localStorage (it can throw).
  * @param {Function}         options.apiFetch api-fetch, or a fake.
  * @param {Function}         options.speak    wp.a11y.speak, or a fake.

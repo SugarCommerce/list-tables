@@ -79,7 +79,7 @@ beforeEach( () => {
 	speak = vi.fn();
 	initReorder( parts.list, {
 		config: {
-			path: 'sugarcommerce-tables/v1/demo/reorder',
+			path: 'sugarcommerce-list-tables/v1/demo/reorder',
 			i18n: { moved: '“%1$s” moved to position %2$s of %3$s.' },
 		},
 		apiFetch,
@@ -225,7 +225,7 @@ describe( 'a drag', () => {
 		expect( apiFetch.calls ).toHaveLength( 1 );
 
 		expect( apiFetch.calls[ 0 ][ 0 ] ).toEqual( {
-			path: 'sugarcommerce-tables/v1/demo/reorder',
+			path: 'sugarcommerce-list-tables/v1/demo/reorder',
 			method: 'POST',
 			data: { ids: [ 11, 13, 14, 12, 15 ] },
 		} );

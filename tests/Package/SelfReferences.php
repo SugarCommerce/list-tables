@@ -9,12 +9,12 @@
  * Copied from the suite of sugarcommerce/fields, which a Composer install
  * leaves behind.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Package;
+namespace SugarCommerce\ListTables\Tests\Package;
 
 use ReflectionClass;
 

@@ -1,7 +1,7 @@
 {
-  "name": "sugarcommerce/tables",
+  "name": "sugarcommerce/list-tables",
   "description": "Admin list tables for a WordPress plugin's own data.",
-  "homepage": "https://github.com/SugarCommerce/tables",
+  "homepage": "https://github.com/SugarCommerce/list-tables",
   "type": "library",
   "license": "GPL-2.0-or-later",
   "authors": [
@@ -113,12 +113,12 @@
   ],
   "autoload": {
     "psr-4": {
-      "SugarCommerce\\Tables\\": "src/"
+      "SugarCommerce\\ListTables\\": "src/"
     }
   },
   "autoload-dev": {
     "psr-4": {
-      "SugarCommerce\\Tables\\Tests\\": "tests/"
+      "SugarCommerce\\ListTables\\Tests\\": "tests/"
     },
     "exclude-from-classmap": [
       "/tests/bootstrap.php",
@@ -150,8 +150,8 @@
   "minimum-stability": "dev",
   "prefer-stable": true,
   "support": {
-    "issues": "https://github.com/SugarCommerce/tables/issues",
-    "source": "https://github.com/SugarCommerce/tables"
+    "issues": "https://github.com/SugarCommerce/list-tables/issues",
+    "source": "https://github.com/SugarCommerce/list-tables"
   },
   "keywords": [
     "wordpress",

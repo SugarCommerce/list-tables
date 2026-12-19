@@ -2,14 +2,14 @@
 /**
  * Screen option tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Page;
+namespace SugarCommerce\ListTables\Tests\Page;
 
-use SugarCommerce\Tables\Tables;
+use SugarCommerce\ListTables\Tables;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 

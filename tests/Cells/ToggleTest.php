@@ -2,18 +2,18 @@
 /**
  * Toggle cell tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Cells;
+namespace SugarCommerce\ListTables\Tests\Cells;
 
 use SugarCommerce\Fields\Icons\Icons;
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\Table;
-use SugarCommerce\Tables\Toggle;
-use SugarCommerce\Tables\ToggleRoute;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\Table;
+use SugarCommerce\ListTables\Toggle;
+use SugarCommerce\ListTables\ToggleRoute;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -254,7 +254,7 @@ final class ToggleTest extends TestCase {
 		$this->assertSame( 'is_featured', $data['demo:featured']['request']['key'] );
 		$this->assertSame( 'is_featured', $data['demo:featured']['request']['state'] );
 
-		$this->assertSame( 'https://example.test/wp-json/sugarcommerce-tables/v1/demo/toggle/{id}', $data['demo:consent']['request']['url'] );
+		$this->assertSame( 'https://example.test/wp-json/sugarcommerce-list-tables/v1/demo/toggle/{id}', $data['demo:consent']['request']['url'] );
 		$this->assertSame( 'POST', $data['demo:consent']['request']['method'] );
 		$this->assertEquals( (object) [ 'column' => 'consent' ], $data['demo:consent']['request']['data'] );
 		$this->assertSame( 'Only do this if they agreed to hear from you.', $data['demo:consent']['confirmOn'] );
@@ -337,8 +337,8 @@ final class ToggleTest extends TestCase {
 
 		ToggleRoute::register_routes();
 
-		$this->assertArrayHasKey( 'sugarcommerce-tables/v1/demo/toggle/(?P<id>\d+)', $GLOBALS['rt_routes'] ?? [] );
-		$this->assertSame( 'POST', $GLOBALS['rt_routes']['sugarcommerce-tables/v1/demo/toggle/(?P<id>\d+)']['methods'] );
+		$this->assertArrayHasKey( 'sugarcommerce-list-tables/v1/demo/toggle/(?P<id>\d+)', $GLOBALS['rt_routes'] ?? [] );
+		$this->assertSame( 'POST', $GLOBALS['rt_routes']['sugarcommerce-list-tables/v1/demo/toggle/(?P<id>\d+)']['methods'] );
 	}
 
 	/**
@@ -483,7 +483,7 @@ final class ToggleTest extends TestCase {
 	/**
 	 * A screen with toggles loads the built script, with nothing of jQuery,
 	 * through api-fetch (which sends the REST nonce), and hands it each
-	 * toggle in its build's entry of window.SugarCommerceTables. What the script does with them is tests/js/toggle.test.js.
+	 * toggle in its build's entry of window.SugarCommerceListTables. What the script does with them is tests/js/toggle.test.js.
 	 */
 	public function test_the_screen_loads_the_built_script(): void {
 		$this->register();
@@ -491,18 +491,18 @@ final class ToggleTest extends TestCase {
 
 		ToggleRoute::enqueue();
 
-		[ $src, $deps ] = $GLOBALS['rt_scripts']['sugarcommerce-tables-toggle'] ?? [ '', [] ];
+		[ $src, $deps ] = $GLOBALS['rt_scripts']['sugarcommerce-list-tables-toggle'] ?? [ '', [] ];
 
 		$this->assertStringEndsWith( '/assets/build/toggle.js', (string) $src );
 		$this->assertContains( 'wp-a11y', $deps );
 		$this->assertSame( [], preg_grep( '/^jquery/', $deps ) );
-		$this->assertContains( 'sugarcommerce-tables-toggle', $GLOBALS['rt_enqueued_scripts'] ?? [] );
+		$this->assertContains( 'sugarcommerce-list-tables-toggle', $GLOBALS['rt_enqueued_scripts'] ?? [] );
 
 		// In this build's entry of the registry, never a fixed page global.
-		$data = rt_script_config( 'sugarcommerce-tables-toggle' );
+		$data = rt_script_config( 'sugarcommerce-list-tables-toggle' );
 
-		$this->assertArrayNotHasKey( 'sugarcommerce-tables-toggle', $GLOBALS['rt_localized'] ?? [] );
-		$this->assertSame( 'sugarcommerce-tables', $data['build'] );
+		$this->assertArrayNotHasKey( 'sugarcommerce-list-tables-toggle', $GLOBALS['rt_localized'] ?? [] );
+		$this->assertSame( 'sugarcommerce-list-tables', $data['build'] );
 		$this->assertContains( 'wp-api-fetch', $deps );
 		$this->assertArrayNotHasKey( 'nonce', $data );
 		$this->assertArrayHasKey( 'demo:consent', $data['columns'] );

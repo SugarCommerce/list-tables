@@ -2,14 +2,14 @@
 /**
  * Parent menu tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Page;
+namespace SugarCommerce\ListTables\Tests\Page;
 
-use SugarCommerce\Tables\ParentMenu;
+use SugarCommerce\ListTables\ParentMenu;
 use PHPUnit\Framework\TestCase;
 
 /**

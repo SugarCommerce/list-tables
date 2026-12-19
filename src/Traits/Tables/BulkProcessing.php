@@ -2,7 +2,7 @@
 /**
  * Bulk Actions
  *
- * @package     SugarCommerce\Tables
+ * @package     SugarCommerce\ListTables
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,12 +10,12 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Traits\Tables;
+namespace SugarCommerce\ListTables\Traits\Tables;
 
-use SugarCommerce\Tables\ActionNotice;
-use SugarCommerce\Tables\InlineEdit;
-use SugarCommerce\Tables\Outcome;
-use SugarCommerce\Tables\Table;
+use SugarCommerce\ListTables\ActionNotice;
+use SugarCommerce\ListTables\InlineEdit;
+use SugarCommerce\ListTables\Outcome;
+use SugarCommerce\ListTables\Table;
 
 /**
  * Acting on a set of rows at once.

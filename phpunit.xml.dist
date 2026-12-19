@@ -7,7 +7,7 @@
          failOnNotice="true"
          beStrictAboutOutputDuringTests="true">
     <testsuites>
-        <testsuite name="Wp Register Tables">
+        <testsuite name="List Tables">
             <directory>tests</directory>
         </testsuite>
     </testsuites>

@@ -2,16 +2,16 @@
 /**
  * Flyout link tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Cells;
+namespace SugarCommerce\ListTables\Tests\Cells;
 
-use SugarCommerce\Tables\Support\FlyoutLink;
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\Table;
+use SugarCommerce\ListTables\Support\FlyoutLink;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\Table;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/../fixtures/flyout-registry.php';

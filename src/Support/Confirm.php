@@ -2,7 +2,7 @@
 /**
  * Asking First
  *
- * @package     SugarCommerce\Tables
+ * @package     SugarCommerce\ListTables
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,11 +10,11 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Support;
+namespace SugarCommerce\ListTables\Support;
 
 use SugarCommerce\Fields\Dialog;
 use SugarCommerce\Plugin\Assets;
-use SugarCommerce\Tables\Utils\Runtime;
+use SugarCommerce\ListTables\Utils\Runtime;
 
 /**
  * A row action that asks before it acts: `'confirm' => 'Refund £33.99 to

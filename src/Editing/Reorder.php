@@ -2,7 +2,7 @@
 /**
  * Reordering Rows
  *
- * @package     SugarCommerce\Tables
+ * @package     SugarCommerce\ListTables
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,16 +10,16 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Editing;
+namespace SugarCommerce\ListTables\Editing;
 
 use SugarCommerce\Plugin\Assets;
-use SugarCommerce\Tables\Utils\Runtime;
-use SugarCommerce\Tables\Support\Columns;
-use SugarCommerce\Tables\Support\Request;
-use SugarCommerce\Tables\Support\Row;
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\ToggleRoute;
-use SugarCommerce\Tables\Support\ScriptConfig;
+use SugarCommerce\ListTables\Utils\Runtime;
+use SugarCommerce\ListTables\Support\Columns;
+use SugarCommerce\ListTables\Support\Request;
+use SugarCommerce\ListTables\Support\Row;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\ToggleRoute;
+use SugarCommerce\ListTables\Support\ScriptConfig;
 
 defined( 'ABSPATH' ) || exit;
 

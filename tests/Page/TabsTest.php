@@ -2,15 +2,15 @@
 /**
  * Tabs between lists.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Page;
+namespace SugarCommerce\ListTables\Tests\Page;
 
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\Tabs;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\Tabs;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -82,8 +82,8 @@ final class TabsTest extends TestCase {
 	public function test_each_list_is_a_tab_and_the_one_drawn_is_current(): void {
 		$html = Tabs::render( 'shop_reviews', $this->register() );
 
-		$this->assertStringStartsWith( '<nav class="nav-tab-wrapper sugarcommerce-tables-tabs" aria-label="Reviews and questions">', $html );
-		$this->assertStringContainsString( 'page=shop-reviews" class="nav-tab nav-tab-active" aria-current="page">Reviews <span class="sugarcommerce-tables-tabs__count wp-ui-notification" title="Waiting for you">1,234</span></a>', $html );
+		$this->assertStringStartsWith( '<nav class="nav-tab-wrapper sugarcommerce-list-tables-tabs" aria-label="Reviews and questions">', $html );
+		$this->assertStringContainsString( 'page=shop-reviews" class="nav-tab nav-tab-active" aria-current="page">Reviews <span class="sugarcommerce-list-tables-tabs__count wp-ui-notification" title="Waiting for you">1,234</span></a>', $html );
 		$this->assertStringContainsString( 'page=shop-questions" class="nav-tab">Questions</a>', $html );
 		$this->assertSame( 1, $this->asked );
 	}

@@ -13,7 +13,7 @@ import { initReorder } from '../../assets/js/reorder/init';
 import { fakeApiFetch, flush, ids, reorderTable } from './support/table';
 
 const CONFIG = {
-	path: 'sugarcommerce-tables/v1/demo/reorder',
+	path: 'sugarcommerce-list-tables/v1/demo/reorder',
 	i18n: {
 		moved: '“%1$s” moved to position %2$s of %3$s.',
 		failed: 'The new order could not be saved.',

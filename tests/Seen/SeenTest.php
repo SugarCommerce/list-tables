@@ -2,16 +2,16 @@
 /**
  * Seen marker tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Seen;
+namespace SugarCommerce\ListTables\Tests\Seen;
 
-use SugarCommerce\Tables\Seen\Markers;
-use SugarCommerce\Tables\Seen\Rows;
-use SugarCommerce\Tables\Seen\Seen;
+use SugarCommerce\ListTables\Seen\Markers;
+use SugarCommerce\ListTables\Seen\Rows;
+use SugarCommerce\ListTables\Seen\Seen;
 
 /**
  * "New" is new to one person since they last opened the list, in the set the
@@ -374,7 +374,7 @@ final class SeenTest extends SeenTestCase {
 
 		foreach ( $GLOBALS['rt_actions'] as $hook => $callbacks ) {
 			foreach ( $callbacks as $callback ) {
-				if ( is_array( $callback ) && is_string( $callback[0] ) && str_starts_with( $callback[0], 'SugarCommerce\\Tables\\Seen\\' ) ) {
+				if ( is_array( $callback ) && is_string( $callback[0] ) && str_starts_with( $callback[0], 'SugarCommerce\\ListTables\\Seen\\' ) ) {
 					$hooked[ $hook ][] = $callback[1];
 				}
 			}

@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="Tables">
+<ruleset name="List Tables">
     <description>Defect-hunting sniffs. Preferences live in phpcs-format.xml.dist.</description>
 
     <file>src</file>

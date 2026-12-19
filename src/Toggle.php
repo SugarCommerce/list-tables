@@ -2,7 +2,7 @@
 /**
  * Toggle Cells
  *
- * @package     SugarCommerce\Tables
+ * @package     SugarCommerce\ListTables
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,10 +10,10 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables;
+namespace SugarCommerce\ListTables;
 
-use SugarCommerce\Tables\Support\Columns;
-use SugarCommerce\Tables\Support\Row;
+use SugarCommerce\ListTables\Support\Columns;
+use SugarCommerce\ListTables\Support\Row;
 
 defined( 'ABSPATH' ) || exit;
 

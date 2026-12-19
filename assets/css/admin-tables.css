@@ -1,7 +1,7 @@
 /**
  * Admin Tables Styles
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 /* ==========================================================================
@@ -921,11 +921,11 @@ a.column-term:hover {
  * What waits is a count in core's own bubble: the size and shape of the
  * menu's (18px high, round for one digit), in the admin colour scheme's
  * notification colour (`wp-ui-notification` on the element). */
-.sugarcommerce-tables-tabs {
+.sugarcommerce-list-tables-tabs {
 	margin-bottom: 8px;
 }
 
-.sugarcommerce-tables-tabs__count {
+.sugarcommerce-list-tables-tabs__count {
 	display: inline-block;
 	box-sizing: border-box;
 	min-width: 18px;

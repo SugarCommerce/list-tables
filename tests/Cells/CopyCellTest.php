@@ -2,14 +2,14 @@
 /**
  * Copy cell tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Cells;
+namespace SugarCommerce\ListTables\Tests\Cells;
 
-use SugarCommerce\Tables\Cells\Copy;
+use SugarCommerce\ListTables\Cells\Copy;
 use PHPUnit\Framework\TestCase;
 
 /**

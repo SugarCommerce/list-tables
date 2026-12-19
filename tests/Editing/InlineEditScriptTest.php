@@ -2,12 +2,12 @@
 /**
  * Inline edit script tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Editing;
+namespace SugarCommerce\ListTables\Tests\Editing;
 
 use PHPUnit\Framework\TestCase;
 

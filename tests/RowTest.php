@@ -2,14 +2,14 @@
 /**
  * Row reading tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests;
+namespace SugarCommerce\ListTables\Tests;
 
-use SugarCommerce\Tables\Support\Row;
+use SugarCommerce\ListTables\Support\Row;
 use PHPUnit\Framework\TestCase;
 
 /**

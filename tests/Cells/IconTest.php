@@ -2,18 +2,18 @@
 /**
  * Icon tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Cells;
+namespace SugarCommerce\ListTables\Tests\Cells;
 
 use SugarCommerce\Fields\Icons\Icons;
-use SugarCommerce\Tables\Support\Columns;
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\Editing\Reorder;
-use SugarCommerce\Tables\Table;
+use SugarCommerce\ListTables\Support\Columns;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\Editing\Reorder;
+use SugarCommerce\ListTables\Table;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 

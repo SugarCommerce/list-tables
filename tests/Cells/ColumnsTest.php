@@ -2,14 +2,14 @@
 /**
  * Column formatting tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Cells;
+namespace SugarCommerce\ListTables\Tests\Cells;
 
-use SugarCommerce\Tables\Support\Columns;
+use SugarCommerce\ListTables\Support\Columns;
 use PHPUnit\Framework\TestCase;
 use SugarCommerce\Money\Money;
 

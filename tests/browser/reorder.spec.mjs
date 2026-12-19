@@ -90,12 +90,12 @@ test( 'the arrow keys move a row and keep the focus on its handle', async ( {
 	] );
 	expect( await posted( browser ) ).toEqual( [
 		{
-			path: 'sugarcommerce-tables/v1/shop_collections/reorder',
+			path: 'sugarcommerce-list-tables/v1/shop_collections/reorder',
 			method: 'POST',
 			data: { ids: [ 11, 13, 12 ] },
 		},
 		{
-			path: 'sugarcommerce-tables/v1/shop_collections/reorder',
+			path: 'sugarcommerce-list-tables/v1/shop_collections/reorder',
 			method: 'POST',
 			data: { ids: [ 13, 11, 12 ] },
 		},

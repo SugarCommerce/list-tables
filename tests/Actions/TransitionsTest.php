@@ -2,20 +2,20 @@
 /**
  * Status transition tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Actions;
+namespace SugarCommerce\ListTables\Tests\Actions;
 
-use SugarCommerce\Tables\ActionNotice;
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\Outcome;
-use SugarCommerce\Tables\Sources\BerlinDB;
-use SugarCommerce\Tables\Table;
-use SugarCommerce\Tables\Transitions;
-use SugarCommerce\Tables\Tests\Fixtures\FakeQuery;
+use SugarCommerce\ListTables\ActionNotice;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\Outcome;
+use SugarCommerce\ListTables\Sources\BerlinDB;
+use SugarCommerce\ListTables\Table;
+use SugarCommerce\ListTables\Transitions;
+use SugarCommerce\ListTables\Tests\Fixtures\FakeQuery;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/../fixtures/berlindb-query.php';

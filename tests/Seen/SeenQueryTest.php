@@ -2,15 +2,15 @@
 /**
  * Seen marker SQL tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Seen;
+namespace SugarCommerce\ListTables\Tests\Seen;
 
-use SugarCommerce\Tables\Seen\Rows;
-use SugarCommerce\Tables\Seen\Seen;
+use SugarCommerce\ListTables\Seen\Rows;
+use SugarCommerce\ListTables\Seen\Seen;
 use PHPUnit\Framework\TestCase;
 
 /**

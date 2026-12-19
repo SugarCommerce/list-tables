@@ -15,7 +15,7 @@
  * - Help tabs
  * - Modern EDD-style headers
  *
- * @package     SugarCommerce\Tables
+ * @package     SugarCommerce\ListTables
  * @copyright   Copyright (c) 2025, ArrayPress Limited
  * @license     GPL2+
  * @version     2.0.0
@@ -24,19 +24,19 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables;
+namespace SugarCommerce\ListTables;
 
-use SugarCommerce\Tables\Traits\Tables\ActionProcessing;
-use SugarCommerce\Tables\Traits\Tables\AdminNotices;
-use SugarCommerce\Tables\Traits\Tables\AssetManager;
-use SugarCommerce\Tables\Traits\Tables\BulkProcessing;
-use SugarCommerce\Tables\Traits\Tables\MenuBuilder;
-use SugarCommerce\Tables\Traits\Tables\PageRenderer;
-use SugarCommerce\Tables\Traits\Tables\Registration;
-use SugarCommerce\Tables\Traits\Tables\ScreenSetup;
-use SugarCommerce\Tables\Traits\Tables\Urls;
-use SugarCommerce\Tables\Utils\Runtime;
-use SugarCommerce\Tables\Support\Request;
+use SugarCommerce\ListTables\Traits\Tables\ActionProcessing;
+use SugarCommerce\ListTables\Traits\Tables\AdminNotices;
+use SugarCommerce\ListTables\Traits\Tables\AssetManager;
+use SugarCommerce\ListTables\Traits\Tables\BulkProcessing;
+use SugarCommerce\ListTables\Traits\Tables\MenuBuilder;
+use SugarCommerce\ListTables\Traits\Tables\PageRenderer;
+use SugarCommerce\ListTables\Traits\Tables\Registration;
+use SugarCommerce\ListTables\Traits\Tables\ScreenSetup;
+use SugarCommerce\ListTables\Traits\Tables\Urls;
+use SugarCommerce\ListTables\Utils\Runtime;
+use SugarCommerce\ListTables\Support\Request;
 
 // Exit if accessed directly
 

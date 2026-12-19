@@ -3,7 +3,7 @@
  *
  * The only module that reads the page's configuration. Each build of this
  * library -- the plain one, or a Strauss-prefixed copy inside another plugin
- * -- files each script's settings in `window.SugarCommerceTables`, keyed by
+ * -- files each script's settings in `window.SugarCommerceListTables`, keyed by
  * the script's handle (Support\ScriptConfig): Reorder::enqueue(),
  * Traits\AssetManager, ToggleRoute::enqueue(), HiddenColumns::enqueue().
  * Two copies load two of each script, and a fixed global would leave
@@ -11,7 +11,7 @@
  *
  * A script finds its own entry from the id WordPress stamps on its <script>
  * element, "{handle}-js". The entry names its build, as the screen's `.wrap`
- * does (`data-sugarcommerce-tables`), and a script listens inside that
+ * does (`data-sugarcommerce-list-tables`), and a script listens inside that
  * screen alone. `pagenow` is core's own, printed on every admin screen.
  */
 
@@ -22,7 +22,7 @@ const script = document.currentScript;
  * The entry a script's element names in a registry.
  *
  * @param {Element|null} element  The <script> element, or null.
- * @param {Object}       registry window.SugarCommerceTables.
+ * @param {Object}       registry window.SugarCommerceListTables.
  * @return {Object|undefined} The build's entry, if it published one.
  */
 export function resolve( element, registry ) {
@@ -38,7 +38,7 @@ export function resolve( element, registry ) {
  * @return {Object|undefined} The entry, or nothing when PHP printed none.
  */
 export function own() {
-	return resolve( script, window.SugarCommerceTables );
+	return resolve( script, window.SugarCommerceListTables );
 }
 
 /**
@@ -55,10 +55,11 @@ export function rootOf( doc, build ) {
 
 	return (
 		Array.from(
-			doc.querySelectorAll( '[data-sugarcommerce-tables]' )
+			doc.querySelectorAll( '[data-sugarcommerce-list-tables]' )
 		).find(
 			( element ) =>
-				element.getAttribute( 'data-sugarcommerce-tables' ) === build
+				element.getAttribute( 'data-sugarcommerce-list-tables' ) ===
+				build
 		) || null
 	);
 }

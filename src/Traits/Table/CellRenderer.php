@@ -2,7 +2,7 @@
 /**
  * Shared Cells
  *
- * @package     SugarCommerce\Tables
+ * @package     SugarCommerce\ListTables
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,13 +10,13 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Traits\Table;
+namespace SugarCommerce\ListTables\Traits\Table;
 
-use SugarCommerce\Tables\Cells\Item;
-use SugarCommerce\Tables\Cells\Person;
-use SugarCommerce\Tables\HiddenColumns;
-use SugarCommerce\Tables\ListDate;
-use SugarCommerce\Tables\Support\Row;
+use SugarCommerce\ListTables\Cells\Item;
+use SugarCommerce\ListTables\Cells\Person;
+use SugarCommerce\ListTables\HiddenColumns;
+use SugarCommerce\ListTables\ListDate;
+use SugarCommerce\ListTables\Support\Row;
 
 /**
  * The cells every list draws the same way, as column types: a person, one

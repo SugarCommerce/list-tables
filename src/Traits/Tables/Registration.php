@@ -2,7 +2,7 @@
 /**
  * Table Registration
  *
- * @package     SugarCommerce\Tables
+ * @package     SugarCommerce\ListTables
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,16 +10,16 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Traits\Tables;
+namespace SugarCommerce\ListTables\Traits\Tables;
 
-use SugarCommerce\Tables\Editing\Reorder;
-use SugarCommerce\Tables\Editing\Routes;
-use SugarCommerce\Tables\SearchFilter;
-use SugarCommerce\Tables\Seen\Highlights;
-use SugarCommerce\Tables\Seen\Seen;
-use SugarCommerce\Tables\Table;
-use SugarCommerce\Tables\Transitions;
-use SugarCommerce\Tables\ToggleRoute;
+use SugarCommerce\ListTables\Editing\Reorder;
+use SugarCommerce\ListTables\Editing\Routes;
+use SugarCommerce\ListTables\SearchFilter;
+use SugarCommerce\ListTables\Seen\Highlights;
+use SugarCommerce\ListTables\Seen\Seen;
+use SugarCommerce\ListTables\Table;
+use SugarCommerce\ListTables\Transitions;
+use SugarCommerce\ListTables\ToggleRoute;
 
 /**
  * Turning a consumer's configuration array into a table this library can work with.

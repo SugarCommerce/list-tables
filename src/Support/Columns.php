@@ -4,7 +4,7 @@
  *
  * Handles automatic formatting of column values based on naming patterns.
  *
- * @package     SugarCommerce\Tables
+ * @package     SugarCommerce\ListTables
  * @copyright   Copyright (c) 2025, ArrayPress Limited
  * @license     GPL2+
  * @version     1.0.0
@@ -13,16 +13,16 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Support;
+namespace SugarCommerce\ListTables\Support;
 
 use SugarCommerce\Fields\Icons\Icons;
 use SugarCommerce\Fields\Support\Display;
 use SugarCommerce\StatusBadge\StatusBadge;
-use SugarCommerce\Tables\Traits\Columns\DateFormatters;
-use SugarCommerce\Tables\Traits\Columns\MoneyFormatters;
-use SugarCommerce\Tables\Traits\Columns\RelationFormatters;
-use SugarCommerce\Tables\Traits\Columns\StatusFormatters;
-use SugarCommerce\Tables\Traits\Columns\TextFormatters;
+use SugarCommerce\ListTables\Traits\Columns\DateFormatters;
+use SugarCommerce\ListTables\Traits\Columns\MoneyFormatters;
+use SugarCommerce\ListTables\Traits\Columns\RelationFormatters;
+use SugarCommerce\ListTables\Traits\Columns\StatusFormatters;
+use SugarCommerce\ListTables\Traits\Columns\TextFormatters;
 
 // Exit if accessed directly
 if ( ! defined( 'ABSPATH' ) ) {

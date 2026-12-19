@@ -2,16 +2,16 @@
 /**
  * Action notice tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Actions;
+namespace SugarCommerce\ListTables\Tests\Actions;
 
-use SugarCommerce\Tables\ActionNotice;
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\Outcome;
+use SugarCommerce\ListTables\ActionNotice;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\Outcome;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 
@@ -294,7 +294,7 @@ final class ActionNoticeTest extends TestCase {
 
 		// Kept under this build's name: another plugin's copy, on the same
 		// site, never reads it as its own.
-		$this->assertSame( [ 'sugarcommerce_tables_notice_7_' . $token ], array_keys( $GLOBALS['rt_transients'] ) );
+		$this->assertSame( [ 'sugarcommerce_list_tables_notice_7_' . $token ], array_keys( $GLOBALS['rt_transients'] ) );
 
 		$GLOBALS['rt_user_id'] = 8;
 		$this->assertNull( ActionNotice::take( $token ), 'Another user read the notice.' );

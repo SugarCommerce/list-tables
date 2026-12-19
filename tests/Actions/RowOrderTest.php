@@ -2,15 +2,15 @@
 /**
  * The order of a row's links.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Actions;
+namespace SugarCommerce\ListTables\Tests\Actions;
 
-use SugarCommerce\Tables\Table;
-use SugarCommerce\Tables\Tables;
+use SugarCommerce\ListTables\Table;
+use SugarCommerce\ListTables\Tables;
 use PHPUnit\Framework\TestCase;
 
 /**

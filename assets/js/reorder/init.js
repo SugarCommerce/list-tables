@@ -13,7 +13,7 @@ import { sortable } from './sortable';
  *
  * @param {Element}  list             The list's tbody.
  * @param {Object}   options          Options.
- * @param {Object}   options.config   This build's reorder entry of window.SugarCommerceTables.
+ * @param {Object}   options.config   This build's reorder entry of window.SugarCommerceListTables.
  * @param {Function} options.apiFetch api-fetch, or a fake.
  * @param {Function} options.speak    wp.a11y.speak, or a fake.
  * @return {Object} The list's order (createOrder()).

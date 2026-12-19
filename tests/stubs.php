@@ -6,7 +6,7 @@
  * needs a different and much smaller set than the field libraries do:
  * escaping, dates, and the handful of lookups a formatted column makes.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
@@ -339,7 +339,7 @@ if ( ! function_exists( 'wp_add_inline_script' ) ) {
 
 /**
  * The settings a script was handed in its build's entry of
- * window.SugarCommerceTables, decoded; null when it was handed none.
+ * window.SugarCommerceListTables, decoded; null when it was handed none.
  *
  * @param string $handle The script's handle.
  *
@@ -347,7 +347,7 @@ if ( ! function_exists( 'wp_add_inline_script' ) ) {
  */
 function rt_script_config( string $handle ): ?array {
 	foreach ( $GLOBALS['rt_inline_scripts'][ $handle ] ?? [] as [ $data, $position ] ) {
-		$prefix = 'window.SugarCommerceTables=window.SugarCommerceTables||{};window.SugarCommerceTables[' . json_encode( $handle ) . ']=';
+		$prefix = 'window.SugarCommerceListTables=window.SugarCommerceListTables||{};window.SugarCommerceListTables[' . json_encode( $handle ) . ']=';
 
 		if ( 'before' === $position && str_starts_with( $data, $prefix ) && str_ends_with( $data, ';' ) ) {
 			return json_decode( substr( $data, strlen( $prefix ), -1 ), true );

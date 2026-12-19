@@ -2,16 +2,16 @@
 /**
  * Tests of a Quick Edit field only some rows have.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Editing;
+namespace SugarCommerce\ListTables\Tests\Editing;
 
-use SugarCommerce\Tables\Editing\Routes;
-use SugarCommerce\Tables\InlineEdit;
-use SugarCommerce\Tables\Tables;
+use SugarCommerce\ListTables\Editing\Routes;
+use SugarCommerce\ListTables\InlineEdit;
+use SugarCommerce\ListTables\Tables;
 use PHPUnit\Framework\TestCase;
 use WP_REST_Request;
 

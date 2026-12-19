@@ -2,15 +2,15 @@
 /**
  * Quick-edit-only field tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Editing;
+namespace SugarCommerce\ListTables\Tests\Editing;
 
-use SugarCommerce\Tables\InlineEdit;
-use SugarCommerce\Tables\Editing\InlineEditSave;
+use SugarCommerce\ListTables\InlineEdit;
+use SugarCommerce\ListTables\Editing\InlineEditSave;
 use PHPUnit\Framework\TestCase;
 
 /**

@@ -2,17 +2,17 @@
 /**
  * Row highlight tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Seen;
+namespace SugarCommerce\ListTables\Tests\Seen;
 
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\Seen\Bars;
-use SugarCommerce\Tables\Seen\Highlights;
-use SugarCommerce\Tables\Table;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\Seen\Bars;
+use SugarCommerce\ListTables\Seen\Highlights;
+use SugarCommerce\ListTables\Table;
 
 /**
  * How a row is lit: the first state it is in, by priority, drawn as a bar
@@ -152,7 +152,7 @@ final class HighlightsTest extends SeenTestCase {
 							'color'    => '#dba617',
 							'priority' => 40,
 							'forced'   => 'double',
-							'when'     => static fn( object $row, string $table ): bool => 'pending' === $row->status && \SugarCommerce\Tables\Seen\Seen::is_new( $table, $row ),
+							'when'     => static fn( object $row, string $table ): bool => 'pending' === $row->status && \SugarCommerce\ListTables\Seen\Seen::is_new( $table, $row ),
 						],
 					],
 				],

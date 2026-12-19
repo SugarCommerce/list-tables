@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="Tables (formatting)">
+<ruleset name="List Tables (formatting)">
     <description>Formatting and style. Separate from the lint: a clean lint does not mean a clean format check.</description>
 
     <file>src</file>

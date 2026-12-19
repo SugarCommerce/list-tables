@@ -2,16 +2,16 @@
 /**
  * Row action tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Actions;
+namespace SugarCommerce\ListTables\Tests\Actions;
 
 use ReflectionMethod;
-use SugarCommerce\Tables\Table;
-use SugarCommerce\Tables\Tables;
+use SugarCommerce\ListTables\Table;
+use SugarCommerce\ListTables\Tables;
 use PHPUnit\Framework\TestCase;
 
 /**

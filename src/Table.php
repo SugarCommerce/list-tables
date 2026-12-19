@@ -7,7 +7,7 @@
  * creating admin list tables with automatic column formatting, row actions,
  * bulk actions, views, and filtering.
  *
- * @package     SugarCommerce\Tables
+ * @package     SugarCommerce\ListTables
  * @copyright   Copyright (c) 2025, ArrayPress Limited
  * @license     GPL2+
  * @version     2.0.0
@@ -16,21 +16,21 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables;
+namespace SugarCommerce\ListTables;
 
 use WP_List_Table;
-use SugarCommerce\Tables\Traits\Table\BulkActions;
-use SugarCommerce\Tables\Traits\Table\CellRenderer;
-use SugarCommerce\Tables\Traits\Table\ColumnDefinitions;
-use SugarCommerce\Tables\Traits\Table\ColumnRenderer;
-use SugarCommerce\Tables\Traits\Table\EmptyState;
-use SugarCommerce\Tables\Traits\Table\Filtering;
-use SugarCommerce\Tables\Traits\Table\Footer;
-use SugarCommerce\Tables\Traits\Table\QueryBuilder;
-use SugarCommerce\Tables\Traits\Table\RowActions;
-use SugarCommerce\Tables\Traits\Table\ViewsAndFilters;
-use SugarCommerce\Tables\Support\Request;
-use SugarCommerce\Tables\Support\Row;
+use SugarCommerce\ListTables\Traits\Table\BulkActions;
+use SugarCommerce\ListTables\Traits\Table\CellRenderer;
+use SugarCommerce\ListTables\Traits\Table\ColumnDefinitions;
+use SugarCommerce\ListTables\Traits\Table\ColumnRenderer;
+use SugarCommerce\ListTables\Traits\Table\EmptyState;
+use SugarCommerce\ListTables\Traits\Table\Filtering;
+use SugarCommerce\ListTables\Traits\Table\Footer;
+use SugarCommerce\ListTables\Traits\Table\QueryBuilder;
+use SugarCommerce\ListTables\Traits\Table\RowActions;
+use SugarCommerce\ListTables\Traits\Table\ViewsAndFilters;
+use SugarCommerce\ListTables\Support\Request;
+use SugarCommerce\ListTables\Support\Row;
 
 // Exit if accessed directly
 if ( ! defined( 'ABSPATH' ) ) {

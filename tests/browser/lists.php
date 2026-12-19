@@ -9,7 +9,7 @@
  * Run by bulk-confirm.spec.mjs, reorder.spec.mjs and tabs.spec.mjs with
  * `php tests/browser/lists.php`.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
@@ -17,12 +17,12 @@ declare( strict_types=1 );
 require dirname( __DIR__ ) . '/bootstrap.php';
 
 use SugarCommerce\Plugin\Runtime;
-use SugarCommerce\Tables\Editing\Reorder;
-use SugarCommerce\Tables\Editing\Routes;
-use SugarCommerce\Tables\Support\BulkConfirm;
-use SugarCommerce\Tables\Support\ScriptConfig;
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\Tabs;
+use SugarCommerce\ListTables\Editing\Reorder;
+use SugarCommerce\ListTables\Editing\Routes;
+use SugarCommerce\ListTables\Support\BulkConfirm;
+use SugarCommerce\ListTables\Support\ScriptConfig;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\Tabs;
 
 rt_reset_globals();
 

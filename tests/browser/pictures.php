@@ -10,15 +10,15 @@
  *
  * Run by pictures.spec.mjs with `php tests/browser/pictures.php`.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
 require dirname( __DIR__ ) . '/bootstrap.php';
 
-use SugarCommerce\Tables\Cells\Item;
-use SugarCommerce\Tables\Cells\Person;
+use SugarCommerce\ListTables\Cells\Item;
+use SugarCommerce\ListTables\Cells\Person;
 
 rt_reset_globals();
 

@@ -2,16 +2,16 @@
 /**
  * List table tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests;
+namespace SugarCommerce\ListTables\Tests;
 
 use SugarCommerce\Fields\Support\Presets;
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\Table;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\Table;
 use PHPUnit\Framework\TestCase;
 
 /**

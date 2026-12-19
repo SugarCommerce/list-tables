@@ -8,17 +8,17 @@
  *
  * Run by row-confirm.spec.mjs with `php tests/browser/row-actions.php`.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
 require dirname( __DIR__ ) . '/bootstrap.php';
 
-use SugarCommerce\Tables\Support\ScriptConfig;
-use SugarCommerce\Tables\Table;
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\Utils\Runtime;
+use SugarCommerce\ListTables\Support\ScriptConfig;
+use SugarCommerce\ListTables\Table;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\Utils\Runtime;
 
 rt_reset_globals();
 

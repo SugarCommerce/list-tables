@@ -58,7 +58,7 @@ const settings = ( build ) => ( {
  * @return {string} Markup.
  */
 const screen = ( build, deferred ) =>
-	`<div class="wrap" data-sugarcommerce-tables="${ build }"><h1>${ build }</h1>
+	`<div class="wrap" data-sugarcommerce-list-tables="${ build }"><h1>${ build }</h1>
 		<table class="wp-list-table widefat"><thead><tr><th id="total" class="manage-column column-total hidden">Total</th></tr></thead>
 		<tbody><tr><td class="column-total">${
 			deferred
@@ -81,7 +81,7 @@ const printed = ( build ) =>
 		const config = { build, ...settings( build )[ entry ] };
 
 		return (
-			`<script>window.SugarCommerceTables=window.SugarCommerceTables||{};window.SugarCommerceTables[${ JSON.stringify(
+			`<script>window.SugarCommerceListTables=window.SugarCommerceListTables||{};window.SugarCommerceListTables[${ JSON.stringify(
 				handle
 			) }]=${ JSON.stringify( config ) };</script>` +
 			`<script id="${ handle }-js">${ BUILT[ entry ].replace(
@@ -105,8 +105,8 @@ function load( screens ) {
 	dom = new JSDOM(
 		`<!doctype html><html><head><script>window.wp={apiFetch:function(o){window.sent.push(o.path||o.url);return new Promise(function(){});},domReady:function(f){f();},a11y:{speak:function(){}}};</script></head>` +
 			`<body><div id="adv-settings"><input type="checkbox" class="hide-column-tog" value="total"></div>${ screens }` +
-			printed( 'one-sugarcommerce-tables' ) +
-			printed( 'two-sugarcommerce-tables' ) +
+			printed( 'one-sugarcommerce-list-tables' ) +
+			printed( 'two-sugarcommerce-list-tables' ) +
 			'</body></html>',
 		{
 			runScripts: 'dangerously',
@@ -124,11 +124,13 @@ afterEach( () => dom && dom.window.close() );
 describe( 'lib/config.js', () => {
 	test( "a script's entry is the one its element's id names", () => {
 		const element = document.createElement( 'script' );
-		const registry = { 'one-sugarcommerce-tables-toggle': { build: 'x' } };
+		const registry = {
+			'one-sugarcommerce-list-tables-toggle': { build: 'x' },
+		};
 
-		element.id = 'one-sugarcommerce-tables-toggle-js';
+		element.id = 'one-sugarcommerce-list-tables-toggle-js';
 		expect( resolve( element, registry ) ).toBe(
-			registry[ 'one-sugarcommerce-tables-toggle' ]
+			registry[ 'one-sugarcommerce-list-tables-toggle' ]
 		);
 		expect( resolve( null, registry ) ).toBeUndefined();
 		expect( resolve( element, undefined ) ).toBeUndefined();
@@ -136,7 +138,7 @@ describe( 'lib/config.js', () => {
 
 	test( "a build's screen is the .wrap naming it, and it begins once", () => {
 		document.body.innerHTML =
-			'<div class="wrap" data-sugarcommerce-tables="one"></div><div class="wrap" data-sugarcommerce-tables="two"></div>';
+			'<div class="wrap" data-sugarcommerce-list-tables="one"></div><div class="wrap" data-sugarcommerce-list-tables="two"></div>';
 
 		const entry = { build: 'two' };
 
@@ -158,26 +160,27 @@ describe( 'lib/config.js', () => {
 } );
 
 test( "each build's scripts begin on its own screen only, its editor in its own entry", () => {
-	const { window } = load( screen( 'one-sugarcommerce-tables', false ) );
-	const registry = window.SugarCommerceTables;
+	const { window } = load( screen( 'one-sugarcommerce-list-tables', false ) );
+	const registry = window.SugarCommerceListTables;
 
 	for ( const entry of ENTRIES ) {
-		expect( registry[ `one-sugarcommerce-tables-${ entry }` ].bound ).toBe(
-			true
-		);
 		expect(
-			registry[ `two-sugarcommerce-tables-${ entry }` ].bound
+			registry[ `one-sugarcommerce-list-tables-${ entry }` ].bound
+		).toBe( true );
+		expect(
+			registry[ `two-sugarcommerce-list-tables-${ entry }` ].bound
 		).toBeUndefined();
 	}
 
-	const editor = registry[ 'one-sugarcommerce-tables-inline-edit' ].editor;
+	const editor =
+		registry[ 'one-sugarcommerce-list-tables-inline-edit' ].editor;
 
 	for ( const method of [ 'edit', 'save', 'revert', 'setBulk' ] ) {
 		expect( typeof editor[ method ] ).toBe( 'function' );
 	}
 
 	expect(
-		registry[ 'two-sugarcommerce-tables-inline-edit' ].editor
+		registry[ 'two-sugarcommerce-list-tables-inline-edit' ].editor
 	).not.toBe( editor );
 	expect( window.sugarCommerceInlineEditor ).toBeUndefined();
 	expect(
@@ -189,27 +192,27 @@ test( "each build's scripts begin on its own screen only, its editor in its own 
 
 test( "a toggle is pressed by its own build's script, through its own build's route", () => {
 	const { window, sent } = load(
-		screen( 'one-sugarcommerce-tables', false ) +
-			screen( 'two-sugarcommerce-tables', false )
+		screen( 'one-sugarcommerce-list-tables', false ) +
+			screen( 'two-sugarcommerce-list-tables', false )
 	);
 	const [ one, two ] = window.document.querySelectorAll(
 		'button.sugarcommerce-toggle'
 	);
 
 	one.click();
-	expect( sent ).toEqual( [ '/one-sugarcommerce-tables/7' ] );
+	expect( sent ).toEqual( [ '/one-sugarcommerce-list-tables/7' ] );
 
 	two.click();
 	expect( sent ).toEqual( [
-		'/one-sugarcommerce-tables/7',
-		'/two-sugarcommerce-tables/7',
+		'/one-sugarcommerce-list-tables/7',
+		'/two-sugarcommerce-list-tables/7',
 	] );
 } );
 
 test( "a deferred column reloads its own build's list, through its own route", () => {
 	const { window, sent } = load(
-		screen( 'one-sugarcommerce-tables', true ) +
-			screen( 'two-sugarcommerce-tables', false )
+		screen( 'one-sugarcommerce-list-tables', true ) +
+			screen( 'two-sugarcommerce-list-tables', false )
 	);
 	const box = window.document.querySelector( '.hide-column-tog' );
 
@@ -218,7 +221,7 @@ test( "a deferred column reloads its own build's list, through its own route", (
 
 	// Only build one's column was marks; build two's was drawn.
 	expect( sent ).toEqual( [
-		'one-sugarcommerce-tables/v1/demo/hidden-columns',
+		'one-sugarcommerce-list-tables/v1/demo/hidden-columns',
 	] );
 } );
 
@@ -232,7 +235,7 @@ test( "what somebody was told once is remembered under the toggle's build", () =
 
 	bindToggles( root, {
 		settings: {
-			build: 'one-sugarcommerce-tables',
+			build: 'one-sugarcommerce-list-tables',
 			columns: {
 				'demo:consent': {
 					confirmOn: 'Only if they agreed.',
@@ -255,6 +258,6 @@ test( "what somebody was told once is remembered under the toggle's build", () =
 	button.click();
 
 	expect( [ ...kept.keys() ] ).toEqual( [
-		'sugarcommerce-toggle-noted:one-sugarcommerce-tables:demo:consent:on',
+		'sugarcommerce-toggle-noted:one-sugarcommerce-list-tables:demo:consent:on',
 	] );
 } );

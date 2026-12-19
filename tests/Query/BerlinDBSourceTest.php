@@ -2,18 +2,18 @@
 /**
  * BerlinDB source tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Query;
+namespace SugarCommerce\ListTables\Tests\Query;
 
 use SugarCommerce\Data\Component;
-use SugarCommerce\Tables\Sources\BerlinDB;
+use SugarCommerce\ListTables\Sources\BerlinDB;
 use SugarCommerce\Geo\Countries;
-use SugarCommerce\Tables\Tests\Fixtures\FakeQuery;
-use SugarCommerce\Tables\Tests\Fixtures\FakeRelatedQuery;
+use SugarCommerce\ListTables\Tests\Fixtures\FakeQuery;
+use SugarCommerce\ListTables\Tests\Fixtures\FakeRelatedQuery;
 use PHPUnit\Framework\TestCase;
 
 require_once __DIR__ . '/../fixtures/berlindb-query.php';

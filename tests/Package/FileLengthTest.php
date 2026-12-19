@@ -2,12 +2,12 @@
 /**
  * File length tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Package;
+namespace SugarCommerce\ListTables\Tests\Package;
 
 use PHPUnit\Framework\TestCase;
 

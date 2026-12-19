@@ -2,17 +2,17 @@
 /**
  * Row actions that ask first.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Actions;
+namespace SugarCommerce\ListTables\Tests\Actions;
 
-use SugarCommerce\Tables\Outcome;
-use SugarCommerce\Tables\Support\Confirm;
-use SugarCommerce\Tables\Table;
-use SugarCommerce\Tables\Tables;
+use SugarCommerce\ListTables\Outcome;
+use SugarCommerce\ListTables\Support\Confirm;
+use SugarCommerce\ListTables\Table;
+use SugarCommerce\ListTables\Tables;
 use PHPUnit\Framework\TestCase;
 
 /**
@@ -154,7 +154,7 @@ final class ConfirmTest extends TestCase {
 		$this->assertMatchesRegularExpression( '/<a href="[^"]*action=refund[^"]*" class="" data-sugarcommerce-confirm="Refund Kit\?" data-sugarcommerce-confirm-answer="confirmed">Refund<\/a>/', $html );
 		$this->assertStringNotContainsString( 'confirmed=1', $html );
 		$this->assertStringNotContainsString( 'onclick', $html );
-		$this->assertContains( 'sugarcommerce-tables-row-confirm', $GLOBALS['rt_enqueued_scripts'] ?? [] );
+		$this->assertContains( 'sugarcommerce-list-tables-row-confirm', $GLOBALS['rt_enqueued_scripts'] ?? [] );
 	}
 
 	/**

@@ -1,4 +1,4 @@
-# Tables
+# List Tables
 
 A WordPress list table for your own data — the screen, the menu, the search,
 the sorting and the paging — from a description of the columns.
@@ -35,13 +35,13 @@ message follows.
 ## Installation
 
 ```bash
-composer require sugarcommerce/tables
+composer require sugarcommerce/list-tables
 ```
 
 ## Quick start
 
 ```php
-use SugarCommerce\Tables\Tables;
+use SugarCommerce\ListTables\Tables;
 
 Tables::register( 'my_orders', [
 	'page_title' => __( 'Orders', 'my-plugin' ),
@@ -341,7 +341,7 @@ in, newest first, and the list narrowed to the one chosen -- in the site's
 time zone, from a UTC BerlinDB date column.
 
 ```php
-use SugarCommerce\Tables\Months;
+use SugarCommerce\ListTables\Months;
 
 'filters' => [
     'm' => Months::filter( $wpdb->prefix . 'shop_products', 'date_created' ),
@@ -380,7 +380,7 @@ view the action was taken from: status, search, filters, sort and page.
 ```
 
 A handler that could not change a row says so, and the notice says which and
-why: `SugarCommerce\Tables\Outcome::fail( $id, 'Order #98 is refunded' );`.
+why: `SugarCommerce\ListTables\Outcome::fail( $id, 'Order #98 is refunded' );`.
 
 A redirect of your own can say an error by code, `?error=no_stock`, worded in
 the table's `errors`: `'errors' => [ 'no_stock' => __( 'Out of stock.', 'my-plugin' ) ]`.
@@ -400,7 +400,7 @@ beside the status links, the row Quick Edit redraws, Delete, and the
 `update` a status move writes through:
 
 ```php
-use SugarCommerce\Tables\Sources\BerlinDB;
+use SugarCommerce\ListTables\Sources\BerlinDB;
 
 'callbacks' => BerlinDB::callbacks( [
 	'query'      => \MyPlugin\Database\Queries\Order::class,
@@ -488,7 +488,7 @@ the capability sees the state and no button.
 ```php
 'columns' => [
 	'featured' => [
-		'label'  => SugarCommerce\Tables\Toggle::heading( __( 'Featured', 'my-plugin' ) ),
+		'label'  => SugarCommerce\ListTables\Toggle::heading( __( 'Featured', 'my-plugin' ) ),
 		'width'  => '4em',
 		'toggle' => [
 			'style'        => 'star',
@@ -540,7 +540,7 @@ that column's callback:
 	'email' => [
 		'label'    => __( 'Email', 'my-plugin' ),
 		'callback' => static fn( $row ): string => esc_html( $row->email )
-			. SugarCommerce\Tables\Toggle::render( 'my_customers', 'consent', $row ),
+			. SugarCommerce\ListTables\Toggle::render( 'my_customers', 'consent', $row ),
 	],
 ],
 ```
@@ -548,7 +548,7 @@ that column's callback:
 With `rest`, the answer is read back for the state (`rest.state`, the key
 by default) and, if `rest.since` names a date field, the tooltip's
 `since_label` ("Since %s"). With `save`, the route is
-`sugarcommerce-tables/v1/{table_id}/toggle/{id}` (`ToggleRoute::path()`; a Strauss
+`sugarcommerce-list-tables/v1/{table_id}/toggle/{id}` (`ToggleRoute::path()`; a Strauss
 build puts its own prefix first, so two plugins never share one); `save` answers `true`,
 `false`, a `WP_Error`, or `[ 'on' => bool, 'since' => string ]`. Register
 the table by `init`, so the route exists on the REST request. `failed`
@@ -632,7 +632,7 @@ it, once; with nothing to open, the cell is text; with nobody, a dash.
 
 The cell lays itself out with inline styles, so it is the same inside a
 panel's table on a screen that never loaded this library's stylesheet. It is
-`SugarCommerce\Tables\Cells\Person::cell( $parts )` for a cell drawn by
+`SugarCommerce\ListTables\Cells\Person::cell( $parts )` for a cell drawn by
 hand, and `sugarcommerce_table_person_cell_{table_id}` filters it in a table.
 
 ## One thing a row names, with its picture
@@ -650,7 +650,7 @@ it, and quieter lines beneath. Its `item` callable returns the parts:
 		'link'    => '',                             // escaped markup in place of the title
 		'tooltip' => implode( ', ', $order->names ), // text; the title when left out
 		'more'    => count( $order->names ) - 1,     // "+ 2 others"; or your own text
-		'picture' => SugarCommerce\Tables\Cells\Item::picture( (int) $order->image_id, 'box', 24 ),
+		'picture' => SugarCommerce\ListTables\Cells\Item::picture( (int) $order->image_id, 'box', 24 ),
 		'lines'   => [ esc_html( $order->downloads_line ) ], // escaped markup, a line each
 		'whole'   => false, // true: never cut short; 'narrow': not on a phone, where it is all the row shows
 		'strong'  => false, // true: a row title's weight and colour (a link keeps its own)
@@ -697,7 +697,7 @@ core's own Apply, in the same form and under the nonce core already checked.
 For a cell drawn by hand:
 
 ```php
-use SugarCommerce\Tables\ListDate;
+use SugarCommerce\ListTables\ListDate;
 
 ListDate::cell( $row->date_renews, ListDate::mode( 'my_plugin_list_dates' ), [ 'none' => __( 'Never', 'my-plugin' ) ] );
 ```
@@ -795,7 +795,7 @@ on its own after a Quick Edit comes back lit as it was.
 
 Hearing about a row reads nothing, and is all that is hooked outside the
 list's own screen. Tables registered on admin screens only should also call
-`SugarCommerce\Tables\Seen\Seen::register( 'shop_orders', [ 'seen' => [ ... ] ] )`
+`SugarCommerce\ListTables\Seen\Seen::register( 'shop_orders', [ 'seen' => [ ... ] ] )`
 on every request, so a row made in a webhook is heard. The count is one
 query (or a `count` callable, for rows that are not a table of their own,
 with `newest` beside it), kept in the object cache for a minute.
@@ -810,7 +810,7 @@ your own -- reviews waiting, say -- is `MenuCount::markup( $count, $said )`,
 `$said` being what a screen reader is told:
 
 ```php
-use SugarCommerce\Tables\Seen\MenuCount;
+use SugarCommerce\ListTables\Seen\MenuCount;
 
 $title = __( 'Reviews', 'my-plugin' ) . ' ' . MenuCount::markup( $waiting, sprintf( __( '%s waiting', 'my-plugin' ), number_format_i18n( $waiting ) ) );
 ```
@@ -1120,10 +1120,10 @@ sentence. The strings come from PHP, already translated, as they always have.
 What other code may rely on:
 
 * the handles (`Runtime::handle( 'reorder' )` and the rest), in the footer;
-* each script's settings, in its build's entry of `window.SugarCommerceTables`
+* each script's settings, in its build's entry of `window.SugarCommerceListTables`
   keyed by its handle (below);
 * the quick editor, with `edit()`, `save()`, `revert()` and `setBulk()`, at
-  `window.SugarCommerceTables[ handle ].editor`, the handle being the
+  `window.SugarCommerceListTables[ handle ].editor`, the handle being the
   `inline-edit` script's;
 * the classes: the drag keeps jQuery UI sortable's (`ui-sortable`,
   `ui-sortable-handle`, `ui-sortable-helper`, `ui-sortable-placeholder`), which
@@ -1185,17 +1185,17 @@ differs from what was committed.
 ### Two plugins, one page
 
 Every plugin bundling a Strauss-prefixed copy of this library loads each
-script under its own handles, `{prefix}-sugarcommerce-tables-{entry}`
-(`sugarcommerce-tables-{entry}` unprefixed), and nothing it sets on the page is
+script under its own handles, `{prefix}-sugarcommerce-list-tables-{entry}`
+(`sugarcommerce-list-tables-{entry}` unprefixed), and nothing it sets on the page is
 a name another copy would set too:
 
 * PHP files each script's settings under its handle in one registry
   (`Support\ScriptConfig::attach()`), with the build they belong to:
-  `window.SugarCommerceTables["sugarcommerce-tables-toggle"] = { build:
-  "sugarcommerce-tables", columns: … }`. A script finds its own entry from the
+  `window.SugarCommerceListTables["sugarcommerce-list-tables-toggle"] = { build:
+  "sugarcommerce-list-tables", columns: … }`. A script finds its own entry from the
   id WordPress gives its element, `{handle}-js` (`lib/config`).
 * The screen names its build too, on its `.wrap`:
-  `data-sugarcommerce-tables="sugarcommerce-tables"`. A script listens inside
+  `data-sugarcommerce-list-tables="sugarcommerce-list-tables"`. A script listens inside
   its own build's screen and nowhere else -- another plugin's copy, of
   whatever version, never presses this one's toggles, opens its editors or
   reloads its list -- and keeps the flag that it has begun (`bound`) in its
@@ -1208,9 +1208,9 @@ A plugin's own script reaches the quick editor through its build:
 
 ```js
 const build = document
-	.querySelector( '[data-sugarcommerce-tables]' )
-	.getAttribute( 'data-sugarcommerce-tables' );
-const editor = window.SugarCommerceTables[ build + '-inline-edit' ].editor;
+	.querySelector( '[data-sugarcommerce-list-tables]' )
+	.getAttribute( 'data-sugarcommerce-list-tables' );
+const editor = window.SugarCommerceListTables[ build + '-inline-edit' ].editor;
 
 editor.revert();
 ```

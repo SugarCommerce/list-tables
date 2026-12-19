@@ -2,28 +2,28 @@
 /**
  * Runtime name derivation tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Package;
+namespace SugarCommerce\ListTables\Tests\Package;
 
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 use ReflectionProperty;
-use SugarCommerce\Tables\Editing\Routes;
-use SugarCommerce\Tables\Seen\Bars;
-use SugarCommerce\Tables\Seen\Rows;
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\ToggleRoute;
-use SugarCommerce\Tables\Utils\Runtime;
+use SugarCommerce\ListTables\Editing\Routes;
+use SugarCommerce\ListTables\Seen\Bars;
+use SugarCommerce\ListTables\Seen\Rows;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\ToggleRoute;
+use SugarCommerce\ListTables\Utils\Runtime;
 
 /**
  * Every handle, route, admin-ajax action and cache group comes from the
  * namespace this copy is compiled under. A plain install is
- * `sugarcommerce-tables`; a Strauss build under `MyShop\` is
- * `myshop-sugarcommerce-tables`, so two plugins never answer each other's
+ * `sugarcommerce-list-tables`; a Strauss build under `MyShop\` is
+ * `myshop-sugarcommerce-list-tables`, so two plugins never answer each other's
  * requests or load each other's script.
  */
 final class RuntimeTest extends TestCase {
@@ -32,33 +32,33 @@ final class RuntimeTest extends TestCase {
 	 * Unprefixed, the library's own id.
 	 */
 	public function test_unprefixed(): void {
-		$this->assertSame( 'sugarcommerce-tables', Runtime::prefix() );
-		$this->assertSame( 'sugarcommerce-tables', Runtime::prefix_for( 'SugarCommerce\Tables\Utils' ) );
-		$this->assertSame( 'sugarcommerce-tables', Runtime::prefix_for( '' ) );
+		$this->assertSame( 'sugarcommerce-list-tables', Runtime::prefix() );
+		$this->assertSame( 'sugarcommerce-list-tables', Runtime::prefix_for( 'SugarCommerce\ListTables\Utils' ) );
+		$this->assertSame( 'sugarcommerce-list-tables', Runtime::prefix_for( '' ) );
 	}
 
 	/**
 	 * Prefixed, the plugin's root namespace first, slugged.
 	 */
 	public function test_prefixed(): void {
-		$this->assertSame( 'myshop-sugarcommerce-tables', Runtime::prefix_for( 'MyShop\SugarCommerce\Tables\Utils' ) );
-		$this->assertSame( 'my-shop-sugarcommerce-tables', Runtime::prefix_for( 'My_Shop\SugarCommerce\Tables\Utils' ) );
+		$this->assertSame( 'myshop-sugarcommerce-list-tables', Runtime::prefix_for( 'MyShop\SugarCommerce\ListTables\Utils' ) );
+		$this->assertSame( 'my-shop-sugarcommerce-list-tables', Runtime::prefix_for( 'My_Shop\SugarCommerce\ListTables\Utils' ) );
 	}
 
 	/**
 	 * What each accessor makes of the prefix, and where they are used.
 	 */
 	public function test_accessors(): void {
-		$this->assertSame( 'sugarcommerce-tables/v1', Runtime::rest_namespace() );
-		$this->assertSame( 'sugarcommerce-tables', Runtime::handle() );
-		$this->assertSame( 'sugarcommerce-tables-toggle', Runtime::handle( 'toggle' ) );
-		$this->assertSame( 'sugarcommerce_tables', Runtime::key() );
-		$this->assertSame( 'sugarcommerce_tables_quick_edit', Runtime::key( 'quick_edit' ) );
+		$this->assertSame( 'sugarcommerce-list-tables/v1', Runtime::rest_namespace() );
+		$this->assertSame( 'sugarcommerce-list-tables', Runtime::handle() );
+		$this->assertSame( 'sugarcommerce-list-tables-toggle', Runtime::handle( 'toggle' ) );
+		$this->assertSame( 'sugarcommerce_list_tables', Runtime::key() );
+		$this->assertSame( 'sugarcommerce_list_tables_quick_edit', Runtime::key( 'quick_edit' ) );
 
-		$this->assertSame( 'sugarcommerce-tables/v1/shop_orders/toggle', ToggleRoute::path( 'shop_orders' ) );
-		$this->assertSame( 'sugarcommerce-tables/v1/shop_orders/reorder', Routes::path( 'shop_orders', 'reorder' ) );
-		$this->assertSame( 'sugarcommerce-tables-highlights', Bars::handle() );
-		$this->assertSame( 'sugarcommerce-tables-seen', Rows::cache_group() );
+		$this->assertSame( 'sugarcommerce-list-tables/v1/shop_orders/toggle', ToggleRoute::path( 'shop_orders' ) );
+		$this->assertSame( 'sugarcommerce-list-tables/v1/shop_orders/reorder', Routes::path( 'shop_orders', 'reorder' ) );
+		$this->assertSame( 'sugarcommerce-list-tables-highlights', Bars::handle() );
+		$this->assertSame( 'sugarcommerce-list-tables-seen', Rows::cache_group() );
 	}
 
 	/**
@@ -79,11 +79,11 @@ final class RuntimeTest extends TestCase {
 
 		( new ReflectionMethod( Tables::class, 'do_enqueue_assets' ) )->invoke( null, [ 'quick_edit' => [ 'status' => [ 'label' => 'Status' ] ] ], 'orders' );
 
-		$this->assertSame( 'sugarcommerce-tables/v1/orders/quick-edit', rt_script_config( 'sugarcommerce-tables-inline-edit' )['path'] ?? null );
+		$this->assertSame( 'sugarcommerce-list-tables/v1/orders/quick-edit', rt_script_config( 'sugarcommerce-list-tables-inline-edit' )['path'] ?? null );
 
 		// The script sends it through api-fetch (tests/js/inline-edit.test.js),
 		// from the build, with nothing of jQuery.
-		[ $src, $deps ] = $GLOBALS['rt_scripts']['sugarcommerce-tables-inline-edit'] ?? [ '', [] ];
+		[ $src, $deps ] = $GLOBALS['rt_scripts']['sugarcommerce-list-tables-inline-edit'] ?? [ '', [] ];
 
 		$this->assertStringEndsWith( '/assets/build/inline-edit.js', (string) $src );
 		$this->assertContains( 'wp-api-fetch', $deps );
@@ -97,16 +97,16 @@ final class RuntimeTest extends TestCase {
 	 */
 	public function test_a_family_plugin_build_is_not_taken_for_the_library(): void {
 		$this->assertSame(
-			'sugarcommerce-playground-vendor-sugarcommerce-tables',
-			Runtime::prefix_for( 'SugarCommerce\\Playground\\Vendor\\SugarCommerce\\Tables\\Utils' )
+			'sugarcommerce-playground-vendor-sugarcommerce-list-tables',
+			Runtime::prefix_for( 'SugarCommerce\\Playground\\Vendor\\SugarCommerce\\ListTables\\Utils' )
 		);
 		$this->assertNotSame(
-			Runtime::prefix_for( 'SugarCommerce\\Playground\\Vendor\\SugarCommerce\\Tables\\Utils' ),
-			Runtime::prefix_for( 'SugarCommerce\\Members\\Vendor\\SugarCommerce\\Tables\\Utils' ),
+			Runtime::prefix_for( 'SugarCommerce\\Playground\\Vendor\\SugarCommerce\\ListTables\\Utils' ),
+			Runtime::prefix_for( 'SugarCommerce\\Members\\Vendor\\SugarCommerce\\ListTables\\Utils' ),
 			'Two family plugins share a name.'
 		);
-		$this->assertSame( 'sugarcart-sugarcommerce-tables', Runtime::prefix_for( 'SugarCart\\Vendor\\SugarCommerce\\Tables\\Utils' ) );
-		$this->assertSame( 'sugarcommerce-tables', Runtime::prefix_for( '\\SugarCommerce\\Tables\\Utils\\' ) );
+		$this->assertSame( 'sugarcart-sugarcommerce-list-tables', Runtime::prefix_for( 'SugarCart\\Vendor\\SugarCommerce\\ListTables\\Utils' ) );
+		$this->assertSame( 'sugarcommerce-list-tables', Runtime::prefix_for( '\\SugarCommerce\\ListTables\\Utils\\' ) );
 	}
 
 	/**
@@ -116,14 +116,14 @@ final class RuntimeTest extends TestCase {
 	 * names.
 	 */
 	public function test_a_plugins_own_lib_namespace_names_the_build(): void {
-		$this->assertSame( 'arraypress-edd-fraudfilter-sugarcommerce-tables', Runtime::prefix_for( 'ArrayPress\\EDD\\FraudFilter\\Lib\\Tables\\Utils' ) );
+		$this->assertSame( 'arraypress-edd-fraudfilter-sugarcommerce-list-tables', Runtime::prefix_for( 'ArrayPress\\EDD\\FraudFilter\\Lib\\ListTables\\Utils' ) );
 		$this->assertNotSame(
-			Runtime::prefix_for( 'ArrayPress\\EDD\\FraudFilter\\Lib\\Tables\\Utils' ),
-			Runtime::prefix_for( 'ArrayPress\\EDD\\SalePrices\\Lib\\Tables\\Utils' ),
+			Runtime::prefix_for( 'ArrayPress\\EDD\\FraudFilter\\Lib\\ListTables\\Utils' ),
+			Runtime::prefix_for( 'ArrayPress\\EDD\\SalePrices\\Lib\\ListTables\\Utils' ),
 			'Two plugins of one vendor share a name.'
 		);
-		$this->assertSame( 'playground-sugarcommerce-tables', Runtime::prefix_for( 'Playground\\Lib\\Tables\\Utils' ), 'A one-segment Lib changed its name.' );
-		$this->assertSame( 'sugarcart-sugarcommerce-tables', Runtime::prefix_for( 'SugarCart\\Vendor\\SugarCommerce\\Tables\\Utils' ), 'A prefix changed its name.' );
-		$this->assertSame( 'sugarcommerce-tables', Runtime::prefix_for( 'SugarCommerce\\Tables\\Utils' ), 'The unprefixed copy changed its name.' );
+		$this->assertSame( 'playground-sugarcommerce-list-tables', Runtime::prefix_for( 'Playground\\Lib\\ListTables\\Utils' ), 'A one-segment Lib changed its name.' );
+		$this->assertSame( 'sugarcart-sugarcommerce-list-tables', Runtime::prefix_for( 'SugarCart\\Vendor\\SugarCommerce\\ListTables\\Utils' ), 'A prefix changed its name.' );
+		$this->assertSame( 'sugarcommerce-list-tables', Runtime::prefix_for( 'SugarCommerce\\ListTables\\Utils' ), 'The unprefixed copy changed its name.' );
 	}
 }

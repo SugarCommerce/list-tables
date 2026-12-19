@@ -2,7 +2,7 @@
 /**
  * Row Actions
  *
- * @package     SugarCommerce\Tables
+ * @package     SugarCommerce\ListTables
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,16 +10,16 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Traits\Tables;
+namespace SugarCommerce\ListTables\Traits\Tables;
 
-use SugarCommerce\Tables\ActionNotice;
-use SugarCommerce\Tables\InlineEdit;
-use SugarCommerce\Tables\Editing\InlineEditSave;
-use SugarCommerce\Tables\Outcome;
-use SugarCommerce\Tables\Support\Confirm;
-use SugarCommerce\Tables\Support\Request;
-use SugarCommerce\Tables\Table;
-use SugarCommerce\Tables\Support\ViewState;
+use SugarCommerce\ListTables\ActionNotice;
+use SugarCommerce\ListTables\InlineEdit;
+use SugarCommerce\ListTables\Editing\InlineEditSave;
+use SugarCommerce\ListTables\Outcome;
+use SugarCommerce\ListTables\Support\Confirm;
+use SugarCommerce\ListTables\Support\Request;
+use SugarCommerce\ListTables\Table;
+use SugarCommerce\ListTables\Support\ViewState;
 
 /**
  * Acting on a single row, before anything is drawn.

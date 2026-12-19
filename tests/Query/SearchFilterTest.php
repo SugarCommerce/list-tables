@@ -2,16 +2,16 @@
 /**
  * Search filter tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Query;
+namespace SugarCommerce\ListTables\Tests\Query;
 
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\SearchFilter;
-use SugarCommerce\Tables\Table;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\SearchFilter;
+use SugarCommerce\ListTables\Table;
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
 

@@ -3,8 +3,8 @@
  *
  * The editor is reachable from a plugin's own script -- to open or close it,
  * as core's posts screen offers `inlineEditPost` -- in this build's entry of
- * the registry: `window.SugarCommerceTables[ handle ].editor`, the handle
- * being this script's (`{prefix}-sugarcommerce-tables-inline-edit`). Never a
+ * the registry: `window.SugarCommerceListTables[ handle ].editor`, the handle
+ * being this script's (`{prefix}-sugarcommerce-list-tables-inline-edit`). Never a
  * fixed global: two plugins' copies would each set it, and the last would
  * answer for both.
  */

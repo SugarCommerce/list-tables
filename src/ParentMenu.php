@@ -10,7 +10,7 @@
  * that WordPress creates to match the parent, so the first real submenu
  * page becomes the default landing page.
  *
- * @package     SugarCommerce\Tables
+ * @package     SugarCommerce\ListTables
  * @copyright   Copyright (c) 2025, ArrayPress Limited
  * @license     GPL2+
  * @version     1.0.0
@@ -19,7 +19,7 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables;
+namespace SugarCommerce\ListTables;
 
 // Exit if accessed directly
 if ( ! defined( 'ABSPATH' ) ) {

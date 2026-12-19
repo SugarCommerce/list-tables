@@ -10,15 +10,15 @@
  *
  * Run by layout.spec.mjs with `php tests/browser/render.php`.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
 require dirname( __DIR__ ) . '/bootstrap.php';
 
-use SugarCommerce\Tables\Table;
-use SugarCommerce\Tables\Tables;
+use SugarCommerce\ListTables\Table;
+use SugarCommerce\ListTables\Tables;
 
 rt_reset_globals();
 

@@ -22,7 +22,7 @@ import { post as send } from '../../assets/js/inline-edit/post';
 import { fakePost, inlinePage, rowMarkup } from './support/inline';
 
 const SETTINGS = {
-	path: 'sugarcommerce-tables/v1/orders/quick-edit',
+	path: 'sugarcommerce-list-tables/v1/orders/quick-edit',
 	error: 'The change could not be saved.',
 	saved: 'Changes saved.',
 	removeFromBulk: 'Remove from Bulk Edit',
@@ -282,7 +282,7 @@ describe( 'saving Quick Edit', () => {
 
 		expect( post.calls ).toHaveLength( 1 );
 		expect( post.calls[ 0 ][ 0 ] ).toBe(
-			'sugarcommerce-tables/v1/orders/quick-edit/11'
+			'sugarcommerce-list-tables/v1/orders/quick-edit/11'
 		);
 		expect( post.calls[ 0 ][ 1 ] ).toBe(
 			'labels%5B%5D=&labels%5B%5D=1&labels%5B%5D=2&status=complete&note=line%20one%0D%0Aline%20two&extra=from%20the%20hook&_inline_edit=qnonce&table_id=orders&item_id=11'
@@ -783,7 +783,7 @@ describe( "the quick editor's request", () => {
 		);
 
 		const answer = await send(
-			'sugarcommerce-tables/v1/orders/quick-edit/11',
+			'sugarcommerce-list-tables/v1/orders/quick-edit/11',
 			'status=complete&labels%5B%5D=2',
 			apiFetch
 		);
@@ -791,7 +791,7 @@ describe( "the quick editor's request", () => {
 		const options = apiFetch.mock.calls[ 0 ][ 0 ];
 
 		expect( options.path ).toBe(
-			'sugarcommerce-tables/v1/orders/quick-edit/11'
+			'sugarcommerce-list-tables/v1/orders/quick-edit/11'
 		);
 		expect( options.method ).toBe( 'POST' );
 		expect( options.body.toString() ).toBe(

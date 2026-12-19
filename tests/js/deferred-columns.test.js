@@ -79,7 +79,7 @@ beforeEach( () => {
 	// A page loaded afresh: one watcher, waiting for nothing.
 	stop();
 	stop = watchDeferredColumns( document, {
-		path: 'sugarcommerce-tables/v1/demo/hidden-columns',
+		path: 'sugarcommerce-list-tables/v1/demo/hidden-columns',
 		screen: 'playground_page_playground-tables',
 		apiFetch,
 		reload,
@@ -91,7 +91,7 @@ test( "switching one on saves core's choice, then loads the list again", async (
 
 	expect( apiFetch ).toHaveBeenCalledTimes( 1 );
 	expect( apiFetch.mock.calls[ 0 ][ 0 ] ).toEqual( {
-		path: 'sugarcommerce-tables/v1/demo/hidden-columns',
+		path: 'sugarcommerce-list-tables/v1/demo/hidden-columns',
 		method: 'POST',
 		data: {
 			screen: 'playground_page_playground-tables',

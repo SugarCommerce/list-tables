@@ -2,18 +2,18 @@
 /**
  * A table's layout: core's.
  *
- * @package SugarCommerce\Tables\Tests
+ * @package SugarCommerce\ListTables\Tests
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Page;
+namespace SugarCommerce\ListTables\Tests\Page;
 
 use PHPUnit\Framework\TestCase;
 use ReflectionMethod;
-use SugarCommerce\Tables\Table;
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\Utils\Runtime;
+use SugarCommerce\ListTables\Table;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\Utils\Runtime;
 
 /**
  * Core's list-table layout and column sizing, untouched.

@@ -7,14 +7,14 @@
  *
  * Run by item-row.spec.mjs with `php tests/browser/item-row.php`.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
 require dirname( __DIR__ ) . '/bootstrap.php';
 
-use SugarCommerce\Tables\Cells\Item;
+use SugarCommerce\ListTables\Cells\Item;
 
 rt_reset_globals();
 

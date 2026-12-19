@@ -2,17 +2,17 @@
 /**
  * Editing Routes
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Editing;
+namespace SugarCommerce\ListTables\Editing;
 
-use SugarCommerce\Tables\HiddenColumns;
-use SugarCommerce\Tables\InlineEdit;
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\Utils\Runtime;
+use SugarCommerce\ListTables\HiddenColumns;
+use SugarCommerce\ListTables\InlineEdit;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\Utils\Runtime;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;

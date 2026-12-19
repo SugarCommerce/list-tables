@@ -2,18 +2,18 @@
 /**
  * Inline Edit Save
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Editing;
+namespace SugarCommerce\ListTables\Editing;
 
-use SugarCommerce\Tables\ActionNotice;
-use SugarCommerce\Tables\InlineEdit;
-use SugarCommerce\Tables\Outcome;
-use SugarCommerce\Tables\Table;
-use SugarCommerce\Tables\Tables;
+use SugarCommerce\ListTables\ActionNotice;
+use SugarCommerce\ListTables\InlineEdit;
+use SugarCommerce\ListTables\Outcome;
+use SugarCommerce\ListTables\Table;
+use SugarCommerce\ListTables\Tables;
 
 defined( 'ABSPATH' ) || exit;
 

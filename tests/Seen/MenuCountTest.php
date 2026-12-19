@@ -2,14 +2,14 @@
 /**
  * Menu count tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Seen;
+namespace SugarCommerce\ListTables\Tests\Seen;
 
-use SugarCommerce\Tables\Seen\MenuCount;
+use SugarCommerce\ListTables\Seen\MenuCount;
 
 /**
  * A count beside the list in the menu: core's bubble, said aloud, and gone

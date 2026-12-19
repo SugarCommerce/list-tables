@@ -11,7 +11,7 @@
  * test is that the subclass's own decisions — which columns, which views,
  * which query arguments — are reachable and correct.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );

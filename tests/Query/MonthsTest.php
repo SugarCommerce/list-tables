@@ -2,15 +2,15 @@
 /**
  * The "All dates" filter.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Query;
+namespace SugarCommerce\ListTables\Tests\Query;
 
 use PHPUnit\Framework\TestCase;
-use SugarCommerce\Tables\Months;
+use SugarCommerce\ListTables\Months;
 
 /**
  * Months a table has rows in, newest first; a month chosen narrows the
@@ -135,7 +135,7 @@ final class MonthsTest extends TestCase {
 			'number' => 20,
 		];
 
-		$this->assertArrayHasKey( 'date_created_query', \SugarCommerce\Tables\Sources\BerlinDB::query_args( $args, [ 'months' => 'date_created' ] ) );
-		$this->assertArrayNotHasKey( 'date_created_query', \SugarCommerce\Tables\Sources\BerlinDB::query_args( $args, [] ), 'Only when asked.' );
+		$this->assertArrayHasKey( 'date_created_query', \SugarCommerce\ListTables\Sources\BerlinDB::query_args( $args, [ 'months' => 'date_created' ] ) );
+		$this->assertArrayNotHasKey( 'date_created_query', \SugarCommerce\ListTables\Sources\BerlinDB::query_args( $args, [] ), 'Only when asked.' );
 	}
 }

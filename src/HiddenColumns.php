@@ -2,7 +2,7 @@
 /**
  * Hidden Columns
  *
- * @package     SugarCommerce\Tables
+ * @package     SugarCommerce\ListTables
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,12 +10,12 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables;
+namespace SugarCommerce\ListTables;
 
 use SugarCommerce\Plugin\Assets;
-use SugarCommerce\Tables\Editing\Routes;
-use SugarCommerce\Tables\Utils\Runtime;
-use SugarCommerce\Tables\Support\ScriptConfig;
+use SugarCommerce\ListTables\Editing\Routes;
+use SugarCommerce\ListTables\Utils\Runtime;
+use SugarCommerce\ListTables\Support\ScriptConfig;
 
 defined( 'ABSPATH' ) || exit;
 

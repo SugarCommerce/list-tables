@@ -2,7 +2,7 @@
 /**
  * Runtime Key Derivation
  *
- * @package     SugarCommerce\Tables
+ * @package     SugarCommerce\ListTables
  * @copyright   Copyright (c) 2025, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,7 +10,7 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Utils;
+namespace SugarCommerce\ListTables\Utils;
 
 use SugarCommerce\Plugin\Build;
 
@@ -38,7 +38,7 @@ use SugarCommerce\Plugin\Build;
  *
  * The derivation exploits the one thing Strauss does rewrite: this file's
  * namespace. In a prefixed build `__NAMESPACE__` begins with the consumer's
- * prefix ("MyPlugin\SugarCommerce\Tables\Utils"), unique per plugin by
+ * prefix ("MyPlugin\SugarCommerce\ListTables\Utils"), unique per plugin by
  * construction, so every key comes out distinct with no configuration.
  *
  * @since 1.0.0
@@ -48,11 +48,11 @@ final class Runtime {
 	/**
 	 * This library's own identifier, used when running unprefixed.
 	 */
-	private const string LIBRARY = 'sugarcommerce-tables';
+	private const string LIBRARY = 'sugarcommerce-list-tables';
 
 	/**
 	 * How many segments this class's own namespace has --
-	 * SugarCommerce\Tables\Utils -- before any prefix. Counted rather than
+	 * SugarCommerce\ListTables\Utils -- before any prefix. Counted rather than
 	 * written out: Strauss rewrites a namespace it finds in a string, and
 	 * would prefix the very thing being compared against.
 	 */
@@ -61,8 +61,8 @@ final class Runtime {
 	/**
 	 * The per-build prefix.
 	 *
-	 * "sugarcommerce-tables" for a plain Composer install -- development, or a single
-	 * consumer that does not use Strauss -- and "{prefix}-sugarcommerce-tables" for a
+	 * "sugarcommerce-list-tables" for a plain Composer install -- development, or a single
+	 * consumer that does not use Strauss -- and "{prefix}-sugarcommerce-list-tables" for a
 	 * prefixed build.
 	 *
 	 * @return string

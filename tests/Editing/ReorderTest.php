@@ -2,17 +2,17 @@
 /**
  * Reorder tests.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Editing;
+namespace SugarCommerce\ListTables\Tests\Editing;
 
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\Editing\Reorder;
-use SugarCommerce\Tables\Editing\Routes;
-use SugarCommerce\Tables\Table;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\Editing\Reorder;
+use SugarCommerce\ListTables\Editing\Routes;
+use SugarCommerce\ListTables\Table;
 use PHPUnit\Framework\TestCase;
 use WP_REST_Request;
 
@@ -299,7 +299,7 @@ final class ReorderTest extends TestCase {
 		$this->register();
 		Routes::register_routes();
 
-		$route = $GLOBALS['rt_routes']['sugarcommerce-tables/v1/demo/reorder'] ?? null;
+		$route = $GLOBALS['rt_routes']['sugarcommerce-list-tables/v1/demo/reorder'] ?? null;
 
 		$this->assertNotNull( $route );
 		$this->assertSame( 'POST', $route['methods'] );
@@ -345,8 +345,8 @@ final class ReorderTest extends TestCase {
 	public function test_each_table_has_its_own_route(): void {
 		$this->register();
 
-		$this->assertSame( 'sugarcommerce-tables/v1/demo/reorder', Routes::path( 'demo', 'reorder' ) );
-		$this->assertSame( 'sugarcommerce-tables/v1/other/reorder', Routes::path( 'other', 'reorder' ) );
+		$this->assertSame( 'sugarcommerce-list-tables/v1/demo/reorder', Routes::path( 'demo', 'reorder' ) );
+		$this->assertSame( 'sugarcommerce-list-tables/v1/other/reorder', Routes::path( 'other', 'reorder' ) );
 	}
 
 	/**
@@ -369,19 +369,19 @@ final class ReorderTest extends TestCase {
 
 		Reorder::enqueue();
 
-		[ $src, $deps ] = $GLOBALS['rt_scripts']['sugarcommerce-tables-reorder'] ?? [ '', [] ];
+		[ $src, $deps ] = $GLOBALS['rt_scripts']['sugarcommerce-list-tables-reorder'] ?? [ '', [] ];
 
 		$this->assertStringEndsWith( '/assets/build/reorder.js', (string) $src );
 		$this->assertContains( 'wp-a11y', $deps );
 		$this->assertSame( [], preg_grep( '/^jquery/', $deps ) );
 
 		// In this build's entry of the registry, never a fixed page global.
-		$data = rt_script_config( 'sugarcommerce-tables-reorder' );
+		$data = rt_script_config( 'sugarcommerce-list-tables-reorder' );
 
-		$this->assertArrayNotHasKey( 'sugarcommerce-tables-reorder', $GLOBALS['rt_localized'] ?? [] );
-		$this->assertSame( 'sugarcommerce-tables/v1/demo/reorder', $data['path'] );
+		$this->assertArrayNotHasKey( 'sugarcommerce-list-tables-reorder', $GLOBALS['rt_localized'] ?? [] );
+		$this->assertSame( 'sugarcommerce-list-tables/v1/demo/reorder', $data['path'] );
 		$this->assertSame( [ 'build', 'path', 'i18n' ], array_keys( $data ) );
-		$this->assertSame( 'sugarcommerce-tables', $data['build'] );
+		$this->assertSame( 'sugarcommerce-list-tables', $data['build'] );
 		$this->assertSame( [ 'moved', 'failed' ], array_keys( $data['i18n'] ) );
 	}
 }

@@ -2,7 +2,7 @@
 /**
  * PHPUnit bootstrap.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );

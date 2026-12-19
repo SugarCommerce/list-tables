@@ -2,7 +2,7 @@
 /**
  * Script Configuration
  *
- * @package     SugarCommerce\Tables
+ * @package     SugarCommerce\ListTables
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,9 +10,9 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Support;
+namespace SugarCommerce\ListTables\Support;
 
-use SugarCommerce\Tables\Utils\Runtime;
+use SugarCommerce\ListTables\Utils\Runtime;
 
 // Exit if accessed directly
 if ( ! defined( 'ABSPATH' ) ) {
@@ -26,12 +26,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  * under two handles. Localizing a script would print both copies'
  * settings under one fixed name -- `sugarCommerceReorder` and the rest --
  * and whichever printed last would own the other's route. So each script's
- * settings go into `window.SugarCommerceTables`, keyed by the script's
+ * settings go into `window.SugarCommerceListTables`, keyed by the script's
  * handle, and the script finds its own entry from the id WordPress gives its
  * element, "{handle}-js" (assets/js/lib/config.js).
  *
  * Every entry also names its build, which the page's `.wrap` carries too
- * (`data-sugarcommerce-tables`): a script listens inside its own build's
+ * (`data-sugarcommerce-list-tables`): a script listens inside its own build's
  * screen and nowhere else.
  *
  * @since 1.0.0
@@ -43,14 +43,14 @@ final class ScriptConfig {
 	 *
 	 * @var string
 	 */
-	public const string REGISTRY = 'SugarCommerceTables';
+	public const string REGISTRY = 'SugarCommerceListTables';
 
 	/**
 	 * The attribute the screen's `.wrap` names its build in.
 	 *
 	 * @var string
 	 */
-	public const string ATTRIBUTE = 'data-sugarcommerce-tables';
+	public const string ATTRIBUTE = 'data-sugarcommerce-list-tables';
 
 	/**
 	 * Hand a script its settings, printed before it.

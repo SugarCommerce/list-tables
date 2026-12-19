@@ -2,15 +2,15 @@
 /**
  * Where an action sends the browser back to.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Actions;
+namespace SugarCommerce\ListTables\Tests\Actions;
 
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\Support\ViewState;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\Support\ViewState;
 use PHPUnit\Framework\TestCase;
 
 /**

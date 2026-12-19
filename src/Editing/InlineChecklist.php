@@ -2,14 +2,14 @@
 /**
  * Inline Checklist
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Editing;
+namespace SugarCommerce\ListTables\Editing;
 
-use SugarCommerce\Tables\Support\Row;
+use SugarCommerce\ListTables\Support\Row;
 
 defined( 'ABSPATH' ) || exit;
 

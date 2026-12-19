@@ -2,7 +2,7 @@
 /**
  * Search Filters
  *
- * @package     SugarCommerce\Tables
+ * @package     SugarCommerce\ListTables
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,15 +10,15 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables;
+namespace SugarCommerce\ListTables;
 
 use SugarCommerce\Fields\Assets;
 use SugarCommerce\Fields\Rest\SearchController;
 use SugarCommerce\Fields\Support\Presets;
 use SugarCommerce\Fields\Utils\Runtime;
 use SugarCommerce\Support\Arr;
-use SugarCommerce\Tables\Support\Request;
-use SugarCommerce\Tables\Support\ViewState;
+use SugarCommerce\ListTables\Support\Request;
+use SugarCommerce\ListTables\Support\ViewState;
 
 /**
  * A filter whose choices are too many to list: `'type' => 'search'`.

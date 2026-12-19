@@ -2,15 +2,15 @@
 /**
  * The status links above a table.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Tests\Query;
+namespace SugarCommerce\ListTables\Tests\Query;
 
-use SugarCommerce\Tables\Tables;
-use SugarCommerce\Tables\Table;
+use SugarCommerce\ListTables\Tables;
+use SugarCommerce\ListTables\Table;
 use PHPUnit\Framework\TestCase;
 
 final class ViewsTest extends TestCase {

@@ -1,5 +1,5 @@
 {
-  "name": "@sugarcommerce/tables",
+  "name": "@sugarcommerce/list-tables",
   "version": "1.0.0",
   "private": true,
   "description": "The list tables' scripts -- reordering rows, Quick and Bulk Edit, toggle cells and deferred columns -- built to assets/build with @wordpress/scripts.",

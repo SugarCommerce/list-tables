@@ -7,7 +7,7 @@
  * panel" without the class disappearing, which PHP cannot do once it is
  * loaded.
  *
- * @package SugarCommerce\Tables
+ * @package SugarCommerce\ListTables
  */
 
 declare( strict_types=1 );

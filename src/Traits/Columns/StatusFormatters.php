@@ -2,7 +2,7 @@
 /**
  * Status Column Formatters
  *
- * @package     SugarCommerce\Tables
+ * @package     SugarCommerce\ListTables
  * @copyright   Copyright (c) 2026, ArrayPress Limited
  * @license     GPL2+
  * @since       1.0.0
@@ -10,7 +10,7 @@
 
 declare( strict_types=1 );
 
-namespace SugarCommerce\Tables\Traits\Columns;
+namespace SugarCommerce\ListTables\Traits\Columns;
 
 use SugarCommerce\Geo\Countries;
 use SugarCommerce\StatusBadge\StatusBadge;
