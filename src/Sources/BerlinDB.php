@@ -12,6 +12,7 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\ListTables\Sources;
 
+use SugarCommerce\ListTables\Calendar\Calendar;
 use SugarCommerce\ListTables\Months;
 use SugarCommerce\CustomTables\Component;
 use SugarCommerce\Geo\Countries;
@@ -236,11 +237,8 @@ final class BerlinDB {
 			$query['status'] = sanitize_key( (string) $args['status'] );
 		}
 
-		// `search`, which is what the table library hands over -- it reads
-		// `s` from the request and has already normalised it by the time
-		// this runs. A copy of this once read `s`, a key that never arrives,
-		// so every search matched everything: the term reached the URL, the
-		// box kept what was typed, and the rows never changed.
+		// `search`, which is what the table library hands over, and not the
+		// request's own `s`, which never arrives here.
 		//
 		// The column list is BerlinDB's: it works out where to look from the
 		// schema's own searchable flags, so naming them here would be a
@@ -267,6 +265,9 @@ final class BerlinDB {
 		if ( ! empty( $options['months'] ) && isset( $args['m'] ) && is_scalar( $args['m'] ) ) {
 			$query = Months::narrow( $query, (string) $args['m'], (string) $options['months'] );
 		}
+
+		// The days a calendar shows.
+		$query += Calendar::clauses( $args );
 
 		// One customer's rows: `customer` in the address, which is what
 		// somebody reads, and `customer_id` on the table. A number that

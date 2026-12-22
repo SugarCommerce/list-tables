@@ -12,7 +12,9 @@ namespace SugarCommerce\ListTables\Tests\Calendar;
 use PHPUnit\Framework\TestCase;
 use SugarCommerce\Dates\Clock;
 use SugarCommerce\ListTables\Calendar\Calendar;
+use SugarCommerce\ListTables\Calendar\Entry;
 use SugarCommerce\ListTables\Calendar\Period;
+use SugarCommerce\ListTables\Sources\BerlinDB;
 use SugarCommerce\ListTables\Support\ViewState;
 use SugarCommerce\ListTables\Tables;
 
@@ -280,6 +282,8 @@ final class CalendarTest extends TestCase {
 	 * It opens the row's panel unless told otherwise.
 	 */
 	public function test_an_entry_opens_its_panel(): void {
+		require_once dirname( __DIR__ ) . '/fixtures/flyout-registry.php';
+
 		$GLOBALS['rt_flyouts']['shop_visit'] = true;
 
 		$this->draw( [] );
@@ -289,13 +293,7 @@ final class CalendarTest extends TestCase {
 
 		Tables::register( 'shop_visits', $config );
 
-		$_GET['layout'] = 'month';
-
-		ob_start();
-		( new \SugarCommerce\ListTables\Table( 'shop_visits', [ 'callbacks' => [ 'get_items' => static fn(): array => [ self::visit( 4, '2026-12-22 09:00:00', '', 'Ana' ) ], 'get_counts' => static fn(): array => [ 'total' => 1 ] ] ] + Tables::get_table( 'shop_visits' ) ) )->display();
-		ob_end_clean();
-
-		$entry = \SugarCommerce\ListTables\Calendar\Entry::from( Tables::get_table( 'shop_visits' ), self::visit( 4, '2026-12-22 09:00:00', '', 'Ana' ) );
+		$entry = Entry::from( Tables::get_table( 'shop_visits' ), self::visit( 4, '2026-12-22 09:00:00', '', 'Ana' ) );
 
 		$this->assertStringContainsString( 'Ana', $entry->link );
 		$this->assertNotSame( 'Ana', $entry->link );
@@ -350,5 +348,20 @@ final class CalendarTest extends TestCase {
 
 		$this->assertSame( [ '2026-12-21 00:00:00', '2026-12-27 23:59:59' ], $this->asked['between'] );
 		$this->assertArrayNotHasKey( 'date_start_query', $this->asked );
+	}
+
+	/**
+	 * The library's own source hands the days on to the query, and nothing
+	 * from the address in their place.
+	 */
+	public function test_a_berlindb_source_is_asked_for_the_days(): void {
+		$days = [
+			'after'     => '2026-12-21 00:00:00',
+			'before'    => '2026-12-27 23:59:59',
+			'inclusive' => true,
+		];
+
+		$this->assertSame( $days, BerlinDB::query_args( [ 'date_start_query' => $days ] )['date_start_query'] ?? null );
+		$this->assertArrayNotHasKey( 'date_start_query', BerlinDB::query_args( [ 'date_start_query' => '2026' ] ) );
 	}
 }

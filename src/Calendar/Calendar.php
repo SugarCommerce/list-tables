@@ -222,6 +222,22 @@ final class Calendar {
 	}
 
 	/**
+	 * The date clauses among what a source was asked, for one that passes on
+	 * only what it knows.
+	 *
+	 * A clause is an array, and what an address says always arrives as
+	 * text, so nobody can write one there.
+	 *
+	 * @param array<string, mixed> $args What it was asked.
+	 *
+	 * @return array<string, array<string, mixed>>
+	 * @since 1.0.0
+	 */
+	public static function clauses( array $args ): array {
+		return array_filter( $args, static fn( $clause, $key ): bool => is_array( $clause ) && str_ends_with( (string) $key, '_query' ), ARRAY_FILTER_USE_BOTH );
+	}
+
+	/**
 	 * List | Week | Month, each keeping what the list is narrowed to.
 	 *
 	 * @param array<string, mixed> $config  The list's configuration.
