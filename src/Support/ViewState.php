@@ -12,6 +12,8 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\ListTables\Support;
 
+use SugarCommerce\ListTables\Calendar\Calendar;
+
 /**
  * What a list is being looked at as: its status view, search, filters,
  * sort and page -- and where to read that from after an action.
@@ -53,6 +55,10 @@ final class ViewState {
 
 		foreach ( (array) ( $config['query_args'] ?? [] ) as $key => $value ) {
 			$keys[] = is_numeric( $key ) ? (string) $value : (string) $key;
+		}
+
+		if ( [] !== Calendar::layouts( $config ) ) {
+			$keys = array_merge( $keys, Calendar::ARGS );
 		}
 
 		return array_values( array_unique( array_merge( $keys, [ 'orderby', 'order', 'paged' ] ) ) );

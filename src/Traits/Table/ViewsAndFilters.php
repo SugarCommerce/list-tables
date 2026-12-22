@@ -12,6 +12,7 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\ListTables\Traits\Table;
 
+use SugarCommerce\ListTables\Calendar\Calendar;
 use SugarCommerce\ListTables\Tables;
 use SugarCommerce\ListTables\Support\Request;
 use SugarCommerce\ListTables\SearchFilter;
@@ -47,7 +48,7 @@ trait ViewsAndFilters {
         // search filter that is on: that is the narrowing the list is
         // about, and "Pending" means pending ones within it. The counts
         // below were asked for within it too. See SearchFilter.
-        $base_url = Tables::page_url( $this->config, SearchFilter::active( $this->config ) );
+        $base_url = Tables::page_url( $this->config, SearchFilter::active( $this->config ) + Calendar::args( $this->config ) );
 
         // Ensure counts are loaded
         $this->get_counts();
@@ -156,6 +157,8 @@ trait ViewsAndFilters {
             return;
         }
 
+        echo Calendar::switcher( $this->config, $this->layout() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
+
         $has_filters    = ! empty( $this->config['filters'] );
         $has_query_args = $this->has_active_query_args();
 
@@ -211,7 +214,7 @@ trait ViewsAndFilters {
             }
 
             if ( $any_active ) {
-                $clear_url = Tables::page_url( $this->config );
+                $clear_url = Tables::page_url( $this->config, Calendar::args( $this->config ) );
                 printf(
                         '<a href="%s" class="button">%s</a>',
                         esc_url( $clear_url ),

@@ -13,6 +13,7 @@ declare( strict_types=1 );
 namespace SugarCommerce\ListTables\Traits\Tables;
 
 use SugarCommerce\ListTables\Support\FlyoutLink;
+use SugarCommerce\ListTables\Calendar\Calendar;
 use SugarCommerce\ListTables\InlineEdit;
 use SugarCommerce\ListTables\OpenRow;
 
@@ -63,6 +64,9 @@ trait PageRenderer {
         // Create and prepare table instance
         $table = new Table( $id, $config );
         $table->prepare_items();
+
+        // Which of List, Week and Month was asked for, for next time.
+        Calendar::remember( $id, Calendar::layout( $id, $config ) );
 
         /*
          * The shape of wp-admin/edit.php, in its order:
@@ -170,6 +174,11 @@ trait PageRenderer {
                                 esc_attr( Request::key( $key ) )
                         );
                     }
+                }
+
+                // Which week or month, of a list that is also a calendar.
+                foreach ( Calendar::args( $config ) as $key => $value ) {
+                    printf( '<input type="hidden" name="%s" value="%s">', esc_attr( $key ), esc_attr( $value ) );
                 }
 
                 if ( $config['searchable'] !== false ) {

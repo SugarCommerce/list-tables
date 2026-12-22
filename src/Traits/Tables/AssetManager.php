@@ -13,6 +13,7 @@ declare( strict_types=1 );
 namespace SugarCommerce\ListTables\Traits\Tables;
 
 use SugarCommerce\Plugin\Assets;
+use SugarCommerce\ListTables\Calendar\Calendar;
 use SugarCommerce\ListTables\Editing\Routes;
 use SugarCommerce\ListTables\HiddenColumns;
 use SugarCommerce\ListTables\Support\BulkConfirm;
@@ -130,6 +131,9 @@ trait AssetManager {
 
         // A deferred column's reload, when the table has one.
         HiddenColumns::enqueue( $config, $id );
+
+        // Week and month, when it has them.
+        Calendar::enqueue( $config );
 
         // The question a bulk action asks, when one does.
         BulkConfirm::enqueue( $config );

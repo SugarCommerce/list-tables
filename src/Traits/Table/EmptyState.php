@@ -51,6 +51,12 @@ trait EmptyState {
             return;
         }
 
+        if ( $this->in_calendar() ) {
+            $this->display_calendar();
+
+            return;
+        }
+
         parent::display();
     }
 

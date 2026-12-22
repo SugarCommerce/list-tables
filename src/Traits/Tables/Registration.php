@@ -108,6 +108,10 @@ trait Registration {
             // Filtering & views
             'views'          => [],
             'filters'        => [],
+
+            // The rows as a week or a month too. See Calendar\Calendar.
+            'calendar'       => [],
+
             'query_args'     => [],
 
             // Display options

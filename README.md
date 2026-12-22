@@ -354,6 +354,47 @@ column in its options -- `'months' => 'date_created'` -- and `m` becomes a
 `{column}_query` with the month's first and last moments as UTC; another
 source calls `Months::narrow( $query, $month, $column )` itself.
 
+## A list that is also a calendar
+
+Rows that happen at a time -- bookings, events, deadlines -- as a week or a
+month too. `calendar` puts **List | Week | Month** in the bar over the list,
+and the page numbers' place is taken by the days on show and the way to the
+ones either side:
+
+```php
+'calendar' => [
+	'start' => 'date_start',
+	'end'   => 'date_end',
+	'title' => static fn( object $row ): string => $row->name,
+	'about' => static fn( object $row ): string => my_plugin_product_name( $row ),
+	'tone'  => static fn( object $row ): string => my_plugin_tone( $row->status ),
+	'off'   => static fn( object $row ): bool => 'cancelled' === $row->status,
+	'hours' => [ 9, 17 ],
+],
+```
+
+The rows are the list's own. The same `get_items` is asked, within the same
+search, filters and status, for the days on show in place of a page: a
+`{column}_query` with their first and last moments as UTC, which BerlinDB
+reads. Only `start` is needed; each of the others names a column or is a
+callable given the row.
+
+| Setting | What it is |
+| --- | --- |
+| `start`, `end` | When it is: UTC, as BerlinDB keeps dates, or date objects. With no end it is drawn half an hour long |
+| `title`, `about` | What it says (the primary column's value by default), and a second line |
+| `link` | As a column's: `edit_flyout` (the default), `view_flyout`, or a callable returning an address |
+| `tone` | `success`, `warning`, `danger` or `info`: a status badge's colours |
+| `off` | True for one no longer happening: struck through |
+| `hours` | The hours a week always shows, `[ 8, 18 ]` by default, or a callable. It grows to hold what is outside them |
+| `column` | The date column to ask by, when `start` is a callable |
+| `narrow` | A callable given the arguments and the first and last moments, for rows that are not BerlinDB's |
+
+Days are the site's: its time zone and its first day of the week. A row is
+drawn on the day it starts, two at once go side by side, and on a phone the
+days go one under another. Which of the three somebody last used is kept for
+them in the user meta `{table_id}_layout`. At most 500 rows are drawn.
+
 ## What the list says after an action
 
 After a row action, a bulk action, Bulk Edit, Quick Edit or Delete, the list
@@ -1252,8 +1293,8 @@ copy). The editor is made as the script loads, before the page is ready.
 * Public pieces at the top: `Toggle`, `ToggleRoute`, `InlineEdit`,
   `Transitions`, `ActionNotice`, `Outcome`, `ListDate`, `SearchFilter`,
   `HiddenColumns`, `ParentMenu`.
-* `src/Cells/` (a person, an item), `src/Seen/` (what is new since you
-  looked), `src/Sources/` (BerlinDB rows, country search),
+* `src/Cells/` (a person, an item), `src/Calendar/` (the week and the
+  month), `src/Seen/` (what is new since you looked), `src/Sources/` (BerlinDB rows, country search),
   `src/Editing/` (Quick and Bulk Edit saves, checklists, reordering, and
   `Routes`, the REST routes the scripts call),
   `src/Support/` (the request, the view, a row's fields, column layout and

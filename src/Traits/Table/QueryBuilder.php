@@ -153,6 +153,13 @@ trait QueryBuilder {
     public function prepare_items(): void {
         $this->prepare_columns();
 
+        // A week or a month of them, and not a page.
+        if ( $this->in_calendar() ) {
+            $this->prepare_calendar();
+
+            return;
+        }
+
         // Fetch counts (for status views) and items
         $this->get_counts();
         $this->items = $this->get_data();

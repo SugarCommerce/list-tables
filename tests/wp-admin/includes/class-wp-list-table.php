@@ -249,7 +249,45 @@ class WP_List_Table {
 	 * @return void
 	 */
 	public function display() {
-		echo '<table class="' . esc_attr( implode( ' ', $this->get_table_classes() ) ) . '"></table>';
+		echo '<div class="tablenav top">';
+		$this->extra_tablenav( 'top' );
+		echo '<br class="clear" /></div>';
+		echo '<table class="wp-list-table ' . esc_attr( implode( ' ', $this->get_table_classes() ) ) . '"></table>';
+	}
+
+	/**
+	 * The status links, as core prints them.
+	 *
+	 * @return void
+	 */
+	public function views() {
+		$views = $this->get_views();
+
+		if ( [] === $views ) {
+			return;
+		}
+
+		foreach ( $views as $class => $view ) {
+			$views[ $class ] = "\t<li class='$class'>$view";
+		}
+
+		echo "<ul class='subsubsub'>\n" . implode( " |</li>\n", $views ) . "</li>\n</ul>";
+	}
+
+	/**
+	 * The search box, as core prints it.
+	 *
+	 * @param string $text     The button's label.
+	 * @param string $input_id The input's id, before "-search-input".
+	 *
+	 * @return void
+	 */
+	public function search_box( $text, $input_id ) {
+		printf(
+			'<p class="search-box"><label class="screen-reader-text" for="%1$s-search-input">%2$s:</label><input type="search" id="%1$s-search-input" name="s" value="" /><input type="submit" id="search-submit" class="button" value="%2$s" /></p>',
+			esc_attr( $input_id ),
+			esc_attr( $text )
+		);
 	}
 
 	/**

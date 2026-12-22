@@ -20,6 +20,7 @@ namespace SugarCommerce\ListTables;
 
 use WP_List_Table;
 use SugarCommerce\ListTables\Traits\Table\BulkActions;
+use SugarCommerce\ListTables\Traits\Table\CalendarView;
 use SugarCommerce\ListTables\Traits\Table\CellRenderer;
 use SugarCommerce\ListTables\Traits\Table\ColumnDefinitions;
 use SugarCommerce\ListTables\Traits\Table\ColumnRenderer;
@@ -65,6 +66,7 @@ if ( ! class_exists( 'WP_List_Table' ) ) {
  * - `row_actions`      (array|callable) Row action definitions or callback
  * - `views`            (array)    Status view definitions
  * - `filters`          (array)    Dropdown filter definitions
+ * - `calendar`         (array)    The rows as a week or a month too (see Calendar\Calendar)
  * - `query_args`       (array)    Whitelisted URL params passed to query
  * - `callbacks`        (array)    Data callbacks (get_items, get_counts, delete)
  * - `labels`           (array)    UI labels (singular, plural, etc.)
@@ -97,6 +99,7 @@ if ( ! class_exists( 'WP_List_Table' ) ) {
 class Table extends WP_List_Table {
 
     use BulkActions;
+    use CalendarView;
     use CellRenderer;
     use ColumnDefinitions;
     use ColumnRenderer;

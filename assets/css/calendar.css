@@ -1,0 +1,332 @@
+/**
+ * A list as a week or a month (Calendar\Calendar).
+ *
+ * Both are a heading and a list for each day. With room, a week is seven
+ * columns with each entry at its hour, and a month a table; on a phone the
+ * days go one under another, and a day with nothing in it is left out.
+ *
+ * @package SugarCommerce\ListTables
+ */
+
+/* The three ways, with the filters; core's own joined buttons. */
+.sugarcommerce-calendar-layouts.button-group {
+	margin-inline-end: 8px;
+}
+
+/* Which days, where the list has its page numbers. */
+.sugarcommerce-calendar-pager {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 8px;
+}
+
+.sugarcommerce-calendar-pager .sugarcommerce-calendar-pager__label {
+	margin: 0;
+	padding: 0 4px;
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+	font-variant-numeric: tabular-nums;
+}
+
+.sugarcommerce-calendar {
+	--calendar-hour: 60px;
+	--calendar-line: #e2e4e7;
+
+	box-sizing: border-box;
+	width: 100%;
+	margin: 4px 0 0;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+	color: #1d2327;
+	font-size: 12px;
+}
+
+.sugarcommerce-calendar .sugarcommerce-calendar__date {
+	margin: 0;
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 20px;
+	color: #50575e;
+}
+
+.sugarcommerce-calendar__number {
+	display: inline-block;
+	min-width: 20px;
+	border-radius: 10px;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	text-align: center;
+	color: #1d2327;
+}
+
+.is-today .sugarcommerce-calendar__number {
+	background: var(--wp-admin-theme-color, #2271b1);
+	color: #fff;
+}
+
+.is-outside .sugarcommerce-calendar__number {
+	font-weight: 400;
+	color: #646970;
+}
+
+.sugarcommerce-calendar__items {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+/* An entry, in a status badge's colours. */
+.sugarcommerce-calendar__item {
+	position: relative;
+	box-sizing: border-box;
+	overflow: hidden;
+	margin: 0;
+	padding: 2px 6px;
+	border-radius: 3px;
+	background: #ececef;
+	color: #3c4046;
+	line-height: 18px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.sugarcommerce-calendar__item.is-success {
+	background: #dff5e3;
+	color: #0a6b2d;
+}
+
+.sugarcommerce-calendar__item.is-warning {
+	background: #fbefc9;
+	color: #6b4a00;
+}
+
+.sugarcommerce-calendar__item.is-danger {
+	background: #fbe3e4;
+	color: #a8201f;
+}
+
+.sugarcommerce-calendar__item.is-info {
+	background: #e1eefb;
+	color: #0a4b78;
+}
+
+.sugarcommerce-calendar__item time {
+	font-variant-numeric: tabular-nums;
+}
+
+.sugarcommerce-calendar__title {
+	font-weight: 600;
+}
+
+.sugarcommerce-calendar__item.is-off .sugarcommerce-calendar__title {
+	font-weight: 400;
+	text-decoration: line-through;
+}
+
+.sugarcommerce-calendar__item a {
+	color: inherit;
+	text-decoration: inherit;
+	box-shadow: none;
+}
+
+/* All of it opens it. */
+.sugarcommerce-calendar__item a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+}
+
+.sugarcommerce-calendar__item:hover {
+	filter: brightness(0.96);
+}
+
+.sugarcommerce-calendar__item a:focus {
+	outline: 0;
+}
+
+.sugarcommerce-calendar__item a:focus-visible::after {
+	box-shadow: inset 0 0 0 2px var(--wp-admin-theme-color, #2271b1);
+}
+
+.sugarcommerce-calendar__more {
+	margin: 0;
+	padding: 0 6px;
+	line-height: 20px;
+}
+
+@media screen and (min-width: 783px) {
+	/* The days it is empty are there to be seen. */
+	.sugarcommerce-calendar__none {
+		position: absolute;
+		overflow: hidden;
+		width: 1px;
+		height: 1px;
+		margin: 0;
+		clip-path: inset(50%);
+	}
+
+	.sugarcommerce-calendar.is-week {
+		display: grid;
+		grid-template-columns: max-content repeat(7, minmax(0, 1fr));
+	}
+
+	.is-week .sugarcommerce-calendar__hours {
+		padding-block-start: 37px;
+	}
+
+	/* Beside the line it is the time of. */
+	.is-week .sugarcommerce-calendar__hours span {
+		display: block;
+		height: var(--calendar-hour);
+		padding: 0 8px;
+		line-height: 16px;
+		text-align: end;
+		color: #646970;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.is-week .sugarcommerce-calendar__day {
+		position: relative;
+		min-height: calc(36px + var(--hours) * var(--calendar-hour));
+		border-inline-start: 1px solid var(--calendar-line);
+		background: repeating-linear-gradient(to bottom, var(--calendar-line) 0 1px, transparent 1px var(--calendar-hour)) 0 36px no-repeat;
+	}
+
+	.is-week .sugarcommerce-calendar__date {
+		padding: 8px;
+		text-align: center;
+	}
+
+	.is-week .sugarcommerce-calendar__items {
+		position: absolute;
+		inset: 37px 3px 0;
+	}
+
+	.is-week .sugarcommerce-calendar__item {
+		position: absolute;
+		inset-block-start: calc(var(--at) * var(--calendar-hour));
+		inset-inline-start: calc(100% / var(--lanes) * var(--lane));
+		width: calc(100% / var(--lanes) - 1px);
+		height: calc(var(--for) * var(--calendar-hour) - 2px);
+		white-space: normal;
+	}
+
+	/* A line each, as far as there is height for them. */
+	.is-week .sugarcommerce-calendar__title,
+	.is-week .sugarcommerce-calendar__about {
+		overflow-wrap: anywhere;
+	}
+
+	.is-week .sugarcommerce-calendar__about {
+		display: block;
+	}
+
+	/* Under three quarters of an hour there is height for one line. */
+	.is-week .sugarcommerce-calendar__item.is-short {
+		white-space: nowrap;
+	}
+
+	.is-week .is-short .sugarcommerce-calendar__about {
+		display: inline;
+	}
+
+	.sugarcommerce-calendar.is-month {
+		border-collapse: collapse;
+		table-layout: fixed;
+	}
+
+	.is-month th {
+		padding: 8px;
+		font-weight: 400;
+		text-align: start;
+		color: #50575e;
+	}
+
+	.is-month .sugarcommerce-calendar__day {
+		height: 116px;
+		padding: 6px;
+		border: 1px solid var(--calendar-line);
+		vertical-align: top;
+	}
+
+	.is-month .is-outside {
+		background: #f6f7f7;
+	}
+
+	/* Under its weekday, whether it is one figure or two. */
+	.is-month .sugarcommerce-calendar__day:not(.is-today) .sugarcommerce-calendar__number {
+		min-width: 0;
+		padding-inline-start: 2px;
+	}
+
+	.is-month .sugarcommerce-calendar__weekday,
+	.is-month .sugarcommerce-calendar__about {
+		display: none;
+	}
+
+	.is-month .sugarcommerce-calendar__item,
+	.is-month .sugarcommerce-calendar__more {
+		margin-block-start: 2px;
+	}
+}
+
+@media screen and (max-width: 782px) {
+	.sugarcommerce-calendar-layouts.button-group {
+		float: none;
+		margin: 0 0 12px;
+	}
+
+	.sugarcommerce-calendar-pager {
+		flex-wrap: wrap;
+	}
+
+	.sugarcommerce-calendar-pager .sugarcommerce-calendar-pager__label {
+		flex: 1;
+		padding: 0;
+		font-size: 16px;
+	}
+
+	.sugarcommerce-calendar,
+	.sugarcommerce-calendar tbody,
+	.sugarcommerce-calendar tr {
+		display: block;
+	}
+
+	.sugarcommerce-calendar thead,
+	.sugarcommerce-calendar__hours,
+	.sugarcommerce-calendar__day.is-empty {
+		display: none;
+	}
+
+	.sugarcommerce-calendar__none ~ .sugarcommerce-calendar {
+		display: none;
+	}
+
+	.sugarcommerce-calendar__none {
+		font-size: 14px;
+	}
+
+	.sugarcommerce-calendar__day {
+		display: block;
+		padding: 12px;
+	}
+
+	.sugarcommerce-calendar__day + .sugarcommerce-calendar__day {
+		border-block-start: 1px solid var(--calendar-line);
+	}
+
+	.sugarcommerce-calendar .sugarcommerce-calendar__date {
+		font-size: 14px;
+	}
+
+	.sugarcommerce-calendar__item {
+		margin-block-start: 6px;
+		padding: 10px;
+		font-size: 14px;
+		line-height: 20px;
+		white-space: normal;
+	}
+}
