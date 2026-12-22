@@ -3,7 +3,7 @@
  * A list as a week and as a month, for the browser tests.
  *
  * Printed as JSON: `{ "week": "...", "month": "...", "empty": "...",
- * "list": "..." }`, each the whole screen's markup.
+ * "list": "...", "days": "...", "busy": "..." }`, each the whole screen's markup.
  *
  * Run by calendar.spec.mjs with `php tests/browser/calendar.php`.
  *
@@ -47,7 +47,44 @@ foreach (
 	];
 }
 
-$draw = static function ( string $layout, array $rows ): string {
+$stays = $visits;
+
+foreach ( [ [ '2026-12-19 15:00', '2026-12-22 11:00', 'The Cottage' ], [ '2026-12-22 15:00', '2026-12-25 11:00', 'The Barn' ], [ '2026-12-20 15:00', '2026-12-30 11:00', 'The Loft' ] ] as $at => [ $start, $end, $name ] ) {
+	$stays[] = (object) [
+		'id'         => 50 + $at,
+		'date_start' => $start . ':00',
+		'date_end'   => $end . ':00',
+		'name'       => $name,
+		'state'      => 'booked',
+	];
+}
+
+$also = static fn(): array => [
+	[
+		'start'  => '2026-12-25 00:00:00',
+		'end'    => '2026-12-27 00:00:00',
+		'title'  => 'Christmas',
+		'url'    => '#block-1',
+		'behind' => true,
+	],
+	[
+		'start'  => '2026-12-24 12:00:00',
+		'end'    => '2026-12-24 17:00:00',
+		'title'  => 'Early close',
+		'url'    => '#block-2',
+		'behind' => true,
+	],
+	[
+		'start' => '2026-12-23 17:00:00',
+		'end'   => '2026-12-23 18:00:00',
+		'title' => 'Evening Yoga',
+		'about' => '8 of 12',
+		'tone'  => 'info',
+		'url'   => '#class-1',
+	],
+];
+
+$draw = static function ( string $layout, array $rows, array $calendar = [] ): string {
 	$_GET = [
 		'page'   => 'shop-visits',
 		'layout' => $layout,
@@ -76,7 +113,7 @@ $draw = static function ( string $layout, array $rows ): string {
 				'get_items'  => static fn( array $args ): array => array_values(
 					array_filter(
 						$rows,
-						static fn( object $row ): bool => ! isset( $args['date_start_query'] ) || ( $row->date_start >= $args['date_start_query']['after'] && $row->date_start <= $args['date_start_query']['before'] )
+						static fn( object $row ): bool => ! isset( $args['date_start_query'] ) || $row->id >= 50 || ( $row->date_start >= $args['date_start_query']['after'] && $row->date_start <= $args['date_start_query']['before'] )
 					)
 				),
 				'get_counts' => static fn(): array => [
@@ -84,7 +121,7 @@ $draw = static function ( string $layout, array $rows ): string {
 					'booked' => 8,
 				],
 			],
-			'calendar'  => [
+			'calendar'  => $calendar + [
 				'start' => 'date_start',
 				'end'   => 'date_end',
 				'about' => static fn(): string => 'Mixing lesson',
@@ -110,5 +147,7 @@ echo wp_json_encode(
 		'month' => $draw( 'month', $visits ),
 		'empty' => $draw( 'week', [] ),
 		'list'  => $draw( 'list', $visits ),
+		'days'  => $draw( 'week', $stays, [ 'also' => $also ] ),
+		'busy'  => $draw( 'month', $stays, [ 'also' => $also ] ),
 	]
 );

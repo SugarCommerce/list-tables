@@ -48,21 +48,20 @@ final class Grid {
 	 * @since 1.0.0
 	 */
 	public static function render( array $config, Period $period, array $rows ): string {
+		$entries = array_filter( [ ...array_map( static fn( mixed $row ): ?Entry => Entry::from( $config, $row ), $rows ), ...self::also( $config, $period ) ] );
+
+		// What lasts days first, then by when.
+		usort( $entries, static fn( Entry $a, Entry $b ): int => [ $b->behind, $b->long, $a->start ] <=> [ $a->behind, $a->long, $b->start ] );
+
 		$days = [];
 
-		foreach ( $rows as $row ) {
-			$entry = Entry::from( $config, $row );
+		foreach ( $period->days() as $day ) {
+			$on = array_filter( array_map( static fn( Entry $entry ): ?Entry => $entry->on( $day ), $entries ) );
 
-			if ( null !== $entry ) {
-				$days[ $entry->start->format( 'Y-m-d' ) ][] = $entry;
+			if ( [] !== $on ) {
+				$days[ $day->format( 'Y-m-d' ) ] = $on;
 			}
 		}
-
-		foreach ( $days as &$entries ) {
-			usort( $entries, static fn( Entry $a, Entry $b ): int => $a->start <=> $b->start );
-		}
-
-		unset( $entries );
 
 		$html = Calendar::MONTH === $period->layout ? self::month( $config, $period, $days ) : self::week( $config, $period, $days );
 
@@ -76,6 +75,21 @@ final class Grid {
 		}
 
 		return $html;
+	}
+
+	/**
+	 * What the list draws that is no row of its own.
+	 *
+	 * @param array<string, mixed> $config The list's configuration.
+	 * @param Period               $period The days on show.
+	 *
+	 * @return array<int, Entry|null>
+	 * @since 1.0.0
+	 */
+	private static function also( array $config, Period $period ): array {
+		$also = ( (array) $config['calendar'] )['also'] ?? null;
+
+		return is_callable( $also ) ? array_map( static fn( mixed $item ): ?Entry => Entry::made( (array) $item ), array_values( (array) $also( $period->from, $period->until ) ) ) : [];
 	}
 
 	/**
@@ -98,26 +112,79 @@ final class Grid {
 			$hours .= sprintf( '<span>%s</span>', esc_html( (string) wp_date( (string) get_option( 'time_format', 'H:i' ), $period->from->setTime( $hour, 0 )->getTimestamp(), $period->from->getTimezone() ) ) );
 		}
 
-		foreach ( $period->days() as $day ) {
-			$entries = $days[ $day->format( 'Y-m-d' ) ] ?? [];
-			$items   = '';
+		$rows = self::rows( $days );
 
-			foreach ( self::lanes( $entries ) as $i => [ $lane, $lanes ] ) {
+		foreach ( $period->days() as $day ) {
+			$on    = $days[ $day->format( 'Y-m-d' ) ] ?? [];
+			$timed = array_values( array_filter( $on, static fn( Entry $entry ): bool => ! $entry->long && ! $entry->behind ) );
+			$long  = '';
+			$items = '';
+
+			foreach ( $on as $key => $entry ) {
+				if ( isset( $rows[ $key ] ) ) {
+					$long .= self::item( $entry, [ 'row' => $rows[ $key ] ] );
+				} elseif ( $entry->behind ) {
+					// Only what of it is in the hours on show.
+					$from = max( $first, $entry->starts() );
+					$to   = min( $last, $entry->ends() );
+
+					$items .= $to > $from ? self::item(
+						$entry,
+						[
+							'at'  => $from - $first,
+							'for' => $to - $from,
+						]
+					) : '';
+				}
+			}
+
+			foreach ( self::lanes( $timed ) as $i => [ $lane, $lanes ] ) {
 				$items .= self::item(
-					$entries[ $i ],
+					$timed[ $i ],
 					[
-						'at'    => $entries[ $i ]->starts() - $first,
-						'for'   => max( self::LEAST, $entries[ $i ]->ends() - $entries[ $i ]->starts() ),
+						'at'    => $timed[ $i ]->starts() - $first,
+						'for'   => max( self::LEAST, $timed[ $i ]->ends() - $timed[ $i ]->starts() ),
 						'lane'  => $lane,
 						'lanes' => $lanes,
 					]
 				);
 			}
 
-			$html .= self::day( 'div', $day, $items );
+			$html .= self::day( 'div', $day, $items, false, $long );
 		}
 
-		return sprintf( '<div class="sugarcommerce-calendar is-week" style="--hours:%1$d"><div class="sugarcommerce-calendar__hours" aria-hidden="true">%2$s</div>%3$s</div>', $last - $first, $hours, $html );
+		return sprintf( '<div class="sugarcommerce-calendar is-week" style="--hours:%1$d;--rows:%2$d"><div class="sugarcommerce-calendar__hours" aria-hidden="true">%3$s</div>%4$s</div>', $last - $first, [] === $rows ? 0 : max( $rows ) + 1, $hours, $html );
+	}
+
+	/**
+	 * Which row above the hours each that lasts days is on: the same one
+	 * all week, so it reads as one thing.
+	 *
+	 * @param array<string, array<int,Entry>> $days Entries by day, each under one key all week.
+	 *
+	 * @return array<int, int> The row, by the entry's key.
+	 * @since 1.0.0
+	 */
+	private static function rows( array $days ): array {
+		$rows = [];
+
+		foreach ( $days as $entries ) {
+			$long = array_filter( $entries, static fn( Entry $entry ): bool => $entry->long && ! $entry->behind );
+			$used = array_intersect_key( $rows, $long );
+
+			foreach ( array_diff_key( $long, $rows ) as $key => $entry ) {
+				$row = 0;
+
+				while ( in_array( $row, $used, true ) ) {
+					++$row;
+				}
+
+				$rows[ $key ] = $row;
+				$used[ $key ] = $row;
+			}
+		}
+
+		return $rows;
 	}
 
 	/**
@@ -139,7 +206,7 @@ final class Grid {
 				$head .= sprintf( '<th scope="col"><span aria-hidden="true">%1$s</span><span class="screen-reader-text">%2$s</span></th>', esc_html( self::say( $day, 'D' ) ), esc_html( self::say( $day, 'l' ) ) );
 			}
 
-			$entries = $days[ $day->format( 'Y-m-d' ) ] ?? [];
+			$entries = array_values( $days[ $day->format( 'Y-m-d' ) ] ?? [] );
 			$more    = count( $entries ) - self::ROOM;
 			$items   = implode( '', array_map( static fn( Entry $entry ): string => self::item( $entry ), $more > 0 ? array_slice( $entries, 0, self::ROOM - 1 ) : $entries ) );
 
@@ -175,13 +242,14 @@ final class Grid {
 	 * @param DateTimeImmutable $day     The day.
 	 * @param string            $items   Its entries, drawn.
 	 * @param bool              $outside Another month's.
+	 * @param string            $long    On a week, those that last days, drawn: a list of their own above the hours.
 	 *
 	 * @return string
 	 * @since 1.0.0
 	 */
-	private static function day( string $tag, DateTimeImmutable $day, string $items, bool $outside = false ): string {
+	private static function day( string $tag, DateTimeImmutable $day, string $items, bool $outside = false, string $long = '' ): string {
 		$today   = $day->format( 'Y-m-d' ) === ( new DateTimeImmutable( 'now', $day->getTimezone() ) )->format( 'Y-m-d' );
-		$classes = 'sugarcommerce-calendar__day' . ( $today ? ' is-today' : '' ) . ( $outside ? ' is-outside' : '' ) . ( '' === $items ? ' is-empty' : '' );
+		$classes = 'sugarcommerce-calendar__day' . ( $today ? ' is-today' : '' ) . ( $outside ? ' is-outside' : '' ) . ( '' === $items . $long ? ' is-empty' : '' );
 
 		return sprintf(
 			'<%1$s class="%2$s"><h3 class="sugarcommerce-calendar__date"%3$s><span class="sugarcommerce-calendar__weekday">%4$s</span> <span class="sugarcommerce-calendar__number">%5$s</span></h3>%6$s</%1$s>',
@@ -190,7 +258,7 @@ final class Grid {
 			$today ? ' aria-current="date"' : '',
 			esc_html( self::say( $day, 'D' ) ),
 			esc_html( self::say( $day, 'j' ) ),
-			'' === $items ? '' : '<ol class="sugarcommerce-calendar__items">' . $items . '</ol>'
+			( '' === $long ? '' : '<ol class="sugarcommerce-calendar__items is-long">' . $long . '</ol>' ) . ( '' === $items ? '' : '<ol class="sugarcommerce-calendar__items">' . $items . '</ol>' )
 		);
 	}
 
@@ -212,13 +280,29 @@ final class Grid {
 			$style .= sprintf( '--%1$s:%2$s;', $name, rtrim( rtrim( number_format( (float) $value, 4, '.', '' ), '0' ), '.' ) );
 		}
 
+		// A time only where it starts: the days after are the same thing
+		// still going on.
+		$says    = $entry->before || ( $entry->behind && '00:00' === $entry->start->format( 'H:i' ) ) ? '' : $time;
+		$classes = array_keys(
+			array_filter(
+				[
+					'is-' . $entry->tone => '' !== $entry->tone,
+					'is-off'             => $entry->off,
+					'is-behind'          => $entry->behind,
+					'is-long'            => $entry->long,
+					'is-from-before'     => $entry->before,
+					'is-going-on'        => $entry->after,
+					'is-short'           => isset( $place['for'] ) && $place['for'] < 0.75,
+				]
+			)
+		);
+
 		return sprintf(
-			'<li class="sugarcommerce-calendar__item%1$s"%2$s title="%3$s"><time datetime="%4$s">%5$s</time> <span class="sugarcommerce-calendar__title">%6$s</span>%7$s</li>',
-			( '' !== $entry->tone ? ' is-' . $entry->tone : '' ) . ( $entry->off ? ' is-off' : '' ) . ( isset( $place['for'] ) && $place['for'] < 0.75 ? ' is-short' : '' ),
+			'<li class="%1$s"%2$s title="%3$s">%4$s<span class="sugarcommerce-calendar__title">%5$s</span>%6$s</li>',
+			implode( ' ', [ 'sugarcommerce-calendar__item', ...$classes ] ),
 			'' !== $style ? ' style="' . esc_attr( $style ) . '"' : '',
-			esc_attr( implode( ' · ', array_filter( [ $time, $entry->title, $entry->about ] ) ) ),
-			esc_attr( $entry->start->format( 'c' ) ),
-			esc_html( $time ),
+			esc_attr( implode( ' · ', array_filter( [ $says, $entry->title, $entry->about ] ) ) ),
+			'' !== $says ? sprintf( '<time datetime="%1$s">%2$s</time> ', esc_attr( $entry->start->format( 'c' ) ), esc_html( $says ) ) : '',
 			$entry->link,
 			'' !== $entry->about ? ' <span class="sugarcommerce-calendar__about">' . esc_html( $entry->about ) . '</span>' : ''
 		);
@@ -239,9 +323,13 @@ final class Grid {
 		$hours   = array_map( 'intval', array_values( (array) ( is_callable( $hours ) ? $hours() : $hours ) ) );
 		$first   = max( 0, min( 23, $hours[0] ?? 8 ) );
 		$last    = max( $first + 1, min( 24, $hours[1] ?? 18 ) );
-		$entries = array_merge( ...array_values( $days ) );
+		$entries = array_merge( ...array_values( array_map( 'array_values', $days ) ) );
 
 		foreach ( $entries as $entry ) {
+			if ( $entry->long || $entry->behind ) {
+				continue;
+			}
+
 			$first = min( $first, (int) floor( $entry->starts() ) );
 			$last  = max( $last, min( 24, (int) ceil( max( $entry->ends(), $entry->starts() + self::LEAST ) ) ) );
 		}

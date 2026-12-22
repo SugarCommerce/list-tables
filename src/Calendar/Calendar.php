@@ -52,11 +52,19 @@ use SugarCommerce\Plugin\Assets;
  *              It grows to hold what is outside them. 8 to 18 by default.
  *  - `column`  the date column the days are asked by, when `start` is not one:
  *              `get_items` is sent `{column}_query`, as BerlinDB reads it.
+ *  - `spans`   the most days one can last, where some last past midnight:
+ *              those begun before the days on show are asked for too, by
+ *              `end`, which must then be a column.
  *  - `narrow`  a callable given the arguments and the first and last moments,
  *              UTC, for rows from anywhere else.
+ *  - `also`    a callable given the first moment on show and the first after
+ *              it, for what is no row of the list: a list of `start`, `end`,
+ *              `title`, `about`, `tone`, `off`, and `url`, or `flyout` and
+ *              `id`. With `behind` it is drawn behind the rest: time off.
  *
  * Which of the three somebody last used is remembered for them. A row is
- * drawn on the day it starts.
+ * drawn on each of its days; one that lasts a day or more is above a week's
+ * hours.
  *
  * @since 1.0.0
  */
@@ -217,6 +225,15 @@ final class Calendar {
 			'before'    => $bounds[1],
 			'inclusive' => true,
 		];
+
+		$spans = (int) ( $calendar['spans'] ?? 0 );
+
+		if ( $spans > 0 && is_string( $calendar['end'] ?? null ) ) {
+			// Begun no longer ago than one can last, and not over by then: the
+			// start keeps its bounds, so an index on it is still of use.
+			$args[ $column . '_query' ]['after']   = Timestamp::at( $period->from->modify( "-{$spans} days" )->getTimestamp() );
+			$args[ $calendar['end'] . '_query' ] = [ 'after' => $bounds[0] ];
+		}
 
 		return $args;
 	}

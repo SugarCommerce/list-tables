@@ -20,7 +20,8 @@ use SugarCommerce\ListTables\Support\Row;
 
 /**
  * When it is, what it says, how it is coloured and where it leads, read from
- * a row by the list's `calendar` settings (Calendar).
+ * a row by the list's `calendar` settings (Calendar), or from what its `also`
+ * gave. One that lasts past midnight is drawn on each of its days: on().
  *
  * @since 1.0.0
  */
@@ -34,15 +35,19 @@ final readonly class Entry {
 	private const array TONES = [ 'success', 'warning', 'danger', 'info' ];
 
 	/**
-	 * Put one together: see from().
+	 * Put one together: see from() and made().
 	 *
-	 * @param DateTimeImmutable $start In the site's time zone.
-	 * @param DateTimeImmutable $end   As $start, for one with no end.
-	 * @param string            $title Plain text.
-	 * @param string            $about A second line, plain text; '' for none.
-	 * @param string            $link  The title as markup, linked.
-	 * @param string            $tone  One of TONES, or ''.
-	 * @param bool              $off   No longer happening.
+	 * @param DateTimeImmutable $start  In the site's time zone.
+	 * @param DateTimeImmutable $end    As $start, for one with no end.
+	 * @param string            $title  Plain text.
+	 * @param string            $about  A second line, plain text; '' for none.
+	 * @param string            $link   The title as markup, linked.
+	 * @param string            $tone   One of TONES, or ''.
+	 * @param bool              $off    No longer happening.
+	 * @param bool              $behind Drawn behind the rest: time nothing can be put in.
+	 * @param bool              $long   Lasts a day or more.
+	 * @param bool              $before Began on a day before the one it is drawn on.
+	 * @param bool              $after  Goes on past the end of it.
 	 *
 	 * @since 1.0.0
 	 */
@@ -54,6 +59,10 @@ final readonly class Entry {
 		public string $link,
 		public string $tone,
 		public bool $off,
+		public bool $behind = false,
+		public bool $long = false,
+		public bool $before = false,
+		public bool $after = false,
 	) {}
 
 	/**
@@ -77,15 +86,85 @@ final readonly class Entry {
 		$title = (string) self::read( $calendar['title'] ?? $config['primary_column'], $row );
 		$tone  = (string) self::read( $calendar['tone'] ?? '', $row );
 
+		$end = null !== $end && $end > $start ? $end : $start;
+
 		return new self(
 			$start,
-			null !== $end && $end > $start ? $end : $start,
+			$end,
 			$title,
 			(string) self::read( $calendar['about'] ?? '', $row ),
 			self::link( $config, $row, $title ),
 			in_array( $tone, self::TONES, true ) ? $tone : '',
-			(bool) self::read( $calendar['off'] ?? '', $row )
+			(bool) self::read( $calendar['off'] ?? '', $row ),
+			false,
+			self::is_long( $start, $end )
 		);
+	}
+
+	/**
+	 * Something that is no row of the list, as the list's `also` gave it.
+	 *
+	 * @param array<string, mixed> $item `start`, `end`, `title`, `about`, `tone` and
+	 *                                   `off`; `url`, or `flyout` and `id`, for where
+	 *                                   it leads; `behind`.
+	 *
+	 * @return self|null Null for one with no time to draw it at.
+	 * @since 1.0.0
+	 */
+	public static function made( array $item ): ?self {
+		$start = self::moment( $item['start'] ?? '' );
+
+		if ( null === $start ) {
+			return null;
+		}
+
+		$end   = self::moment( $item['end'] ?? '' );
+		$end   = null !== $end && $end > $start ? $end : $start;
+		$title = (string) ( $item['title'] ?? '' );
+		$tone  = (string) ( $item['tone'] ?? '' );
+		$link  = FlyoutLink::get( (string) ( $item['flyout'] ?? '' ), (int) ( $item['id'] ?? 0 ), $title );
+
+		if ( '' === $link ) {
+			$link = self::anchor( (string) ( $item['url'] ?? '' ), $title );
+		}
+
+		return new self( $start, $end, $title, (string) ( $item['about'] ?? '' ), $link, in_array( $tone, self::TONES, true ) ? $tone : '', ! empty( $item['off'] ), ! empty( $item['behind'] ), self::is_long( $start, $end ) );
+	}
+
+	/**
+	 * The part of it on one day, or null when none of it is.
+	 *
+	 * @param DateTimeImmutable $day The day's first moment.
+	 *
+	 * @return self|null
+	 * @since 1.0.0
+	 */
+	public function on( DateTimeImmutable $day ): ?self {
+		$next = $day->modify( '+1 day' );
+
+		// One with no end is only where it starts, midnight included.
+		if ( $this->start >= $next || ( $this->end <= $day && $this->start < $day ) ) {
+			return null;
+		}
+
+		$before = $this->start < $day;
+		$after  = $this->end > $next;
+
+		return new self( $before ? $day : $this->start, $after ? $next : $this->end, $this->title, $this->about, $this->link, $this->tone, $this->off, $this->behind, $this->long, $before, $after );
+	}
+
+	/**
+	 * Whether it lasts a day or more, and so has no hour of its own.
+	 *
+	 * @param DateTimeImmutable $start Its start.
+	 * @param DateTimeImmutable $end   Its end.
+	 *
+	 * @return bool
+	 * @since 1.0.0
+	 */
+	private static function is_long( DateTimeImmutable $start, DateTimeImmutable $end ): bool {
+		// By the calendar, so a day the clocks change on is a day.
+		return $end >= $start->modify( '+1 day' );
 	}
 
 	/**
@@ -176,6 +255,19 @@ final readonly class Entry {
 			return '' !== $opens ? $opens : esc_html( $title );
 		}
 
-		return '' !== $link ? sprintf( '<a href="%1$s">%2$s</a>', esc_url( $link ), esc_html( $title ) ) : esc_html( $title );
+		return self::anchor( $link, $title );
+	}
+
+	/**
+	 * A title, linked where there is somewhere to go.
+	 *
+	 * @param string $url   The address; '' for none.
+	 * @param string $title What it says.
+	 *
+	 * @return string Escaped markup.
+	 * @since 1.0.0
+	 */
+	private static function anchor( string $url, string $title ): string {
+		return '' !== $url ? sprintf( '<a href="%1$s">%2$s</a>', esc_url( $url ), esc_html( $title ) ) : esc_html( $title );
 	}
 }

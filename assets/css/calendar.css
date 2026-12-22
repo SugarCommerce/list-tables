@@ -157,6 +157,16 @@
 	line-height: 20px;
 }
 
+/* Time nothing can be put in: hatched, and quieter than an entry. */
+.sugarcommerce-calendar__item.is-behind {
+	background: repeating-linear-gradient(135deg, #f0f0f1 0 6px, #e4e6e8 6px 7px);
+	color: #50575e;
+}
+
+.sugarcommerce-calendar__item.is-behind .sugarcommerce-calendar__title {
+	font-weight: 400;
+}
+
 @media screen and (min-width: 783px) {
 	/* The days it is empty are there to be seen. */
 	.sugarcommerce-calendar__none {
@@ -169,12 +179,14 @@
 	}
 
 	.sugarcommerce-calendar.is-week {
+		--calendar-head: calc(36px + var(--rows, 0) * 24px + min(var(--rows, 0), 1) * 4px);
+
 		display: grid;
 		grid-template-columns: max-content repeat(7, minmax(0, 1fr));
 	}
 
 	.is-week .sugarcommerce-calendar__hours {
-		padding-block-start: 37px;
+		padding-block-start: calc(var(--calendar-head) + 1px);
 	}
 
 	/* Beside the line it is the time of. */
@@ -190,9 +202,9 @@
 
 	.is-week .sugarcommerce-calendar__day {
 		position: relative;
-		min-height: calc(36px + var(--hours) * var(--calendar-hour));
+		min-height: calc(var(--calendar-head) + var(--hours) * var(--calendar-hour));
 		border-inline-start: 1px solid var(--calendar-line);
-		background: repeating-linear-gradient(to bottom, var(--calendar-line) 0 1px, transparent 1px var(--calendar-hour)) 0 36px no-repeat;
+		background: repeating-linear-gradient(to bottom, var(--calendar-line) 0 1px, transparent 1px var(--calendar-hour)) 0 var(--calendar-head) no-repeat;
 	}
 
 	.is-week .sugarcommerce-calendar__date {
@@ -202,7 +214,38 @@
 
 	.is-week .sugarcommerce-calendar__items {
 		position: absolute;
-		inset: 37px 3px 0;
+		inset: calc(var(--calendar-head) + 1px) 3px 0;
+	}
+
+	/* What lasts days, a row each above the hours, running on from one day
+	   to the next. */
+	.is-week .sugarcommerce-calendar__items.is-long {
+		inset: 36px 0 auto;
+	}
+
+	.is-week .is-long .sugarcommerce-calendar__item {
+		inset-block-start: calc(var(--row) * 24px);
+		inset-inline-start: 3px;
+		width: auto;
+		inset-inline-end: 3px;
+		height: 22px;
+		white-space: nowrap;
+	}
+
+	.is-week .is-long .is-from-before {
+		inset-inline-start: 0;
+		border-start-start-radius: 0;
+		border-end-start-radius: 0;
+	}
+
+	.is-week .is-long .is-going-on {
+		inset-inline-end: -1px;
+		border-start-end-radius: 0;
+		border-end-end-radius: 0;
+	}
+
+	.is-week .is-long .sugarcommerce-calendar__about {
+		display: inline;
 	}
 
 	.is-week .sugarcommerce-calendar__item {
@@ -212,6 +255,14 @@
 		width: calc(100% / var(--lanes) - 1px);
 		height: calc(var(--for) * var(--calendar-hour) - 2px);
 		white-space: normal;
+	}
+
+	/* The width of the day, behind what is in it. */
+	.is-week .sugarcommerce-calendar__item.is-behind {
+		inset-inline-start: -3px;
+		width: calc(100% + 6px);
+		height: calc(var(--for) * var(--calendar-hour) - 1px);
+		border-radius: 0;
 	}
 
 	/* A line each, as far as there is height for them. */

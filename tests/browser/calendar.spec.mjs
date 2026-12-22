@@ -32,7 +32,7 @@ const css = readFileSync( join( pkg, 'assets/css/calendar.css' ), 'utf8' );
  * Show one of the screens.
  *
  * @param {import('@playwright/test').Page} browser The page.
- * @param {string}                          name    `week`, `month`, `empty`, `list`.
+ * @param {string}                          name    `week`, `month`, `empty`, `list`, `days`, `busy`.
  * @param {number}                          width   The window's.
  */
 async function open( browser, name, width ) {
@@ -80,7 +80,7 @@ const spill = ( browser ) =>
 	);
 
 for ( const width of [ 3200, 2560, 1440, 900, 390 ] ) {
-	for ( const name of [ 'week', 'month', 'empty', 'list' ] ) {
+	for ( const name of [ 'week', 'month', 'empty', 'list', 'days', 'busy' ] ) {
 		test( `${ name } fits a window ${ width } wide`, async ( { page } ) => {
 			await open( page, name, width );
 
@@ -141,4 +141,48 @@ test( 'a phone lists the days that have something', async ( { page } ) => {
 	await open( page, 'empty', 390 );
 	await expect( page.getByText( 'Nothing this week.' ) ).toBeVisible();
 	await expect( page.locator( '.sugarcommerce-calendar' ) ).toBeHidden();
+} );
+
+test( 'what lasts days runs above the hours, and time off is behind', async ( {
+	page,
+} ) => {
+	await open( page, 'days', 1440 );
+
+	const barn = page.locator( '.is-long.sugarcommerce-calendar__item', {
+		hasText: 'The Barn',
+	} );
+
+	await expect( barn ).toHaveCount( 4 );
+
+	const first = await barn.nth( 0 ).boundingBox();
+	const second = await barn.nth( 1 ).boundingBox();
+
+	// One bar: level, and no gap from one day to the next.
+	expect( second.y ).toBe( first.y );
+	expect(
+		Math.abs( second.x - ( first.x + first.width ) )
+	).toBeLessThanOrEqual( 1 );
+
+	// The hours still line up, under it.
+	const hour = await page
+		.locator( '.sugarcommerce-calendar__hours span', { hasText: '09:00' } )
+		.boundingBox();
+	const nine = await box( page, 'Charlotte' );
+
+	expect( Math.abs( hour.y - nine.y ) ).toBeLessThanOrEqual( 1 );
+	expect( nine.y ).toBeGreaterThan( first.y + first.height );
+
+	// A booking in time off is on top, and is what a click there opens.
+	const late = await box( page, 'Wolfe' );
+
+	await page.mouse.click( late.x + 8, late.y + 30 );
+	expect( await page.evaluate( () => document.activeElement.hash ) ).toBe(
+		'#visit-5'
+	);
+	const off = await box( page, 'Early close' );
+
+	await page.mouse.click( off.x + 20, off.y + 40 );
+	expect( await page.evaluate( () => document.activeElement.hash ) ).toBe(
+		'#block-2'
+	);
 } );

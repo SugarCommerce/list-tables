@@ -9,6 +9,7 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\ListTables\Tests\Calendar;
 
+use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 use SugarCommerce\Dates\Clock;
 use SugarCommerce\ListTables\Calendar\Calendar;
@@ -332,6 +333,63 @@ final class CalendarTest extends TestCase {
 		$this->assertStringContainsString( '<input type="hidden" name="day" value="2027-01-05">', $html );
 		$this->assertMatchesRegularExpression( '/href="[^"]*layout=week[^"]*day=2027-01-05[^"]*" class="button">Clear/', $html );
 		$this->assertStringContainsString( 'Nothing this week.', $html );
+	}
+
+	/**
+	 * One that lasts days is on each of them, above the hours, on one row all week.
+	 */
+	public function test_one_that_lasts_days_is_on_each(): void {
+		$rows = [
+			self::visit( 1, '2026-12-19 15:00:00', '2026-12-22 11:00:00', 'Cottage' ),
+			self::visit( 2, '2026-12-22 15:00:00', '2026-12-24 11:00:00', 'Barn' ),
+			self::visit( 3, '2026-12-22 22:00:00', '2026-12-23 02:00:00', 'Night' ),
+		];
+		$html = $this->draw( $rows, [ 'spans' => 30 ], [ 'layout' => 'week' ] );
+
+		$this->assertSame( [ '2026-11-21 00:00:00', '2026-12-21 00:00:00' ], [ $this->asked['date_start_query']['after'], $this->asked['date_end_query']['after'] ] );
+		$this->assertSame( [ 2, 3 ], [ substr_count( $html, '>Cottage<' ), substr_count( $html, '>Barn<' ) ] );
+		$this->assertStringContainsString( '--rows:2', $html );
+		$this->assertStringContainsString( 'is-long is-from-before is-going-on" style="--row:0;" title="Cottage"', $html );
+		$this->assertSame( 3, substr_count( $html, '--row:1;' ), 'The barn is on one row all week.' );
+
+		// Past midnight is not days: each part is at its hours.
+		$this->assertStringContainsString( '--hours:24', $html );
+		$this->assertStringContainsString( '--at:22;--for:2;', $html );
+		$this->assertStringContainsString( '--at:0;--for:2;', $html );
+
+		$month = $this->draw( $rows, [ 'spans' => 30 ], [ 'layout' => 'month' ] );
+		$this->assertSame( 4, substr_count( $month, '>Cottage<' ) );
+		$this->assertSame( 1, substr_count( $month, 'datetime="2026-12-19T15:00:00+00:00"' ), 'Its time is said once.' );
+	}
+
+	/**
+	 * What is no row is drawn too, and time off behind the rest, in the hours the week shows anyway.
+	 */
+	public function test_what_is_no_row_is_drawn_too(): void {
+		$also = static fn( DateTimeImmutable $from, DateTimeImmutable $until ): array => [
+			[
+				'start'  => '2026-12-22 00:00:00',
+				'end'    => '2026-12-24 00:00:00',
+				'title'  => 'Closed & away',
+				'behind' => true,
+			],
+			[
+				'start' => $from->modify( '+3 days 18 hours' ),
+				'end'   => $from->modify( '+3 days 19 hours' ),
+				'title' => 'Yoga',
+				'about' => '8 of 12',
+				'tone'  => 'info',
+				'url'   => 'https://example.test/?until=' . $until->format( 'Y-m-d' ),
+			],
+			[ 'title' => 'No time' ],
+		];
+		$html = $this->draw( [ self::visit( 1, '2026-12-22 09:00:00', '2026-12-22 10:00:00', 'Ana' ) ], [ 'also' => $also ], [ 'layout' => 'week' ] );
+
+		$this->assertSame( 2, substr_count( $html, 'is-behind' ) );
+		$this->assertStringContainsString( 'style="--at:0;--for:11;" title="Closed &amp; away"', $html );
+		$this->assertStringContainsString( '--at:1;--for:1;--lane:0;--lanes:1;', $html, 'It takes no room from the others.' );
+		$this->assertStringContainsString( '<a href="https://example.test/?until=2026-12-28">Yoga</a>', $html );
+		$this->assertStringNotContainsString( 'No time', $html );
 	}
 
 	/**

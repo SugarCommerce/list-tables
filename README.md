@@ -388,12 +388,28 @@ callable given the row.
 | `off` | True for one no longer happening: struck through |
 | `hours` | The hours a week always shows, `[ 8, 18 ]` by default, or a callable. It grows to hold what is outside them |
 | `column` | The date column to ask by, when `start` is a callable |
+| `spans` | The most days one can last, where some last past midnight: those begun before the days on show are found too. `end` must be a column |
 | `narrow` | A callable given the arguments and the first and last moments, for rows that are not BerlinDB's |
+| `also` | A callable given the first moment on show and the first after it, for what is no row of the list: see below |
 
 Days are the site's: its time zone and its first day of the week. A row is
-drawn on the day it starts, two at once go side by side, and on a phone the
-days go one under another. Which of the three somebody last used is kept for
+drawn on each of its days, two at once go side by side, and one that lasts a
+day or more goes above a week's hours. On a phone the days go one under
+another. Which of the three somebody last used is kept for
 them in the user meta `{table_id}_layout`. At most 500 rows are drawn.
+
+`also` draws what is not a row: a class with a dozen bookings as one entry,
+or time off, behind the rest.
+
+```php
+'also' => static fn( DateTimeImmutable $from, DateTimeImmutable $until ): array => [
+	[ 'start' => '2026-12-25 00:00:00', 'end' => '2026-12-26 00:00:00', 'title' => 'Closed', 'behind' => true ],
+	[ 'start' => $starts, 'end' => $ends, 'title' => 'Yoga', 'about' => '8 of 12', 'tone' => 'info', 'flyout' => 'my_plugin_class', 'id' => 14 ],
+],
+```
+
+A row left to `also` is one whose `start`, as a callable, answers `''` (say the
+`column` to ask by).
 
 ## What the list says after an action
 
