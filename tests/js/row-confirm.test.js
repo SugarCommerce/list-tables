@@ -100,3 +100,19 @@ test( 'values replace those already in the address', () => {
 		} )
 	).toBe( '/x?a=1&answers%5Bnote%5D=new#top' );
 } );
+
+test( 'an action that is itself a Cancel is left with Go Back, and not a second Cancel', () => {
+	const words = { cancel: 'Cancel', back: 'Go Back' };
+	const asks = ( label ) => {
+		const pressed = document.createElement( 'a' );
+
+		pressed.setAttribute( 'data-sugarcommerce-confirm', 'Sure?' );
+		pressed.textContent = label;
+
+		return questionFor( pressed, words ).cancel;
+	};
+
+	expect( asks( 'Cancel' ) ).toBe( 'Go Back' );
+	expect( asks( 'Cancel and Refund' ) ).toBe( 'Go Back' );
+	expect( asks( 'Delete' ) ).toBe( 'Cancel' );
+} );

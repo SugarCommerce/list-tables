@@ -249,8 +249,22 @@ final class Confirm {
 		self::$enqueued = true;
 
 		Assets::enqueue_built_script( Runtime::handle( 'row-confirm' ), __FILE__, 'row-confirm' );
-		ScriptConfig::attach( Runtime::handle( 'row-confirm' ), [ 'words' => [ 'cancel' => __( 'Cancel', 'sugarcommerce' ) ] ] );
+		ScriptConfig::attach( Runtime::handle( 'row-confirm' ), [ 'words' => self::words() ] );
 		wp_enqueue_style( Dialog::style() );
+	}
+
+	/**
+	 * The words for no: `back` in place of `cancel` for an action that is
+	 * itself a Cancel.
+	 *
+	 * @return array{cancel: string, back: string}
+	 * @since 1.0.0
+	 */
+	public static function words(): array {
+		return [
+			'cancel' => __( 'Cancel', 'sugarcommerce' ),
+			'back'   => __( 'Go Back', 'sugarcommerce' ),
+		];
 	}
 
 	/**
@@ -289,7 +303,7 @@ final class Confirm {
 					self::boxes( $fields ), // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped as it is built.
 					esc_html( $label ),
 					esc_url( $back ),
-					esc_html__( 'Cancel', 'sugarcommerce' )
+					esc_html__( 'Go Back', 'sugarcommerce' )
 				),
 				esc_html( $label ),
 				[ 'response' => 200 ]
@@ -307,7 +321,7 @@ final class Confirm {
 				esc_url( $url ),
 				esc_html( $label ),
 				esc_url( $back ),
-				esc_html__( 'Cancel', 'sugarcommerce' )
+				esc_html__( 'Go Back', 'sugarcommerce' )
 			),
 			esc_html( $label ),
 			[ 'response' => 200 ]

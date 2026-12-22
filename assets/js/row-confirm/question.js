@@ -7,11 +7,13 @@
  * typed goes in the address as `answers[name]=...`.
  */
 
+import { wayOut } from '../lib/text';
+
 /**
  * What a link asks.
  *
  * @param {Element} link  The row action's link.
- * @param {Object}  words The copy's words: `cancel`.
+ * @param {Object}  words The copy's words: `cancel` and `back`.
  * @return {Object|null} What to ask (the dialog's ask(), with onAccept), or null for a link that asks nothing.
  */
 export function questionFor( link, words = {} ) {
@@ -21,6 +23,7 @@ export function questionFor( link, words = {} ) {
 		return null;
 	}
 
+	const accept = link.textContent.trim() || undefined;
 	const answer = link.getAttribute( 'data-sugarcommerce-confirm-answer' );
 	const fields = fieldsOf( link );
 	const into =
@@ -28,8 +31,8 @@ export function questionFor( link, words = {} ) {
 
 	return {
 		title,
-		accept: link.textContent.trim() || undefined,
-		cancel: words.cancel || undefined,
+		accept,
+		cancel: wayOut( accept, words ) || undefined,
 		danger:
 			'1' === link.getAttribute( 'data-sugarcommerce-confirm-danger' ),
 		fields: fields.length ? fields : undefined,

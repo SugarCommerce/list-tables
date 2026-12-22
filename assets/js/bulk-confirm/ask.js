@@ -11,7 +11,7 @@
 
 import { ask as askInPage } from '../../../../fields/assets/js/dialog/ask.js';
 
-import { fill } from '../lib/text';
+import { fill, wayOut } from '../lib/text';
 
 /**
  * What a row is called: its title, as the list draws it.
@@ -91,7 +91,7 @@ export function tell( form, text ) {
  *
  * @param {Element}  root    The screen.
  * @param {Object}   actions The bulk actions that ask, by key: `confirm`, `min`, `tooFew`, `accept`, `danger`.
- * @param {Object}   words   The copy's words: `cancel`.
+ * @param {Object}   words   The copy's words: `cancel` and `back`.
  * @param {Function} ask     Asks a question (the dialog's ask()): a promise of yes or no.
  */
 export function bindBulkConfirm( root, actions, words = {}, ask = askInPage ) {
@@ -146,13 +146,14 @@ export function bindBulkConfirm( root, actions, words = {}, ask = askInPage ) {
 		}
 
 		const chosen = picker ? picker.selectedOptions[ 0 ] : null;
+		const accept =
+			action.accept ||
+			( chosen ? chosen.textContent.trim() : '' ) ||
+			undefined;
 		const yes = await ask( {
 			title: answer.ask,
-			accept:
-				action.accept ||
-				( chosen ? chosen.textContent.trim() : '' ) ||
-				undefined,
-			cancel: words.cancel,
+			accept,
+			cancel: wayOut( accept, words ),
 			danger: Boolean( action.danger ),
 		} );
 

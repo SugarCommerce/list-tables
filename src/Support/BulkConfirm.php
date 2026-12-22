@@ -112,7 +112,7 @@ final class BulkConfirm {
 			$handle,
 			[
 				'actions' => $actions,
-				'words'   => [ 'cancel' => __( 'Cancel', 'sugarcommerce' ) ],
+				'words'   => Confirm::words(),
 			]
 		);
 

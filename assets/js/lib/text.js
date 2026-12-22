@@ -1,5 +1,5 @@
 /**
- * Filling the places in a translated sentence.
+ * Filling the places in a translated sentence, and the word for no.
  */
 
 /**
@@ -31,4 +31,20 @@ export function fill( text, ...values ) {
 
 		return String( values[ 0 ] ?? '' );
 	} );
+}
+
+/**
+ * The word for no. An action that is itself a Cancel -- a booking's, an
+ * order's -- is left with "Go Back": two buttons both saying Cancel do not
+ * say which is which.
+ *
+ * @param {string|undefined} accept The word for yes.
+ * @param {Object}           words  The copy's words: `cancel` and `back`.
+ * @return {string|undefined} The word.
+ */
+export function wayOut( accept, words ) {
+	const yes = String( accept || '' ).toLowerCase();
+	const no = String( words.cancel || '' ).toLowerCase();
+
+	return ( no && yes.startsWith( no ) && words.back ) || words.cancel;
 }
