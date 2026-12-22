@@ -257,7 +257,11 @@
 		white-space: normal;
 	}
 
-	/* The width of the day, behind what is in it. */
+	/* Time off: the width of the day, behind what is in it. */
+	.is-week .sugarcommerce-calendar__item:not(.is-behind) {
+		z-index: 1;
+	}
+
 	.is-week .sugarcommerce-calendar__item.is-behind {
 		inset-inline-start: -3px;
 		width: calc(100% + 6px);

@@ -51,7 +51,7 @@ final class Grid {
 		$entries = array_filter( [ ...array_map( static fn( mixed $row ): ?Entry => Entry::from( $config, $row ), $rows ), ...self::also( $config, $period ) ] );
 
 		// What lasts days first, then by when.
-		usort( $entries, static fn( Entry $a, Entry $b ): int => [ $b->behind, $b->long, $a->start ] <=> [ $a->behind, $a->long, $b->start ] );
+		usort( $entries, static fn( Entry $a, Entry $b ): int => [ $b->long, $a->start ] <=> [ $a->long, $b->start ] );
 
 		$days = [];
 
@@ -280,9 +280,9 @@ final class Grid {
 			$style .= sprintf( '--%1$s:%2$s;', $name, rtrim( rtrim( number_format( (float) $value, 4, '.', '' ), '0' ), '.' ) );
 		}
 
-		// A time only where it starts: the days after are the same thing
-		// still going on.
-		$says    = $entry->before || ( $entry->behind && '00:00' === $entry->start->format( 'H:i' ) ) ? '' : $time;
+		// A time only where it starts, for the days after are the same thing
+		// still going on; and none for whole days.
+		$says    = $entry->before || ( ( $entry->behind || $entry->long ) && '00:00' === $entry->start->format( 'H:i' ) ) ? '' : $time;
 		$classes = array_keys(
 			array_filter(
 				[
