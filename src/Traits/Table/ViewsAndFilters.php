@@ -12,6 +12,7 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\ListTables\Traits\Table;
 
+use SugarCommerce\ListTables\Calendar\Bar;
 use SugarCommerce\ListTables\Calendar\Calendar;
 use SugarCommerce\ListTables\Tables;
 use SugarCommerce\ListTables\Support\Request;
@@ -157,9 +158,9 @@ trait ViewsAndFilters {
             return;
         }
 
-        echo Calendar::switcher( $this->config, $this->layout() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
-
-        $has_filters    = ! empty( $this->config['filters'] );
+        // A calendar's month and year stand in for a list's "All dates".
+        $filters        = $this->in_calendar() ? array_diff_key( (array) $this->config['filters'], [ Calendar::MONTHS => true ] ) : (array) $this->config['filters'];
+        $has_filters    = [] !== $filters || $this->in_calendar();
         $has_query_args = $this->has_active_query_args();
 
         if ( ! $has_filters && ! $has_query_args ) {
@@ -178,15 +179,19 @@ trait ViewsAndFilters {
         // when nothing else in the bar is kept there.
         $bar_classes = array_filter(
                 [
-					SearchFilter::any( $this->config ) ? 'sugarcommerce-table-filters' : '',
+					SearchFilter::any( $this->config ) || $this->in_calendar() ? 'sugarcommerce-table-filters' : '',
 					[] !== SearchFilter::active( $this->config ) || [] !== SearchFilter::chipped_dropdowns( $this->config ) ? 'sugarcommerce-table-narrowed' : '',
                 ]
         );
         ?>
         <div class="alignleft actions<?php echo esc_attr( [] !== $bar_classes ? ' ' . implode( ' ', $bar_classes ) : '' ); ?>">
             <?php
+            if ( $this->in_calendar() ) {
+                echo Bar::jump( Calendar::period( $this->layout() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
+            }
+
             // Render each filter dropdown
-            foreach ( $this->config['filters'] as $key => $filter ) {
+            foreach ( $filters as $key => $filter ) {
                 $this->render_filter( $key, $filter );
             }
 
@@ -194,18 +199,18 @@ trait ViewsAndFilters {
             // with: a search filter with no source is carried, not drawn,
             // and a button beside nothing submits nothing new.
             $drawn = array_filter(
-                    $this->config['filters'],
+                    $filters,
                     static fn( $filter ): bool => ! SearchFilter::is( $filter ) || SearchFilter::searches( $filter )
             );
 
-            if ( [] !== $drawn ) {
+            if ( [] !== $drawn || $this->in_calendar() ) {
                 submit_button( __( 'Filter', 'sugarcommerce' ), '', 'filter_action', false );
             }
 
             // Clear button — show when any filter or query arg is active
             $any_active = $has_query_args;
             if ( ! $any_active ) {
-                foreach ( $this->config['filters'] as $key => $filter ) {
+                foreach ( $filters as $key => $filter ) {
                     if ( Request::filled( $key ) ) {
                         $any_active = true;
                         break;

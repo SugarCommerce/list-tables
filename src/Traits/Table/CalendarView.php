@@ -12,6 +12,7 @@ declare( strict_types=1 );
 
 namespace SugarCommerce\ListTables\Traits\Table;
 
+use SugarCommerce\ListTables\Calendar\Bar;
 use SugarCommerce\ListTables\Calendar\Calendar;
 use SugarCommerce\ListTables\Calendar\Grid;
 
@@ -69,11 +70,28 @@ trait CalendarView {
 		/** This filter is documented in src/Traits/Table/QueryBuilder.php */
 		$args = apply_filters(
 			"sugarcommerce_table_query_args_{$this->id}",
-			Calendar::query( $this->config, $this->view_args(), Calendar::period( $this->layout() ) ),
+			Calendar::query( $this->config, array_diff_key( $this->view_args(), [ Calendar::MONTHS => true ] ), Calendar::period( $this->layout() ) ),
 			$this->config
 		);
 
 		$this->items = is_callable( $get ) ? (array) $get( $args ) : [];
+	}
+
+	/**
+	 * The page numbers, with the way to the calendar at the far end.
+	 *
+	 * @param string $which Position: 'top' or 'bottom'.
+	 *
+	 * @return void
+	 * @since 1.0.0
+	 */
+	#[\Override]
+	protected function pagination( $which ) {
+		if ( 'top' === $which ) {
+			echo Bar::switcher( $this->config, $this->layout() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
+		}
+
+		parent::pagination( $which );
 	}
 
 	/**
@@ -89,7 +107,7 @@ trait CalendarView {
 
 		$this->extra_tablenav( 'top' );
 
-		echo Calendar::pager( $this->config, $period ) . '<br class="clear" /></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
+		echo Bar::switcher( $this->config, $this->layout() ) . Bar::pager( $this->config, $period ) . '<br class="clear" /></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 		echo Grid::render( $this->config, $period, $this->items ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 	}
 }

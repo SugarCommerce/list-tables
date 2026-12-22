@@ -133,7 +133,7 @@ trait AssetManager {
         HiddenColumns::enqueue( $config, $id );
 
         // Week and month, when it has them.
-        Calendar::enqueue( $config );
+        Calendar::enqueue( $id, $config );
 
         // The question a bulk action asks, when one does.
         BulkConfirm::enqueue( $config );

@@ -357,9 +357,10 @@ source calls `Months::narrow( $query, $month, $column )` itself.
 ## A list that is also a calendar
 
 Rows that happen at a time -- bookings, events, deadlines -- as a week or a
-month too. `calendar` puts **List | Week | Month** in the bar over the list,
-and the page numbers' place is taken by the days on show and the way to the
-ones either side:
+month too. With `calendar`, the bar over the list ends in three icons -- list,
+week, month -- as the Media Library's does. On a week or a month, a month and a
+year to go to stand in for "All dates" (a `Months` filter keyed `m`), and
+arrows for the page numbers: a week or a month at a time, or a bigger step:
 
 ```php
 'calendar' => [
@@ -385,12 +386,16 @@ callable given the row.
 | `title`, `about` | What it says (the primary column's value by default), and a second line |
 | `link` | As a column's: `edit_flyout` (the default), `view_flyout`, or a callable returning an address |
 | `tone` | `success`, `warning`, `danger` or `info`: a status badge's colours |
+| `color` | Or a colour of its own, `#2374d8`: what it is for, say. `Calendar\Palette::pick( $n )` has ten that are told apart |
+| `key` | What that colour stands for, listed beside it under the calendar |
+| `quiet` | True for one not settled yet: an outline in its colour, not filled in |
 | `off` | True for one no longer happening: struck through |
 | `hours` | The hours a week always shows, `[ 8, 18 ]` by default, or a callable. It grows to hold what is outside them |
 | `column` | The date column to ask by, when `start` is a callable |
 | `spans` | The most days one can last, where some last past midnight: those begun before the days on show are found too. `end` must be a column |
 | `narrow` | A callable given the arguments and the first and last moments, for rows that are not BerlinDB's |
 | `also` | A callable given the first moment on show and the first after it, for what is no row of the list: see below |
+| `move` | Lets a row be dragged to another time: see below |
 
 Days are the site's: its time zone and its first day of the week. A row is
 drawn on each of its days, two at once go side by side, and one that lasts a
@@ -407,6 +412,25 @@ or time off, behind the rest.
 	[ 'start' => $starts, 'end' => $ends, 'title' => 'Yoga', 'about' => '8 of 12', 'tone' => 'info', 'flyout' => 'my_plugin_class', 'id' => 14 ],
 ],
 ```
+
+`move` lets a row be dragged, with a mouse: on a week to another day and time,
+in quarters of an hour; on a month, or when it lasts days, to another day at the
+time it had. It asks first, and a click still opens the row.
+
+```php
+'move' => [
+	'save'       => static fn( int $id, DateTimeImmutable $start ): string|WP_Error => my_plugin_move( $id, $start ),
+	'can'        => static fn( object $row ): bool => 'booked' === $row->status,
+	'capability' => 'edit_shop_visits',
+	'note'       => 'The visitor is emailed the new time.',
+],
+```
+
+`save` answers `true` or what to say above the list, or `false` or a `WP_Error`
+whose message is said. `can` leaves a row where it is, `capability` is the
+table's own when left out, and `note` is said with the question. It needs the
+table's `get_item`. Whoever has no mouse needs another way to the same thing: the
+row's own panel, say.
 
 A row left to `also` is one whose `start`, as a callable, answers `''` (say the
 `column` to ask by).

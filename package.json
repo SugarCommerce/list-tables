@@ -5,8 +5,8 @@
   "description": "The list tables' scripts -- reordering rows, Quick and Bulk Edit, toggle cells and deferred columns -- built to assets/build with @wordpress/scripts.",
   "license": "GPL-2.0-or-later",
   "scripts": {
-    "build": "wp-scripts build reorder=./assets/js/reorder.js inline-edit=./assets/js/inline-edit.js toggle=./assets/js/toggle.js deferred-columns=./assets/js/deferred-columns.js copy=./assets/js/copy.js bulk-confirm=./assets/js/bulk-confirm.js row-confirm=./assets/js/row-confirm.js --output-path=assets/build",
-    "start": "wp-scripts start reorder=./assets/js/reorder.js inline-edit=./assets/js/inline-edit.js toggle=./assets/js/toggle.js deferred-columns=./assets/js/deferred-columns.js copy=./assets/js/copy.js bulk-confirm=./assets/js/bulk-confirm.js row-confirm=./assets/js/row-confirm.js --output-path=assets/build",
+    "build": "wp-scripts build reorder=./assets/js/reorder.js inline-edit=./assets/js/inline-edit.js toggle=./assets/js/toggle.js deferred-columns=./assets/js/deferred-columns.js copy=./assets/js/copy.js bulk-confirm=./assets/js/bulk-confirm.js row-confirm=./assets/js/row-confirm.js calendar-move=./assets/js/calendar-move.js --output-path=assets/build",
+    "start": "wp-scripts start reorder=./assets/js/reorder.js inline-edit=./assets/js/inline-edit.js toggle=./assets/js/toggle.js deferred-columns=./assets/js/deferred-columns.js copy=./assets/js/copy.js bulk-confirm=./assets/js/bulk-confirm.js row-confirm=./assets/js/row-confirm.js calendar-move=./assets/js/calendar-move.js --output-path=assets/build",
     "test:js": "wp-scripts test-unit-js",
     "lint:js": "wp-scripts lint-js assets/js tests/js tests/browser",
     "format:js": "wp-scripts format assets/js tests/js tests/browser",

@@ -46,6 +46,11 @@ use SugarCommerce\Plugin\Assets;
  *              callable returning an address.
  *  - `tone`    a colour, by the names status badges use: success, warning,
  *              danger, info.
+ *  - `color`   or a colour of its own, `#2374d8`: what it is for, say. See
+ *              Palette for some that are told apart.
+ *  - `key`     what that colour stands for. Under the calendar each on show
+ *              is listed beside its colour.
+ *  - `quiet`   true for one not settled yet: an outline, not filled in.
  *  - `off`     true for one no longer happening, drawn faded and struck
  *              through.
  *  - `hours`   the hours a week always shows, or a callable returning them.
@@ -60,7 +65,9 @@ use SugarCommerce\Plugin\Assets;
  *  - `also`    a callable given the first moment on show and the first after
  *              it, for what is no row of the list: a list of `start`, `end`,
  *              `title`, `about`, `tone`, `off`, and `url`, or `flyout` and
- *              `id`. With `behind` it is drawn behind the rest: time off.
+ *              `id`, and `color`, `key` and `quiet`. With `behind` it is
+ *              drawn behind the rest: time off.
+ *  - `move`    lets one be dragged to another time: see Move.
  *
  * Which of the three somebody last used is remembered for them. A row is
  * drawn on each of its days; one that lasts a day or more is above a week's
@@ -97,6 +104,23 @@ final class Calendar {
 	 * @since 1.0.0
 	 */
 	public const array ARGS = [ 'layout', 'day' ];
+
+	/**
+	 * The month and the year the bar's boxes go to (Bar::jump()), which no
+	 * link carries: day() makes a day of them.
+	 *
+	 * @since 1.0.0
+	 */
+	public const string GO_MONTH = 'calendar_month';
+	public const string GO_YEAR  = 'calendar_year';
+
+	/**
+	 * A list's filter by month (Months), which a calendar has no use for:
+	 * it opens on that month instead.
+	 *
+	 * @since 1.0.0
+	 */
+	public const string MONTHS = 'm';
 
 	/**
 	 * The most rows drawn at once.
@@ -175,11 +199,35 @@ final class Calendar {
 			$args['layout'] = Request::key( 'layout' );
 		}
 
-		if ( [] !== self::layouts( $config ) && Days::is_day( Request::text( 'day' ) ) ) {
-			$args['day'] = Request::text( 'day' );
+		if ( [] !== self::layouts( $config ) && '' !== self::day() ) {
+			$args['day'] = self::day();
 		}
 
 		return $args;
+	}
+
+	/**
+	 * The day asked for: the first of the month the bar's boxes were set
+	 * to, when that is another; the first of the month the list was
+	 * filtered by; or the address's own.
+	 *
+	 * @return string `2026-12-22`; '' for none, which is today.
+	 * @since 1.0.0
+	 */
+	public static function day(): string {
+		$day   = Request::text( 'day' );
+		$day   = Days::is_day( $day ) ? $day : '';
+		$first = sprintf( '%04d-%02d-01', (int) Request::text( self::GO_YEAR ), (int) Request::text( self::GO_MONTH ) );
+
+		if ( Days::is_day( $first ) ) {
+			// Filter was pressed for something else: the days stay.
+			return substr( $first, 0, 7 ) === substr( '' !== $day ? $day : Days::today(), 0, 7 ) ? $day : $first;
+		}
+
+		$month = Request::text( self::MONTHS );
+		$first = substr( $month, 0, 4 ) . '-' . substr( $month, 4 ) . '-01';
+
+		return Days::is_day( $first ) ? $first : $day;
 	}
 
 	/**
@@ -191,7 +239,7 @@ final class Calendar {
 	 * @since 1.0.0
 	 */
 	public static function period( string $layout ): Period {
-		return Period::for_day( $layout, Request::text( 'day' ) );
+		return Period::for_day( $layout, self::day() );
 	}
 
 	/**
@@ -255,64 +303,6 @@ final class Calendar {
 	}
 
 	/**
-	 * List | Week | Month, each keeping what the list is narrowed to.
-	 *
-	 * @param array<string, mixed> $config  The list's configuration.
-	 * @param string               $current The one on show.
-	 *
-	 * @return string Markup; '' for a list with no calendar.
-	 * @since 1.0.0
-	 */
-	public static function switcher( array $config, string $current ): string {
-		$html = '';
-
-		foreach ( self::layouts( $config ) as $layout => $label ) {
-			$html .= sprintf(
-				'<a href="%1$s" class="button%2$s"%3$s>%4$s</a>',
-				esc_url( self::url( $config, [ 'layout' => $layout ] ) ),
-				$layout === $current ? ' active' : '',
-				$layout === $current ? ' aria-current="true"' : '',
-				esc_html( $label )
-			);
-		}
-
-		return '' === $html ? '' : sprintf(
-			'<div class="alignleft sugarcommerce-calendar-layouts button-group" role="group" aria-label="%1$s">%2$s</div>',
-			esc_attr__( 'Show as', 'sugarcommerce' ),
-			$html
-		);
-	}
-
-	/**
-	 * Which days are on show and the way to the ones either side, where a
-	 * list has its page numbers.
-	 *
-	 * @param array<string, mixed> $config The list's configuration.
-	 * @param Period               $period The days.
-	 *
-	 * @return string Markup.
-	 * @since 1.0.0
-	 */
-	public static function pager( array $config, Period $period ): string {
-		$month = self::MONTH === $period->layout;
-		$step  = static fn( int $by, string $label, string $arrow ): string => sprintf(
-			'<a href="%1$s" class="button" aria-label="%2$s"><span aria-hidden="true">%3$s</span></a>',
-			esc_url( self::url( $config, [ 'day' => $period->beside( $by ) ] ) ),
-			esc_attr( $label ),
-			$arrow
-		);
-
-		return sprintf(
-			'<div class="sugarcommerce-calendar-pager"><h2 class="sugarcommerce-calendar-pager__label">%1$s</h2><a href="%2$s" class="button">%3$s</a><span class="button-group">%4$s%5$s</span></div>',
-			esc_html( $period->label() ),
-			esc_url( self::url( $config, [ 'day' => '' ] ) ),
-			esc_html__( 'Today', 'sugarcommerce' ),
-			$step( -1, $month ? __( 'Previous month', 'sugarcommerce' ) : __( 'Previous week', 'sugarcommerce' ), '&lsaquo;' ),
-			$step( 1, $month ? __( 'Next month', 'sugarcommerce' ) : __( 'Next week', 'sugarcommerce' ), '&rsaquo;' )
-		);
-	}
-
-	/**
 	 * The page as it is, with something of it changed.
 	 *
 	 * @param array<string, mixed>  $config  The list's configuration.
@@ -322,7 +312,12 @@ final class Calendar {
 	 * @since 1.0.0
 	 */
 	public static function url( array $config, array $changes ): string {
-		$args = array_merge( ViewState::from( $config, Request::all(), false ), $changes );
+		$args = array_merge( ViewState::from( $config, Request::all(), false ), [ 'day' => self::day() ], $changes );
+
+		// A day asked for is instead of the month the list was filtered by.
+		if ( isset( $changes['day'] ) || self::LIST !== ( $args['layout'] ?? self::LIST ) ) {
+			unset( $args[ self::MONTHS ] );
+		}
 
 		return Tables::page_url( $config, array_filter( $args, static fn( $value ): bool => '' !== $value ) );
 	}
@@ -330,13 +325,15 @@ final class Calendar {
 	/**
 	 * Load its styles, on a list that has one.
 	 *
-	 * @param array<string, mixed> $config The list's configuration.
+	 * @param string               $id     The list.
+	 * @param array<string, mixed> $config Its configuration.
 	 *
 	 * @return void
 	 * @since 1.0.0
 	 */
-	public static function enqueue( array $config ): void {
+	public static function enqueue( string $id, array $config ): void {
 		if ( [] !== self::layouts( $config ) ) {
+			Move::enqueue( $id, $config );
 			Assets::enqueue_style( Runtime::handle( 'calendar' ), __FILE__, 'css/calendar.css' );
 		}
 	}

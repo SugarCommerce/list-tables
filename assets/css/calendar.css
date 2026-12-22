@@ -8,22 +8,50 @@
  * @package SugarCommerce\ListTables
  */
 
-/* The three ways, with the filters; core's own joined buttons. */
-.sugarcommerce-calendar-layouts.button-group {
-	margin-inline-end: 8px;
+/* The three ways, at the far end: core's own icons, as on the Media Library. */
+.tablenav .sugarcommerce-calendar-layouts {
+	display: flex;
+	margin: 0 0 0 12px;
+	padding: 1px 0 0;
+}
+
+.sugarcommerce-calendar-layouts a {
+	display: grid;
+	place-items: center;
+	float: none;
+}
+
+.sugarcommerce-calendar-layouts .view-week::before {
+	content: "\f13c" / "";
+}
+
+.sugarcommerce-calendar-layouts .view-month::before {
+	content: "\f508" / "";
+}
+
+/* A word, not an arrow: the size of one, the height of the rest. */
+.sugarcommerce-calendar-pager .pagination-links {
+	display: flex;
+	gap: 4px;
+}
+
+.tablenav .sugarcommerce-calendar-pager__today.button {
+	display: inline-flex;
+	align-items: center;
+	padding-inline: 10px;
+	font-size: 13px;
 }
 
 /* Which days, where the list has its page numbers. */
 .sugarcommerce-calendar-pager {
 	display: flex;
 	align-items: center;
-	justify-content: flex-end;
-	gap: 8px;
+	gap: 12px;
 }
 
 .sugarcommerce-calendar-pager .sugarcommerce-calendar-pager__label {
 	margin: 0;
-	padding: 0 4px;
+	padding: 0;
 	font-size: 14px;
 	font-weight: 600;
 	line-height: 1.4;
@@ -112,6 +140,22 @@
 	color: #0a4b78;
 }
 
+/* Or in one of its own: a light tint of it, and a dark shade to read. */
+.sugarcommerce-calendar__item.has-color {
+	background: color-mix(in srgb, var(--color) 20%, #fff);
+	color: color-mix(in srgb, var(--color) 45%, #000);
+}
+
+.sugarcommerce-calendar__item.has-color.is-quiet {
+	background: #fff;
+	box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color) 70%, #fff);
+}
+
+.sugarcommerce-calendar__item.has-color.is-off {
+	background: #f0f0f1;
+	color: #50575e;
+}
+
 .sugarcommerce-calendar__item time {
 	font-variant-numeric: tabular-nums;
 }
@@ -165,6 +209,64 @@
 
 .sugarcommerce-calendar__item.is-behind .sugarcommerce-calendar__title {
 	font-weight: 400;
+}
+
+/* What each colour is. */
+.sugarcommerce-calendar-key {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 20px;
+	margin: 12px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.sugarcommerce-calendar-key li {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+}
+
+.sugarcommerce-calendar-key li::before {
+	content: "";
+	flex: none;
+	width: 12px;
+	height: 12px;
+	border-radius: 3px;
+	background: var(--color);
+}
+
+/* One being dragged, and where it would go. */
+.sugarcommerce-calendar.is-moving,
+.sugarcommerce-calendar.is-moving a {
+	cursor: grabbing;
+	user-select: none;
+}
+
+.sugarcommerce-calendar__item.is-held {
+	opacity: 0.5;
+}
+
+.is-month .sugarcommerce-calendar__day.is-target,
+.is-week .sugarcommerce-calendar__day.is-target {
+	background-color: #f0f6fc;
+}
+
+.sugarcommerce-calendar__ghost {
+	position: absolute;
+	z-index: 2;
+	inset-inline: 3px;
+	box-sizing: border-box;
+	overflow: hidden;
+	padding: 2px 6px;
+	border: 2px solid var(--wp-admin-theme-color, #2271b1);
+	border-radius: 3px;
+	background: #fff;
+	font-weight: 600;
+	line-height: 14px;
+	font-variant-numeric: tabular-nums;
+	pointer-events: none;
 }
 
 @media screen and (min-width: 783px) {
@@ -329,19 +431,36 @@
 }
 
 @media screen and (max-width: 782px) {
-	.sugarcommerce-calendar-layouts.button-group {
-		float: none;
-		margin: 0 0 12px;
+	/* The month and the year share a line. */
+	.tablenav .actions.sugarcommerce-table-filters #calendar_month,
+	.tablenav .actions.sugarcommerce-table-filters #calendar_year {
+		width: calc(50% - 4px);
 	}
 
-	.sugarcommerce-calendar-pager {
-		flex-wrap: wrap;
+	.tablenav .actions.sugarcommerce-table-filters #calendar_month {
+		margin-inline-end: 8px;
+	}
+
+	/* Core leaves its own switch off a phone. Here it is beside which days,
+	   with the arrows under both. */
+	.tablenav .sugarcommerce-calendar-layouts {
+		display: flex;
+		margin: 0;
+		padding: 0;
+	}
+
+	.tablenav .sugarcommerce-calendar-pager {
+		flex-direction: column;
+		align-items: flex-start;
+		float: none;
+		width: auto;
+		margin: 0;
+		text-align: start;
 	}
 
 	.sugarcommerce-calendar-pager .sugarcommerce-calendar-pager__label {
-		flex: 1;
-		padding: 0;
 		font-size: 16px;
+		line-height: 36px;
 	}
 
 	.sugarcommerce-calendar,

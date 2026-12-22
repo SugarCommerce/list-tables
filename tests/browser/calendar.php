@@ -3,7 +3,7 @@
  * A list as a week and as a month, for the browser tests.
  *
  * Printed as JSON: `{ "week": "...", "month": "...", "empty": "...",
- * "list": "...", "days": "...", "busy": "..." }`, each the whole screen's markup.
+ * "list": "...", "days": "...", "busy": "...", "moves": "..." }`, each the whole screen's markup.
  *
  * Run by calendar.spec.mjs with `php tests/browser/calendar.php`.
  *
@@ -15,6 +15,7 @@ declare( strict_types=1 );
 require dirname( __DIR__ ) . '/bootstrap.php';
 
 use SugarCommerce\Dates\Clock;
+use SugarCommerce\ListTables\Calendar\Palette;
 use SugarCommerce\ListTables\Tables;
 
 rt_reset_globals();
@@ -149,5 +150,15 @@ echo wp_json_encode(
 		'list'  => $draw( 'list', $visits ),
 		'days'  => $draw( 'week', $stays, [ 'also' => $also ] ),
 		'busy'  => $draw( 'month', $stays, [ 'also' => $also ] ),
+		'moves' => $draw(
+			'week',
+			$visits,
+			[
+				'color' => static fn( object $row ): string => Palette::pick( $row->id % 2 ),
+				'key'   => static fn( object $row ): string => 1 === $row->id % 2 ? 'Studio' : 'Mixing lesson',
+				'quiet' => static fn( object $row ): bool => 'waiting' === $row->state,
+				'move'  => [ 'save' => static fn(): bool => true ],
+			]
+		),
 	]
 );

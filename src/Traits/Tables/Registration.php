@@ -19,6 +19,7 @@ use SugarCommerce\ListTables\Seen\Highlights;
 use SugarCommerce\ListTables\Seen\Seen;
 use SugarCommerce\ListTables\Table;
 use SugarCommerce\ListTables\Transitions;
+use SugarCommerce\ListTables\Calendar\Move;
 use SugarCommerce\ListTables\ToggleRoute;
 
 /**
@@ -224,6 +225,9 @@ trait Registration {
         // makes and not only on the page that drew it.
         ToggleRoute::boot( $id, $config );
         Reorder::boot( $id, $config );
+
+        // And a calendar's, for an entry dragged to another time.
+        Move::boot( $id, $config );
 
         // The REST routes the list's scripts call: reorder, Quick Edit and
         // a deferred column's Screen Options save.

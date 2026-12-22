@@ -74,7 +74,35 @@ final class Grid {
 			$html .= sprintf( '<p class="description">%s</p>', esc_html( sprintf( __( 'Only the first %s are shown. Filter the list to see the rest.', 'sugarcommerce' ), number_format_i18n( Calendar::LIMIT ) ) ) );
 		}
 
-		return $html;
+		return $html . self::key( $days );
+	}
+
+	/**
+	 * What each colour on show stands for, by name.
+	 *
+	 * @param array<string, array<int,Entry>> $days Entries by day.
+	 *
+	 * @return string '' when none says.
+	 * @since 1.0.0
+	 */
+	private static function key( array $days ): string {
+		$keys = [];
+
+		foreach ( array_merge( ...array_values( $days ) ) as $entry ) {
+			if ( '' !== $entry->color && '' !== $entry->key && ! $entry->off ) {
+				$keys[ $entry->key ] = $entry->color;
+			}
+		}
+
+		uksort( $keys, 'strnatcasecmp' );
+
+		$html = '';
+
+		foreach ( $keys as $name => $color ) {
+			$html .= sprintf( '<li style="--color:%1$s">%2$s</li>', esc_attr( $color ), esc_html( (string) $name ) );
+		}
+
+		return '' === $html ? '' : sprintf( '<ul class="sugarcommerce-calendar-key" aria-label="%1$s">%2$s</ul>', esc_attr__( 'Colours', 'sugarcommerce' ), $html );
 	}
 
 	/**
@@ -153,7 +181,7 @@ final class Grid {
 			$html .= self::day( 'div', $day, $items, false, $long );
 		}
 
-		return sprintf( '<div class="sugarcommerce-calendar is-week" style="--hours:%1$d;--rows:%2$d"><div class="sugarcommerce-calendar__hours" aria-hidden="true">%3$s</div>%4$s</div>', $last - $first, [] === $rows ? 0 : max( $rows ) + 1, $hours, $html );
+		return sprintf( '<div class="sugarcommerce-calendar is-week" style="--hours:%1$d;--rows:%2$d" data-first="%5$d"><div class="sugarcommerce-calendar__hours" aria-hidden="true">%3$s</div>%4$s</div>', $last - $first, [] === $rows ? 0 : max( $rows ) + 1, $hours, $html, $first );
 	}
 
 	/**
@@ -252,13 +280,14 @@ final class Grid {
 		$classes = 'sugarcommerce-calendar__day' . ( $today ? ' is-today' : '' ) . ( $outside ? ' is-outside' : '' ) . ( '' === $items . $long ? ' is-empty' : '' );
 
 		return sprintf(
-			'<%1$s class="%2$s"><h3 class="sugarcommerce-calendar__date"%3$s><span class="sugarcommerce-calendar__weekday">%4$s</span> <span class="sugarcommerce-calendar__number">%5$s</span></h3>%6$s</%1$s>',
+			'<%1$s class="%2$s" data-day="%7$s"><h3 class="sugarcommerce-calendar__date"%3$s><span class="sugarcommerce-calendar__weekday">%4$s</span> <span class="sugarcommerce-calendar__number">%5$s</span></h3>%6$s</%1$s>',
 			$tag,
 			$classes,
 			$today ? ' aria-current="date"' : '',
 			esc_html( self::say( $day, 'D' ) ),
 			esc_html( self::say( $day, 'j' ) ),
-			( '' === $long ? '' : '<ol class="sugarcommerce-calendar__items is-long">' . $long . '</ol>' ) . ( '' === $items ? '' : '<ol class="sugarcommerce-calendar__items">' . $items . '</ol>' )
+			( '' === $long ? '' : '<ol class="sugarcommerce-calendar__items is-long">' . $long . '</ol>' ) . ( '' === $items ? '' : '<ol class="sugarcommerce-calendar__items">' . $items . '</ol>' ),
+			esc_attr( $day->format( 'Y-m-d' ) )
 		);
 	}
 
@@ -275,6 +304,10 @@ final class Grid {
 		$style = '';
 		$time  = (string) wp_date( (string) get_option( 'time_format', 'H:i' ), $entry->start->getTimestamp(), $entry->start->getTimezone() );
 
+		if ( '' !== $entry->color ) {
+			$style = '--color:' . $entry->color . ';';
+		}
+
 		foreach ( $place as $name => $value ) {
 			// Never a comma for the point, whatever the language.
 			$style .= sprintf( '--%1$s:%2$s;', $name, rtrim( rtrim( number_format( (float) $value, 4, '.', '' ), '0' ), '.' ) );
@@ -287,6 +320,8 @@ final class Grid {
 			array_filter(
 				[
 					'is-' . $entry->tone => '' !== $entry->tone,
+					'has-color'          => '' !== $entry->color,
+					'is-quiet'           => $entry->quiet,
 					'is-off'             => $entry->off,
 					'is-behind'          => $entry->behind,
 					'is-long'            => $entry->long,
@@ -298,13 +333,14 @@ final class Grid {
 		);
 
 		return sprintf(
-			'<li class="%1$s"%2$s title="%3$s">%4$s<span class="sugarcommerce-calendar__title">%5$s</span>%6$s</li>',
+			'<li class="%1$s"%2$s%7$s title="%3$s">%4$s<span class="sugarcommerce-calendar__title">%5$s</span>%6$s</li>',
 			implode( ' ', [ 'sugarcommerce-calendar__item', ...$classes ] ),
 			'' !== $style ? ' style="' . esc_attr( $style ) . '"' : '',
 			esc_attr( implode( ' · ', array_filter( [ $says, $entry->title, $entry->about ] ) ) ),
 			'' !== $says ? sprintf( '<time datetime="%1$s">%2$s</time> ', esc_attr( $entry->start->format( 'c' ) ), esc_html( $says ) ) : '',
 			$entry->link,
-			'' !== $entry->about ? ' <span class="sugarcommerce-calendar__about">' . esc_html( $entry->about ) . '</span>' : ''
+			'' !== $entry->about ? ' <span class="sugarcommerce-calendar__about">' . esc_html( $entry->about ) . '</span>' : '',
+			$entry->moves > 0 ? sprintf( ' data-moves="%1$d" data-from="%2$s"', $entry->moves, esc_attr( $entry->from ) ) : ''
 		);
 	}
 

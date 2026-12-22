@@ -12,6 +12,7 @@ namespace SugarCommerce\ListTables\Tests\Calendar;
 use DateTimeImmutable;
 use PHPUnit\Framework\TestCase;
 use SugarCommerce\Dates\Clock;
+use SugarCommerce\ListTables\Calendar\Bar;
 use SugarCommerce\ListTables\Calendar\Calendar;
 use SugarCommerce\ListTables\Calendar\Entry;
 use SugarCommerce\ListTables\Calendar\Period;
@@ -130,7 +131,7 @@ final class CalendarTest extends TestCase {
 
 		$this->assertSame( [], Calendar::layouts( [ 'calendar' => [] ] ) );
 		$this->assertSame( 'list', Calendar::layout( 'other', [ 'calendar' => [] ] ) );
-		$this->assertSame( '', Calendar::switcher( [ 'calendar' => [] ], 'list' ) );
+		$this->assertSame( '', Bar::switcher( [ 'calendar' => [] ], 'list' ) );
 		$this->assertNotContains( 'day', ViewState::keys( [] ) );
 	}
 
@@ -143,7 +144,7 @@ final class CalendarTest extends TestCase {
 		$this->assertStringContainsString( 'wp-list-table', $html );
 		$this->assertStringNotContainsString( 'sugarcommerce-calendar is-', $html );
 		$this->assertSame( 30, $this->asked['number'] );
-		$this->assertMatchesRegularExpression( '/class="button active" aria-current="true">List</', $html );
+		$this->assertMatchesRegularExpression( '/class="view-list current" title="List" aria-current="true"/', $html );
 		$this->assertStringContainsString( 'layout=week', $html );
 	}
 
@@ -179,7 +180,7 @@ final class CalendarTest extends TestCase {
 		$this->assertSame( 7, substr_count( $html, 'class="sugarcommerce-calendar__day' ) );
 
 		// Every link keeps what it is narrowed to.
-		$this->assertMatchesRegularExpression( '/href="[^"]*status=booked[^"]*room=a[^"]*day=2026-12-29[^"]*"[^>]*aria-label="Next week"/', $html );
+		$this->assertMatchesRegularExpression( '/href="[^"]*status=booked[^"]*room=a[^"]*day=2026-12-29[^"]*"><span class="screen-reader-text">Next week</', $html );
 	}
 
 	/**
@@ -230,6 +231,10 @@ final class CalendarTest extends TestCase {
 
 		$this->assertSame( [ '2026-12-01', '2027-02-01' ], [ $january->beside( -1 ), $january->beside( 1 ) ] );
 		$this->assertSame( '2027-01-24', Period::for_day( 'week', '2027-01-31' )->beside( -1 ) );
+
+		// The bigger step: a year, and from a week a month.
+		$this->assertSame( [ '2026-01-01', '2028-01-01' ], [ $january->beside( -1, true ), $january->beside( 1, true ) ] );
+		$this->assertSame( '2027-02-01', Period::for_day( 'week', '2027-01-31' )->beside( 1, true ) );
 	}
 
 	/**

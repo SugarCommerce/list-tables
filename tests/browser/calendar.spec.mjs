@@ -26,6 +26,10 @@ const drawn = JSON.parse(
 	] ).toString()
 );
 
+const script = readFileSync(
+	join( pkg, 'assets/build/calendar-move.js' ),
+	'utf8'
+);
 const css = readFileSync( join( pkg, 'assets/css/calendar.css' ), 'utf8' );
 
 /**
@@ -79,6 +83,15 @@ const spill = ( browser ) =>
 			document.documentElement.clientWidth
 	);
 
+/**
+ * What was opened: where the link with the focus goes.
+ *
+ * @param {import('@playwright/test').Page} browser The page.
+ * @return {Promise<string>} Its address.
+ */
+const focused = ( browser ) =>
+	browser.locator( ':focus' ).evaluate( ( link ) => link.hash );
+
 for ( const width of [ 3200, 2560, 1440, 900, 390 ] ) {
 	for ( const name of [ 'week', 'month', 'empty', 'list', 'days', 'busy' ] ) {
 		test( `${ name } fits a window ${ width } wide`, async ( { page } ) => {
@@ -120,9 +133,7 @@ test( 'the whole of one opens it', async ( { page } ) => {
 
 	await page.mouse.click( priya.x + priya.width - 6, priya.y + 70 );
 
-	expect( await page.evaluate( () => document.activeElement.hash ) ).toBe(
-		'#visit-4'
-	);
+	expect( await focused( page ) ).toBe( '#visit-4' );
 } );
 
 test( 'a phone lists the days that have something', async ( { page } ) => {
@@ -176,13 +187,134 @@ test( 'what lasts days runs above the hours, and time off is behind', async ( {
 	const late = await box( page, 'Wolfe' );
 
 	await page.mouse.click( late.x + 8, late.y + 30 );
-	expect( await page.evaluate( () => document.activeElement.hash ) ).toBe(
-		'#visit-5'
-	);
+	expect( await focused( page ) ).toBe( '#visit-5' );
 	const off = await box( page, 'Early close' );
 
 	await page.mouse.click( off.x + 20, off.y + 40 );
-	expect( await page.evaluate( () => document.activeElement.hash ) ).toBe(
-		'#block-2'
+	expect( await focused( page ) ).toBe( '#block-2' );
+} );
+
+test( 'the bar is one line: where to go, the days, and the ways to look', async ( {
+	page,
+} ) => {
+	for ( const width of [ 1280, 1440, 3200 ] ) {
+		await open( page, 'week', width );
+
+		const month = await page.getByLabel( 'Month' ).boundingBox();
+		const today = await page
+			.getByRole( 'link', { name: 'Today' } )
+			.boundingBox();
+		const ways = await page
+			.getByRole( 'group', { name: 'Show as' } )
+			.boundingBox();
+		const middle = ( one ) => one.y + one.height / 2;
+
+		expect( Math.abs( middle( month ) - middle( today ) ) ).toBeLessThan(
+			4
+		);
+		expect( Math.abs( middle( ways ) - middle( today ) ) ).toBeLessThan(
+			4
+		);
+		expect( today.x ).toBeGreaterThan( month.x + month.width );
+		expect( ways.x ).toBeGreaterThan( today.x + today.width );
+	}
+} );
+
+test( 'each is in its colour, and the colours are explained', async ( {
+	page,
+} ) => {
+	await open( page, 'moves', 1440 );
+
+	const back = ( name ) =>
+		page
+			.locator( '.sugarcommerce-calendar__item', { hasText: name } )
+			.evaluate(
+				( one ) =>
+					one.ownerDocument.defaultView.getComputedStyle( one )
+						.backgroundColor
+			);
+
+	expect( await back( 'Charlotte' ) ).not.toBe( await back( 'Ana Ruiz' ) );
+	await expect(
+		page.getByRole( 'list', { name: 'Colours' } ).getByRole( 'listitem' )
+	).toHaveText( [ 'Mixing lesson', 'Studio' ] );
+} );
+
+test( 'one is dragged to another day and time', async ( { page } ) => {
+	await open( page, 'moves', 1440 );
+	await page.evaluate( ( code ) => {
+		window.wp = {
+			domReady: ( run ) => run(),
+			apiFetch: ( asked ) => {
+				window.asked = asked;
+				return Promise.reject( new Error( 'That time is taken.' ) );
+			},
+		};
+		window.SugarCommerceListTables = {
+			move: {
+				build: 'sugarcommerce-list-tables',
+				path: 'visits/move/',
+				arg: '_notice',
+				hour12: false,
+				words: {
+					title: 'Move %s?',
+					to: 'To %s.',
+					note: 'They are emailed.',
+					accept: 'Move',
+					cancel: 'Cancel',
+					failed: 'It was not moved',
+					ok: 'OK',
+				},
+			},
+		};
+
+		const element = document.createElement( 'script' );
+
+		element.id = 'move-js';
+		element.textContent = code;
+		document.body.append( element );
+	}, script );
+
+	const from = await box( page, 'Charlotte' );
+	const day = await page.locator( '[data-day="2026-12-23"]' ).boundingBox();
+
+	// Two days on, and two hours and a bit down.
+	await page.mouse.move( from.x + 20, from.y + 20 );
+	await page.mouse.down();
+	await page.mouse.move( from.x + 60, from.y + 60, { steps: 3 } );
+	await page.mouse.move( day.x + 60, from.y + 20 + 124, { steps: 5 } );
+
+	const ghost = page.locator( '.sugarcommerce-calendar__ghost' );
+
+	await expect( ghost ).toHaveText( '11:00' );
+
+	const shown = await ghost.boundingBox();
+	const hour = await page
+		.locator( '.sugarcommerce-calendar__hours span', { hasText: '11:00' } )
+		.boundingBox();
+
+	expect( Math.abs( shown.y - hour.y ) ).toBeLessThanOrEqual( 1 );
+
+	if ( process.env.SHOTS ) {
+		await page.screenshot( {
+			path: join( process.env.SHOTS, 'cal-drag.png' ),
+		} );
+	}
+
+	await page.mouse.up();
+	await expect( page.getByRole( 'alertdialog' ) ).toContainText(
+		'Move Charlotte Montgomery?'
 	);
+	await page.getByRole( 'button', { name: 'Move' } ).click();
+	await expect( page.getByRole( 'alertdialog' ) ).toContainText(
+		'That time is taken.'
+	);
+	expect( await page.evaluate( () => window.asked ) ).toEqual( {
+		path: 'visits/move/1',
+		method: 'POST',
+		data: { start: '2026-12-23T11:00' },
+	} );
+	await page.getByRole( 'button', { name: 'OK' } ).click();
+	await expect( ghost ).toHaveCount( 0 );
+	expect( await page.evaluate( () => window.location.hash ) ).toBe( '' );
 } );

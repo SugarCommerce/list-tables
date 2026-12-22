@@ -48,6 +48,11 @@ final readonly class Entry {
 	 * @param bool              $long   Lasts a day or more.
 	 * @param bool              $before Began on a day before the one it is drawn on.
 	 * @param bool              $after  Goes on past the end of it.
+	 * @param string            $color  A colour of its own, or ''.
+	 * @param string            $key    What that colour stands for, plain text.
+	 * @param bool              $quiet  Not settled yet.
+	 * @param int               $moves  The row dragging it moves; nought for none.
+	 * @param string            $from   When the whole of it starts, on the site's clock: `2026-12-22T14:30`.
 	 *
 	 * @since 1.0.0
 	 */
@@ -63,6 +68,11 @@ final readonly class Entry {
 		public bool $long = false,
 		public bool $before = false,
 		public bool $after = false,
+		public string $color = '',
+		public string $key = '',
+		public bool $quiet = false,
+		public int $moves = 0,
+		public string $from = '',
 	) {}
 
 	/**
@@ -96,8 +106,12 @@ final readonly class Entry {
 			self::link( $config, $row, $title ),
 			in_array( $tone, self::TONES, true ) ? $tone : '',
 			(bool) self::read( $calendar['off'] ?? '', $row ),
-			false,
-			self::is_long( $start, $end )
+			long: self::is_long( $start, $end ),
+			color: Palette::clean( self::read( $calendar['color'] ?? '', $row ) ),
+			key: (string) self::read( $calendar['key'] ?? '', $row ),
+			quiet: (bool) self::read( $calendar['quiet'] ?? '', $row ),
+			moves: Move::id( $config, $row ),
+			from: $start->format( 'Y-m-d\TH:i' )
 		);
 	}
 
@@ -105,7 +119,7 @@ final readonly class Entry {
 	 * Something that is no row of the list, as the list's `also` gave it.
 	 *
 	 * @param array<string, mixed> $item `start`, `end`, `title`, `about`, `tone` and
-	 *                                   `off`; `url`, or `flyout` and `id`, for where
+	 *                                   `off`; `color`, `key` and `quiet`; `url`, or `flyout` and `id`, for where
 	 *                                   it leads; `behind`.
 	 *
 	 * @return self|null Null for one with no time to draw it at.
@@ -128,7 +142,20 @@ final readonly class Entry {
 			$link = self::anchor( (string) ( $item['url'] ?? '' ), $title );
 		}
 
-		return new self( $start, $end, $title, (string) ( $item['about'] ?? '' ), $link, in_array( $tone, self::TONES, true ) ? $tone : '', ! empty( $item['off'] ), ! empty( $item['behind'] ), self::is_long( $start, $end ) );
+		return new self(
+			$start,
+			$end,
+			$title,
+			(string) ( $item['about'] ?? '' ),
+			$link,
+			in_array( $tone, self::TONES, true ) ? $tone : '',
+			! empty( $item['off'] ),
+			! empty( $item['behind'] ),
+			self::is_long( $start, $end ),
+			color: Palette::clean( $item['color'] ?? '' ),
+			key: (string) ( $item['key'] ?? '' ),
+			quiet: ! empty( $item['quiet'] )
+		);
 	}
 
 	/**
@@ -150,7 +177,7 @@ final readonly class Entry {
 		$before = $this->start < $day;
 		$after  = $this->end > $next;
 
-		return new self( $before ? $day : $this->start, $after ? $next : $this->end, $this->title, $this->about, $this->link, $this->tone, $this->off, $this->behind, $this->long, $before, $after );
+		return new self( $before ? $day : $this->start, $after ? $next : $this->end, $this->title, $this->about, $this->link, $this->tone, $this->off, $this->behind, $this->long, $before, $after, $this->color, $this->key, $this->quiet, $this->moves, $this->from );
 	}
 
 	/**

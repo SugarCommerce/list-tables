@@ -100,17 +100,22 @@ final readonly class Period {
 	/**
 	 * A day in the period before, or after.
 	 *
-	 * @param int $by -1 or 1.
+	 * @param int  $by  -1 or 1.
+	 * @param bool $far A bigger step: a year from a month, a month from a week.
 	 *
 	 * @return string `2026-12-22`.
 	 * @since 1.0.0
 	 */
-	public function beside( int $by ): string {
+	public function beside( int $by, bool $far = false ): string {
+		if ( Calendar::MONTH !== $this->layout && ! $far ) {
+			return $this->day->modify( sprintf( '%+d days', 7 * $by ) )->format( 'Y-m-d' );
+		}
+
 		// From the first of the month: a month on from the 31st is not a day
 		// of the next month in five of the twelve.
-		return Calendar::MONTH === $this->layout
-			? $this->day->modify( 'first day of this month' )->modify( sprintf( '%+d months', $by ) )->format( 'Y-m-d' )
-			: $this->day->modify( sprintf( '%+d days', 7 * $by ) )->format( 'Y-m-d' );
+		$first = $this->day->modify( 'first day of this month' );
+
+		return $first->modify( sprintf( Calendar::MONTH === $this->layout && $far ? '%+d years' : '%+d months', $by ) )->format( 'Y-m-d' );
 	}
 
 	/**

@@ -244,6 +244,17 @@ class WP_List_Table {
 	}
 
 	/**
+	 * The page numbers: only how many there are.
+	 *
+	 * @param string $which 'top' or 'bottom'.
+	 *
+	 * @return void
+	 */
+	protected function pagination( $which ) {
+		printf( '<div class="tablenav-pages one-page"><span class="displaying-num">%d items</span></div>', (int) ( $this->_pagination_args['total_items'] ?? 0 ) );
+	}
+
+	/**
 	 * The table.
 	 *
 	 * @return void
@@ -251,6 +262,7 @@ class WP_List_Table {
 	public function display() {
 		echo '<div class="tablenav top">';
 		$this->extra_tablenav( 'top' );
+		$this->pagination( 'top' );
 		echo '<br class="clear" /></div>';
 		echo '<table class="wp-list-table ' . esc_attr( implode( ' ', $this->get_table_classes() ) ) . '"></table>';
 	}
