@@ -276,6 +276,19 @@ trait PageRenderer {
         self::render_add_button( $config );
         self::render_sync_buttons( $config );
 
+        /**
+         * Fires beside a table's heading, after its own buttons.
+         *
+         * The place for one more -- an export of what is listed -- from
+         * something other than the table's own configuration. Not drawn in
+         * the empty state, as the Add button is.
+         *
+         * @param array $config Table configuration.
+         *
+         * @since 1.0.0
+         */
+        do_action( "sugarcommerce_table_header_buttons_{$id}", $config );
+
         /*
          * core's subtitle, in core's words and core's place: after the add
          * button, before the rule, and only while something is being searched

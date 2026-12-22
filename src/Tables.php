@@ -105,6 +105,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *
  * ## Action Hooks
  *
+ * - `sugarcommerce_table_header_buttons_{$id}`   - Beside the heading, after the table's own buttons
  * - `sugarcommerce_after_render_table_header_{$id}` - After the heading and notices, before the status links
  * - `sugarcommerce_before_render_table_{$id}`    - Before the table renders
  * - `sugarcommerce_after_render_table_{$id}`     - After it renders

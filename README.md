@@ -1023,6 +1023,7 @@ was passed to `Tables::register()`.
 
 | Hook | Fires |
 | --- | --- |
+| `sugarcommerce_table_header_buttons_{table_id}` | Beside the heading, after the table's own buttons |
 | `sugarcommerce_after_render_table_header_{table_id}` | After the heading and notices, before the status links |
 | `sugarcommerce_before_render_table_{table_id}` | Before the table is drawn |
 | `sugarcommerce_after_render_table_{table_id}` | After the table is drawn |
