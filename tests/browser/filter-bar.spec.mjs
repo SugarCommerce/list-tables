@@ -6,6 +6,10 @@
  * stays on a phone with each control a line wide, Filter and Clear sit
  * side by side under them, and Clear stood 6px lower than Filter.
  *
+ * And a searchable filter's words stop short of its cross and its arrow:
+ * core's padding for a text box in the bar outweighed the fields package's,
+ * so what was chosen ran under both.
+ *
  * Run:
  *   npm run test:browser
  *
@@ -41,4 +45,35 @@ test( "a phone's Filter and Clear sit on one line", async ( {
 
 	expect( clear.top ?? clear.y ).toBeCloseTo( filter.top ?? filter.y, 0 );
 	expect( clear.x ).toBeGreaterThan( filter.x );
+} );
+
+test( "a searchable filter's words stop short of its cross and arrow", async ( {
+	page: browser,
+} ) => {
+	const kit =
+		'.field-kit__combobox-input{padding-inline-end:2rem}' +
+		'.field-kit__combobox--clearable .field-kit__combobox-input{padding-inline-end:3.5rem}';
+
+	await browser.setViewportSize( { width: 1440, height: 900 } );
+	await browser.setContent(
+		page.replace( '</head>', `<style>${ kit }</style></head>` ).replace(
+			'<input type="submit"',
+			`<div class="field-kit__combobox"><input type="text" id="plain" class="regular-text field-kit__combobox-input"></div>
+			<div class="field-kit__combobox field-kit__combobox--clearable"><input type="text" id="clearable" class="regular-text field-kit__combobox-input"></div>
+			<input type="submit"`
+		)
+	);
+
+	await expect( browser.locator( '#plain' ) ).toHaveCSS(
+		'padding-right',
+		'32px'
+	);
+	await expect( browser.locator( '#clearable' ) ).toHaveCSS(
+		'padding-right',
+		'56px'
+	);
+	await expect( browser.locator( '#clearable' ) ).toHaveCSS(
+		'text-overflow',
+		'ellipsis'
+	);
 } );

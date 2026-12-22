@@ -653,6 +653,18 @@ a.column-term:hover {
 	line-height: 2;
 }
 
+/* Room for the arrow, and for the cross beside it once there is one. Core's
+   padding for a text box in this bar outweighs the fields package's, so
+   what was chosen ran under both. */
+.wp-core-ui .tablenav .actions .field-kit__combobox-input {
+	padding-inline-end: 2rem;
+	text-overflow: ellipsis;
+}
+
+.wp-core-ui .tablenav .actions .field-kit__combobox--clearable .field-kit__combobox-input {
+	padding-inline-end: 3.5rem;
+}
+
 /* The select behind the combobox, kept for a screen reader. Core's
    select padding outweighs .screen-reader-text's, so it was 33px and not
    1px, standing at the input's right edge -- past the screen on a phone,
