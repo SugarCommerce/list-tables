@@ -10,6 +10,7 @@ declare( strict_types=1 );
 namespace SugarCommerce\ListTables\Tests\Calendar;
 
 use PHPUnit\Framework\TestCase;
+use RT_Redirected;
 use SugarCommerce\Dates\Clock;
 use SugarCommerce\ListTables\Calendar\Calendar;
 use SugarCommerce\ListTables\Calendar\Palette;
@@ -157,6 +158,33 @@ final class BarTest extends TestCase {
 		unset( $_GET['day'] );
 
 		$this->assertSame( '', Calendar::day(), 'This month, with no day: today.' );
+	}
+
+	/**
+	 * Filter ends in a tidy address, and that says the month chosen.
+	 */
+	public function test_filter_goes_to_the_month_chosen(): void {
+		$_GET += [
+			'day'            => '2026-12-28',
+			'calendar_month' => '3',
+			'calendar_year'  => '2027',
+			'room'           => 'a',
+			'filter_action'  => 'Filter',
+		];
+
+		$this->draw( [], [], [ 'layout' => 'week' ] );
+
+		try {
+			Tables::process_early_actions();
+		} catch ( RT_Redirected ) {
+			$this->assertStringContainsString( 'layout=week&day=2027-03-01', $GLOBALS['rt_redirect'] );
+			$this->assertStringContainsString( 'room=a', $GLOBALS['rt_redirect'] );
+			$this->assertStringNotContainsString( 'calendar_month', $GLOBALS['rt_redirect'] );
+
+			return;
+		}
+
+		$this->fail( 'It went nowhere.' );
 	}
 
 	/**

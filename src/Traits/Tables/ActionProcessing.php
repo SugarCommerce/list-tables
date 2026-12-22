@@ -13,6 +13,7 @@ declare( strict_types=1 );
 namespace SugarCommerce\ListTables\Traits\Tables;
 
 use SugarCommerce\ListTables\ActionNotice;
+use SugarCommerce\ListTables\Calendar\Calendar;
 use SugarCommerce\ListTables\InlineEdit;
 use SugarCommerce\ListTables\Editing\InlineEditSave;
 use SugarCommerce\ListTables\Outcome;
@@ -117,7 +118,14 @@ trait ActionProcessing {
         // What the form now says -- the search, the status it carries, the
         // sort, and the filters as they have just been chosen -- without the
         // page number: a new set of rows starts at its first page.
-        wp_safe_redirect( self::page_url( $config, ViewState::from( $config, Request::all(), false ) ) );
+        $view = ViewState::from( $config, Request::all(), false );
+
+        // On a calendar, the day its month and year boxes come to.
+        if ( Request::filled( Calendar::GO_MONTH ) ) {
+            $view = array_merge( $view, Calendar::args( $config ) );
+        }
+
+        wp_safe_redirect( self::page_url( $config, $view ) );
         exit;
     }
 
