@@ -249,4 +249,34 @@ final class BarTest extends TestCase {
 		$this->assertSame( count( Palette::COLORS ), count( array_unique( Palette::COLORS ) ) );
 		$this->assertSame( [ '#2374d8', '', '' ], array_map( Palette::clean( ... ), [ '#2374d8', 'red', null ] ) );
 	}
+
+	/**
+	 * The whole day for whoever asks, kept for them until they ask for less.
+	 */
+	public function test_all_the_hours_are_shown_when_asked(): void {
+		$rows = [ self::visit( 1, '2026-12-22 09:00:00', '2026-12-22 10:00:00', 'Ana' ) ];
+		$week = $this->draw( $rows, [], [ 'layout' => 'week' ] );
+
+		$this->assertStringContainsString( '--hours:10;', $week );
+		$this->assertMatchesRegularExpression( '/href="[^"]*all_hours=1[^"]*">Show All Hours</', $week );
+
+		$all = $this->draw( $rows, [], [ 'all_hours' => '1' ] );
+
+		$this->assertStringContainsString( '--hours:24;--rows:0" data-first="0"', $all );
+		$this->assertStringContainsString( '--at:9;', $all );
+		$this->assertMatchesRegularExpression( '/href="[^"]*all_hours=0[^"]*">Show Fewer Hours</', $all );
+
+		unset( $_GET['all_hours'] );
+
+		$this->assertStringContainsString( '--hours:24;', $this->draw( $rows ), 'Remembered.' );
+		$this->assertStringContainsString( '--hours:10;', $this->draw( $rows, [], [ 'all_hours' => '0' ] ) );
+	}
+
+	/**
+	 * No link to what is on show anyway, and none on a month.
+	 */
+	public function test_no_link_where_there_are_no_more_hours(): void {
+		$this->assertStringNotContainsString( 'calendar-hours', $this->draw( [], [ 'hours' => [ 0, 24 ] ], [ 'layout' => 'week' ] ) );
+		$this->assertStringNotContainsString( 'calendar-hours', $this->draw( [], [], [ 'layout' => 'month' ] ) );
+	}
 }

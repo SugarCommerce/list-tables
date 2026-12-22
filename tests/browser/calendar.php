@@ -3,7 +3,8 @@
  * A list as a week and as a month, for the browser tests.
  *
  * Printed as JSON: `{ "week": "...", "month": "...", "empty": "...",
- * "list": "...", "days": "...", "busy": "...", "moves": "..." }`, each the whole screen's markup.
+ * "list": "...", "days": "...", "busy": "...", "moves": "...",
+ * "whole": "..." }`, each the whole screen's markup.
  *
  * Run by calendar.spec.mjs with `php tests/browser/calendar.php`.
  *
@@ -150,6 +151,7 @@ echo wp_json_encode(
 		'list'  => $draw( 'list', $visits ),
 		'days'  => $draw( 'week', $stays, [ 'also' => $also ] ),
 		'busy'  => $draw( 'month', $stays, [ 'also' => $also ] ),
+		'whole' => $draw( 'week', $visits, [ 'hours' => [ 0, 24 ] ] ),
 		'moves' => $draw(
 			'week',
 			$visits,

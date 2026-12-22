@@ -318,3 +318,18 @@ test( 'one is dragged to another day and time', async ( { page } ) => {
 	await expect( ghost ).toHaveCount( 0 );
 	expect( await page.evaluate( () => window.location.hash ) ).toBe( '' );
 } );
+
+test( 'the days stay named halfway down a long one', async ( { page } ) => {
+	await open( page, 'whole', 1440 );
+	await page.evaluate( () => window.scrollTo( 0, 700 ) );
+
+	const day = await page
+		.locator( '[data-day="2026-12-22"] h3' )
+		.boundingBox();
+
+	expect( Math.round( day.y ) ).toBe( 32 );
+	expect(
+		await page.locator( '.sugarcommerce-calendar__hours span' ).count()
+	).toBe( 24 );
+	expect( await spill( page ) ).toBeLessThanOrEqual( 0 );
+} );

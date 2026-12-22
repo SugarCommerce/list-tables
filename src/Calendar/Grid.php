@@ -35,7 +35,7 @@ final class Grid {
 	 *
 	 * @since 1.0.0
 	 */
-	private const float LEAST = 0.5;
+	public const float LEAST = 0.5;
 
 	/**
 	 * The calendar.
@@ -43,11 +43,12 @@ final class Grid {
 	 * @param array<string, mixed> $config The list's configuration.
 	 * @param Period               $period The days on show.
 	 * @param array<int, mixed>    $rows   The list's rows in them.
+	 * @param bool                 $all    A week's whole day, and not only its hours.
 	 *
 	 * @return string Escaped markup.
 	 * @since 1.0.0
 	 */
-	public static function render( array $config, Period $period, array $rows ): string {
+	public static function render( array $config, Period $period, array $rows, bool $all = false ): string {
 		$entries = array_filter( [ ...array_map( static fn( mixed $row ): ?Entry => Entry::from( $config, $row ), $rows ), ...self::also( $config, $period ) ] );
 
 		// What lasts days first, then by when.
@@ -63,7 +64,7 @@ final class Grid {
 			}
 		}
 
-		$html = Calendar::MONTH === $period->layout ? self::month( $config, $period, $days ) : self::week( $config, $period, $days );
+		$html = Calendar::MONTH === $period->layout ? self::month( $config, $period, $days ) : self::week( $period, $days, Hours::shown( $config, $days, $all ) );
 
 		if ( [] === $days ) {
 			$html = sprintf( '<p class="sugarcommerce-calendar__none">%s</p>', esc_html( Calendar::MONTH === $period->layout ? __( 'Nothing this month.', 'sugarcommerce' ) : __( 'Nothing this week.', 'sugarcommerce' ) ) ) . $html;
@@ -74,7 +75,9 @@ final class Grid {
 			$html .= sprintf( '<p class="description">%s</p>', esc_html( sprintf( __( 'Only the first %s are shown. Filter the list to see the rest.', 'sugarcommerce' ), number_format_i18n( Calendar::LIMIT ) ) ) );
 		}
 
-		return $html . self::key( $days );
+		$under = self::key( $days ) . ( Calendar::MONTH === $period->layout ? '' : Hours::link( $config, $days, $all ) );
+
+		return '' === $under ? $html : $html . '<div class="sugarcommerce-calendar-under">' . $under . '</div>';
 	}
 
 	/**
@@ -123,15 +126,15 @@ final class Grid {
 	/**
 	 * A week: the hours down the side, and each day's entries at theirs.
 	 *
-	 * @param array<string, mixed>            $config The list's configuration.
 	 * @param Period                          $period The week.
 	 * @param array<string, array<int,Entry>> $days   Entries by day.
+	 * @param array{0: int, 1: int}           $hours  The first on show, and the one it ends at.
 	 *
 	 * @return string
 	 * @since 1.0.0
 	 */
-	private static function week( array $config, Period $period, array $days ): string {
-		[ $first, $last ] = self::hours( $config, $days );
+	private static function week( Period $period, array $days, array $hours ): string {
+		[ $first, $last ] = $hours;
 
 		$hours = '';
 		$html  = '';
@@ -342,35 +345,6 @@ final class Grid {
 			'' !== $entry->about ? ' <span class="sugarcommerce-calendar__about">' . esc_html( $entry->about ) . '</span>' : '',
 			$entry->moves > 0 ? sprintf( ' data-moves="%1$d" data-from="%2$s"', $entry->moves, esc_attr( $entry->from ) ) : ''
 		);
-	}
-
-	/**
-	 * The hours a week shows: the list's own, and more when something is
-	 * outside them.
-	 *
-	 * @param array<string, mixed>            $config The list's configuration.
-	 * @param array<string, array<int,Entry>> $days   Entries by day.
-	 *
-	 * @return array{0: int, 1: int}
-	 * @since 1.0.0
-	 */
-	private static function hours( array $config, array $days ): array {
-		$hours   = ( (array) $config['calendar'] )['hours'] ?? [];
-		$hours   = array_map( 'intval', array_values( (array) ( is_callable( $hours ) ? $hours() : $hours ) ) );
-		$first   = max( 0, min( 23, $hours[0] ?? 8 ) );
-		$last    = max( $first + 1, min( 24, $hours[1] ?? 18 ) );
-		$entries = array_merge( ...array_values( array_map( 'array_values', $days ) ) );
-
-		foreach ( $entries as $entry ) {
-			if ( $entry->long || $entry->behind ) {
-				continue;
-			}
-
-			$first = min( $first, (int) floor( $entry->starts() ) );
-			$last  = max( $last, min( 24, (int) ceil( max( $entry->ends(), $entry->starts() + self::LEAST ) ) ) );
-		}
-
-		return [ $first, $last ];
 	}
 
 	/**

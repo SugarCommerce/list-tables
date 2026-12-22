@@ -14,6 +14,7 @@ namespace SugarCommerce\ListTables\Traits\Tables;
 
 use SugarCommerce\ListTables\Support\FlyoutLink;
 use SugarCommerce\ListTables\Calendar\Calendar;
+use SugarCommerce\ListTables\Calendar\Hours;
 use SugarCommerce\ListTables\InlineEdit;
 use SugarCommerce\ListTables\OpenRow;
 
@@ -67,6 +68,7 @@ trait PageRenderer {
 
         // Which of List, Week and Month was asked for, for next time.
         Calendar::remember( $id, Calendar::layout( $id, $config ) );
+        Hours::remember( $id );
 
         /*
          * The shape of wp-admin/edit.php, in its order:

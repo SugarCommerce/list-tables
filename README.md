@@ -390,7 +390,7 @@ callable given the row.
 | `key` | What that colour stands for, listed beside it under the calendar |
 | `quiet` | True for one not settled yet: an outline in its colour, not filled in |
 | `off` | True for one no longer happening: struck through |
-| `hours` | The hours a week always shows, `[ 8, 18 ]` by default, or a callable. It grows to hold what is outside them |
+| `hours` | The hours a week always shows, `[ 8, 18 ]` by default, or a callable. It grows to hold what is outside them, and **Show All Hours** under it shows the whole day |
 | `column` | The date column to ask by, when `start` is a callable |
 | `spans` | The most days one can last, where some last past midnight: those begun before the days on show are found too. `end` must be a column |
 | `narrow` | A callable given the arguments and the first and last moments, for rows that are not BerlinDB's |
@@ -401,7 +401,8 @@ Days are the site's: its time zone and its first day of the week. A row is
 drawn on each of its days, two at once go side by side, and one that lasts a
 day or more goes above a week's hours. On a phone the days go one under
 another. Which of the three somebody last used is kept for
-them in the user meta `{table_id}_layout`. At most 500 rows are drawn.
+them in the user meta `{table_id}_layout`, and all hours or not in
+`{table_id}_all_hours`. At most 500 rows are drawn.
 
 `also` draws what is not a row: a class with a dozen bookings as one entry,
 or time off, behind the rest.

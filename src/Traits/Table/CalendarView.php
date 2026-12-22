@@ -15,6 +15,7 @@ namespace SugarCommerce\ListTables\Traits\Table;
 use SugarCommerce\ListTables\Calendar\Bar;
 use SugarCommerce\ListTables\Calendar\Calendar;
 use SugarCommerce\ListTables\Calendar\Grid;
+use SugarCommerce\ListTables\Calendar\Hours;
 
 /**
  * What a list with a `calendar` does while it is not a list: asks for the
@@ -108,6 +109,6 @@ trait CalendarView {
 		$this->extra_tablenav( 'top' );
 
 		echo Bar::switcher( $this->config, $this->layout() ) . Bar::pager( $this->config, $period ) . '<br class="clear" /></div>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
-		echo Grid::render( $this->config, $period, $this->items ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
+		echo Grid::render( $this->config, $period, $this->items, Hours::all( $this->id ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped where it is built.
 	}
 }

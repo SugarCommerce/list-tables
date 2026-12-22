@@ -211,12 +211,24 @@
 	font-weight: 400;
 }
 
-/* What each colour is. */
+/* What each colour is, and the way to the rest of the day. */
+.sugarcommerce-calendar-under {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 8px 20px;
+	margin: 12px 0 0;
+}
+
+.sugarcommerce-calendar-hours {
+	margin-inline-start: auto;
+}
+
 .sugarcommerce-calendar-key {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 4px 20px;
-	margin: 12px 0 0;
+	margin: 0;
 	padding: 0;
 	list-style: none;
 }
@@ -309,8 +321,13 @@
 		background: repeating-linear-gradient(to bottom, var(--calendar-line) 0 1px, transparent 1px var(--calendar-hour)) 0 var(--calendar-head) no-repeat;
 	}
 
+	/* Still there halfway down a long day, under the toolbar. */
 	.is-week .sugarcommerce-calendar__date {
+		position: sticky;
+		z-index: 3;
+		inset-block-start: var(--wp-admin--admin-bar--height, 32px);
 		padding: 8px;
+		background: #fff;
 		text-align: center;
 	}
 
@@ -434,6 +451,11 @@
 }
 
 @media screen and (max-width: 782px) {
+	/* A day is a list there, with no hours to show more of. */
+	.sugarcommerce-calendar-hours {
+		display: none;
+	}
+
 	/* The month and the year share a line. */
 	.tablenav .actions.sugarcommerce-table-filters #calendar_month,
 	.tablenav .actions.sugarcommerce-table-filters #calendar_year {
