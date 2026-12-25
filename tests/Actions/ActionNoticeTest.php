@@ -228,6 +228,31 @@ final class ActionNoticeTest extends TestCase {
 	}
 
 	/**
+	 * Rows held back by one thing, as when all are done or none, say it
+	 * once, and are still counted.
+	 */
+	public function test_a_reason_rows_share_is_said_once(): void {
+		$this->register(
+			[
+				'bulk_actions' => [
+					'block' => [
+						'label'    => 'Block',
+						'callback' => static function ( array $ids ): array {
+							foreach ( $ids as $id ) {
+								Outcome::fail( $id, 'Kira Ito is away' );
+							}
+
+							return [];
+						},
+					],
+				],
+			]
+		);
+
+		$this->assertSame( '5 could not be changed: Kira Ito is away.', $this->said( $this->bulk( 'block', [ 1, 2, 3, 4, 5 ] ) )['message'] ?? null );
+	}
+
+	/**
 	 * Without wording of its own an action is said in the library's, still
 	 * naming the row; a deleted one is named from before it went.
 	 */

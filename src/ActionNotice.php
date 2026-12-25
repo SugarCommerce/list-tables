@@ -298,7 +298,8 @@ final class ActionNotice {
 	}
 
 	/**
-	 * What could not be done, and why, as one sentence.
+	 * What could not be done, and why, as one sentence. A reason several rows
+	 * share is said once.
 	 *
 	 * @param array<int, string>   $failed Reasons by id.
 	 * @param array<int, string>   $names  Names by id.
@@ -314,13 +315,14 @@ final class ActionNotice {
 			$why[] = rtrim( '' !== trim( (string) $reason ) ? trim( (string) $reason ) : ( $names[ $id ] ?? '#' . $id ), '.' );
 		}
 
+		$why    = array_values( array_unique( $why ) );
 		$count  = count( $failed );
 		$format = (string) ( $words['failed']
 			/* translators: 1: how many rows could not be changed, 2: why, or which. */
 			?? _n( '%1$s could not be changed: %2$s.', '%1$s could not be changed: %2$s.', $count, 'sugarcommerce' ) );
 
 		// Past a few, the first few reasons and a word for the rest.
-		$listed = $count > self::FEW
+		$listed = count( $why ) > self::FEW
 			/* translators: %s: the first few reasons a row could not be changed. */
 			? sprintf( __( '%s and others', 'sugarcommerce' ), implode( ', ', array_slice( $why, 0, self::FEW ) ) )
 			: self::listed( $why );
